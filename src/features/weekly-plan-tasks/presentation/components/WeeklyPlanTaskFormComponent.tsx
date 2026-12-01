@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import { DateFormField, SelectFormField, TextFormField } from "@/features/shared/shared";
-import { peformancesOptions, performanceProvider } from "@/features/performances/performances";
-import { useQuery } from "@tanstack/react-query";
+import { DateFormField, TextFormField } from "@/features/shared/shared";
+import { PerformanceSelectFormField } from "@/features/performances/performances";
 import type { Control, FieldErrors, UseFormRegister } from "react-hook-form";
 import type { WeeklyPlanTaskCreateForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 
@@ -29,41 +28,14 @@ function FormSection({ title, description, children }: SectionProps) {
     )
 }
 
-function FormSkeleton() {
-    return (
-        <div className="space-y-6" aria-busy="true" aria-label="Cargando formulario">
-            {[0, 1, 2].map((section) => (
-                <div key={section} className="space-y-4">
-                    <div className="h-3 w-24 rounded-full bg-line" />
-                    <div className="space-y-2">
-                        <div className="h-3 w-16 rounded-full bg-line" />
-                        <div className="relative h-10 overflow-hidden rounded-lg border border-line bg-canvas">
-                            <span className="loading-sweep opacity-5" />
-                        </div>
-                    </div>
-                </div>
-            ))}
-        </div>
-    )
-}
-
 export function WeeklyPlanTaskFormComponent({ register, errors, control }: Props) {
-    const { data: performancesData, isLoading } = useQuery({
-        queryKey: ['getPerformances'],
-        queryFn: () => performanceProvider.getPerformances('', '')
-    });
-
-    if (isLoading) return <FormSkeleton />;
-
-    if (performancesData) return (
+    return (
         <div className="space-y-7">
             <FormSection title="Producto" description="SKU y línea donde se produce">
-                <SelectFormField<WeeklyPlanTaskCreateForm>
+                <PerformanceSelectFormField<WeeklyPlanTaskCreateForm>
                     name="line_sku_id"
-                    label="SKU · Línea"
                     control={control}
                     validation={{ required: 'Selecciona un SKU' }}
-                    options={peformancesOptions(performancesData.data)}
                     errorMessage={errors.line_sku_id?.message}
                 />
             </FormSection>
