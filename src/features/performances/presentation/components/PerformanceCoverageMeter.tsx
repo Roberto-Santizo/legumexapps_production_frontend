@@ -1,16 +1,16 @@
-import { coverageBarWidths, type LineCoverage, type LineCoverageSegment } from "@/features/lines/lines";
+import { coverageBarWidths, type PerformanceCoverage, type PerformanceCoverageSegment } from "@/features/performances/performances";
 
 type Props = {
-    coverage: LineCoverage;
+    coverage: PerformanceCoverage;
 }
 
-const segmentClasses: Record<LineCoverageSegment, string> = {
+const segmentClasses: Record<PerformanceCoverageSegment, string> = {
     filled: 'bg-ink',
     empty: 'bg-line-strong',
     excess: 'bg-amber-500'
 };
 
-export function LineCoverageMeter({ coverage }: Props) {
+export function PerformanceCoverageMeter({ coverage }: Props) {
     const label = `${coverage.created} posiciones creadas de ${coverage.available} cupos de actividad`;
 
     if (coverage.segments) {

@@ -1,12 +1,12 @@
-export type LineCoverageSegment = 'filled' | 'empty' | 'excess';
+export type PerformanceCoverageSegment = 'filled' | 'empty' | 'excess';
 
-export type LineCoverage = {
+export type PerformanceCoverage = {
     created: number;
     available: number;
     missing: number;
     excess: number;
     percentage: number;
-    segments: LineCoverageSegment[] | null;
+    segments: PerformanceCoverageSegment[] | null;
     message: string;
 }
 
@@ -14,7 +14,7 @@ const MAX_SEGMENTS = 40;
 
 const plural = (count: number, singular: string, pluralForm: string) => `${count} ${count === 1 ? singular : pluralForm}`;
 
-const buildSegments = (created: number, available: number): LineCoverageSegment[] | null => {
+const buildSegments = (created: number, available: number): PerformanceCoverageSegment[] | null => {
     const total = Math.max(created, available);
     if (total === 0 || total > MAX_SEGMENTS) return null;
 
@@ -33,7 +33,7 @@ const buildMessage = (created: number, available: number, missing: number, exces
     return 'Cupo de actividades cubierto';
 }
 
-export const buildLineCoverage = (created: number, available: number): LineCoverage => {
+export const buildPerformanceCoverage = (created: number, available: number): PerformanceCoverage => {
     const missing = Math.max(available - created, 0);
     const excess = Math.max(created - available, 0);
     const percentage = available > 0 ? Math.round((Math.min(created, available) / available) * 100) : 0;
@@ -49,7 +49,13 @@ export const buildLineCoverage = (created: number, available: number): LineCover
     };
 }
 
-export const coverageBarWidths = ({ created, available }: LineCoverage) => {
+export const staffingTone = ({ available, missing, excess, created }: PerformanceCoverage): string => {
+    if (excess > 0 || (available === 0 && created > 0)) return 'bg-amber-500';
+    if (available > 0 && missing === 0) return 'bg-ink';
+    return 'bg-line-strong';
+}
+
+export const coverageBarWidths = ({ created, available }: PerformanceCoverage) => {
     const total = Math.max(created, available);
     if (total === 0) return { filled: 0, empty: 100, excess: 0 };
 

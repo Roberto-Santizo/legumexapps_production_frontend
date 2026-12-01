@@ -1,11 +1,11 @@
-import { buildLineCoverage, LineCoverageMeter, type Line } from "@/features/lines/lines";
+import { buildPerformanceCoverage, PerformanceCoverageMeter, type Performance } from "@/features/performances/performances";
 
 type Props = {
-    line: Line;
+    performance: Pick<Performance, 'activities' | 'positions'>;
 }
 
-export function LineCoverageChart({ line }: Props) {
-    const coverage = buildLineCoverage(line.positions, line.activities);
+export function PerformanceCoverageChart({ performance }: Props) {
+    const coverage = buildPerformanceCoverage(performance.positions, performance.activities);
     const hasExcess = coverage.excess > 0 || (coverage.available === 0 && coverage.created > 0);
 
     return (
@@ -18,7 +18,7 @@ export function LineCoverageChart({ line }: Props) {
             </figcaption>
 
             <div className="mt-2">
-                <LineCoverageMeter coverage={coverage} />
+                <PerformanceCoverageMeter coverage={coverage} />
             </div>
 
             <p className={`mt-1.5 flex justify-between gap-4 text-xs ${hasExcess ? 'text-amber-700' : 'text-ink-subtle'}`}>
