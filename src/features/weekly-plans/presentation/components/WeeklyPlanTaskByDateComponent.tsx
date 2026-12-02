@@ -1,6 +1,6 @@
 import { ActionsMenu, handleSetQueryParam, useNotification, usePermissions } from "@/features/shared/shared";
 import { BoxIcon, EditIcon, EyeIcon, MessageSquareIcon, TrashIcon } from "lucide-react";
-import { ModalUpdateWeeklyPlanTask, weeklyPlanTaskProvider, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { ModalUpdateWeeklyPlanTask, WEEKLY_PLAN_TASK_EDIT_PERMISSIONS, weeklyPlanTaskProvider, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
@@ -66,7 +66,7 @@ export function WeeklyPlanTaskByDateComponent({ task, refetch }: Props) {
                     <ActionsMenu
                         items={[
                             { label: "Ver Detalles", permission: "weekly-plan-tasks.view", icon: <EyeIcon />, onClick: () => navigate(`/planes-semanales/tareas/${task.id}`) },
-                            { label: "Editar", permission: "weekly-plan-tasks.manage", icon: <EditIcon />, onClick: () => setModal(true) },
+                            { label: "Editar", permission: WEEKLY_PLAN_TASK_EDIT_PERMISSIONS,icon: <EditIcon />, onClick: () => setModal(true) },
                             { label: "Observaciones", permission: "weekly-plan-tasks.view", icon: <MessageSquareIcon />, onClick: handleOnObservationAction },
                             { label: "Eliminar", permission: "weekly-plan-tasks.manage", icon: <TrashIcon />, onClick: handleDeleteItem, danger: true },
                         ]}

@@ -8,3 +8,5 @@ export * from './endTaskWaste';
 export * from './endTaskErrors';
 export * from './replaceTask';
 export * from './taskCaptureAction';
+export * from './taskDateTime';
+export * from './weeklyPlanTaskUpdateForm';
