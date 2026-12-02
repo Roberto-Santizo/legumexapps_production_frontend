@@ -17,8 +17,8 @@ export function UserPermissionsPanel({ userId, username }: Props) {
     });
 
     const { data: permissions } = useQuery({
-        queryKey: ['getPermissions'],
-        queryFn: () => permissionProvider.getPermissions()
+        queryKey: ['getAllPermissions'],
+        queryFn: () => permissionProvider.getAllPermissions()
     });
 
     const { mutate, isPending } = useMutation({
