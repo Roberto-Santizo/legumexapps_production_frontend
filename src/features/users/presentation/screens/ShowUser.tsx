@@ -1,5 +1,5 @@
 import { CustomFilledButton, Loading, Title } from "@/features/shared/shared";
-import { UserIdentityCard, userProvider } from "@/features/users/users";
+import { UserFullAccessNotice, UserIdentityCard, isAdminRole, userProvider } from "@/features/users/users";
 import { UserPermissionsPanel } from "@/features/user-permissions/user-permissions";
 import { EditIcon } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -29,7 +29,9 @@ export function ShowUser() {
 
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[320px_1fr]">
                 <UserIdentityCard user={data} />
-                <UserPermissionsPanel userId={data.id} username={data.username} />
+                {isAdminRole(data.role)
+                    ? <UserFullAccessNotice />
+                    : <UserPermissionsPanel userId={data.id} username={data.username} />}
             </div>
         </div>
     )

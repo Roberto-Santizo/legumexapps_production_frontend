@@ -29,11 +29,11 @@ export function CreateUser() {
     const onSubmit = (payload: UserForm) => mutate(payload);
     return (
         <div className="space-y-5">
-            <Title title="Crear Usuario" subtitle="Registra la cuenta; los permisos se asignan en el siguiente paso" />
+            <Title title="Crear Usuario" subtitle="Los administradores tienen todos los permisos; a los usuarios se les asignan en el siguiente paso" />
 
             <CustomForm onSubmit={handleSubmit(onSubmit)}>
                 <UserFormComponent register={register} errors={errors} control={control} />
-                <CustomFilledButton type="submit" label="Crear y asignar permisos" disabled={isPending} />
+                <CustomFilledButton type="submit" label="Crear Usuario" disabled={isPending} />
             </CustomForm>
         </div>
     )
