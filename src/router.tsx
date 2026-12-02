@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { CalendarWeeklyPlan, CreateWeeklyPlan, IndexWeeklyPlans, ShowWeeklyPlan, UpdateWeeklyPlan } from "@/features/weekly-plans/weekly-plans";
 import { CreateClient, IndexClients, ShowClient, UpdateClient } from "@/features/clients/clients";
 import { CreateUser, IndexUsers, ShowUser, UpdateUser } from "@/features/users/users";
+import { CreatePermission, IndexPermissions, UpdatePermission } from "@/features/permissions/permissions";
 import { CreateDraftWeeklyPlan, IndexDraftWeeklyPlans, ShowDraftWeeklyPlan, UpdateDraftWeeklyPlan } from "@/features/draft-weekly-plans/draft-weekly-plans";
 import { CreateLine, IndexLines, ShowLine, UpdateLine } from "@/features/lines/lines";
 import { CreateCaptureField, IndexCaptureFields, ShowCaptureField, UpdateCaptureField } from "@/features/capture-fields/capture-fields";
@@ -100,6 +101,12 @@ export default function AppRouter() {
                     <Route path="/usuarios/crear" element={<CreateUser />} />
                     <Route path="/usuarios/:id/editar" element={<UpdateUser />} />
                     <Route path="/usuarios/:id" element={<ShowUser />} />
+                </Route>
+
+                <Route element={<ProtectedLayout />}>
+                    <Route path="/permisos" element={<IndexPermissions />} />
+                    <Route path="/permisos/crear" element={<CreatePermission />} />
+                    <Route path="/permisos/:id/editar" element={<UpdatePermission />} />
                 </Route>
 
                 <Route element={<ProtectedLayout />}>

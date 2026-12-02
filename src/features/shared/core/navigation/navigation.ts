@@ -1,4 +1,4 @@
-import { Box, Database, LayoutDashboard, NotebookIcon, Clock, type LucideIcon, UserStar, ChartAreaIcon, Book, Users, ListChecks, Sparkles, HardHat } from "lucide-react";
+import { Box, Database, LayoutDashboard, NotebookIcon, Clock, type LucideIcon, UserStar, ChartAreaIcon, Book, Users, ListChecks, Sparkles, HardHat, KeyRound } from "lucide-react";
 
 export type NavItem = {
     to: string;
@@ -51,6 +51,7 @@ export const NAV_SECTIONS: NavSection[] = [
         label: "Administración",
         items: [
             { to: "/usuarios", text: "Usuarios", icon: Users },
+            { to: "/permisos", text: "Permisos", icon: KeyRound },
         ],
     },
 ];
