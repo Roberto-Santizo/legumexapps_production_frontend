@@ -120,6 +120,8 @@ export default function AppRouter() {
                     </Route>
                     <Route element={<RequirePermission permission="weekly-plans.manage" />}>
                         <Route path="/planes-semanales/crear" element={<CreateWeeklyPlan />} />
+                    </Route>
+                    <Route element={<RequirePermission permission="weekly-plans.update" />}>
                         <Route path="/planes-semanales/:id/editar" element={<UpdateWeeklyPlan />} />
                     </Route>
                     <Route element={<RequirePermission permission="weekly-plan-tasks.view" />}>

@@ -83,7 +83,7 @@ export type Permission =
     | 'packing-material-transactions.view' | 'packing-material-transactions.manage'
     | 'timeouts.view' | 'timeouts.manage'
     | 'biometric-queries.view'
-    | 'weekly-plans.view' | 'weekly-plans.manage'
+    | 'weekly-plans.view' | 'weekly-plans.manage' | 'weekly-plans.update'
     | 'draft-weekly-plans.view' | 'draft-weekly-plans.manage' | 'draft-weekly-plans.confirm'
     | 'weekly-plan-tasks.view' | 'weekly-plan-tasks.manage' | 'weekly-plan-tasks.execute'
     | 'weekly-plan-task-assistant.use';
