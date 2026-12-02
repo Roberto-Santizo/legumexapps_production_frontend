@@ -67,3 +67,30 @@ export type BulkUploadColumn = {
 export type BulkUploadForm = {
     file: File | null;
 }
+
+export type Permission =
+    | 'lines.view' | 'lines.manage'
+    | 'positions.view' | 'positions.manage'
+    | 'line-dependencies.view' | 'line-dependencies.manage'
+    | 'capture-fields.view' | 'capture-fields.manage'
+    | 'activities.view' | 'activities.manage'
+    | 'clients.view' | 'clients.manage'
+    | 'skus.view' | 'skus.manage'
+    | 'sku-packing-materials.manage' | 'sku-raw-materials.manage'
+    | 'performances.view' | 'performances.manage'
+    | 'packing-materials.view' | 'packing-materials.manage'
+    | 'raw-materials.view' | 'raw-materials.manage'
+    | 'packing-material-transactions.view' | 'packing-material-transactions.manage'
+    | 'timeouts.view' | 'timeouts.manage'
+    | 'biometric-queries.view'
+    | 'weekly-plans.view' | 'weekly-plans.manage'
+    | 'draft-weekly-plans.view' | 'draft-weekly-plans.manage' | 'draft-weekly-plans.confirm'
+    | 'weekly-plan-tasks.view' | 'weekly-plan-tasks.manage' | 'weekly-plan-tasks.execute'
+    | 'weekly-plan-task-assistant.use';
+
+export type PermissionRequirement = Permission | Permission[];
+
+export type AccessRule = {
+    permission?: PermissionRequirement;
+    adminOnly?: boolean;
+};

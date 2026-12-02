@@ -87,6 +87,15 @@ references/       @react-pdf/renderer documents (e.g. PackingMaterialTransaction
 
 JWT in `localStorage.AUTH_TOKEN`, injected by an axios request interceptor. `AppInitializer` (wrapping the router in `main.tsx`) calls `checkStatus()` on boot and dispatches `login`/`logout` into the Redux `auth` slice — the only Redux state. `ProtectedLayout` redirects to `/login` when `!isSignedIn`.
 
+### Permissions
+
+Backend contract: `feat-references/route-permissions.md`. Every API route except login/check-status requires at least one permission (`recurso.accion`: `view` reads, `manage` writes, `execute` plant operation, `confirm`/`use` one-off actions); role `admin` bypasses them, and `/usuarios` + `/permisos` are admin-only. `Permission` / `PermissionRequirement` / `AccessRule` live in `shared/domain/types`; `can(user, required)` and `canAccess(user, rule)` (any-of, admin passes) in `shared/infrastructure/utils/permissions.ts`.
+
+- Routes: each group in `router.tsx` is wrapped in `<RequirePermission permission=… />` or `<RequirePermission adminOnly />` inside `ProtectedLayout`; without access it renders `Forbidden`. Index/show use `<x>.view`, crear/editar use `<x>.manage`.
+- Menu: `NavItem` carries `permission` / `adminOnly`; `CustomSideBar` renders `getVisibleNavSections(canAccess)` (empty sections are dropped).
+- In screens: `usePermissions().hasPermission(required)` or `<Can permission=…>` to hide buttons/tabs.
+- 403: the axios response interceptor shows one warning toast per 3 s for `GET` 403s (mutations already toast via `onError`) and never logs out; `isForbiddenError(error)` (message equals `FORBIDDEN_MESSAGE`) stops TanStack Query retries.
+
 ### Notifications
 
 Not a toast library — a `NotificationAdapter` interface (`success` / `error` / `warning` / `information` / `question`) implemented by `ToastNotificationProvider`, exposed via `NotificationContext` and consumed with `useNotification()`. `question(message, buttonLabel, desc, callback)` is the confirm dialog used before destructive mutations.
@@ -95,7 +104,7 @@ Not a toast library — a `NotificationAdapter` interface (`success` / `error` /
 
 All routes are declared centrally in `src/router.tsx` — scaffolding a feature does not register them. Route paths are **Spanish** while feature folders are English. Standard CRUD shape: `/<path>`, `/<path>/crear`, `/<path>/:id`, `/<path>/:id/editar`, each group wrapped in its own `<Route element={<ProtectedLayout />}>`. Sidebar links and breadcrumbs derive from `NAV_SECTIONS` in `shared/core/navigation/navigation.ts` — add new routes there too.
 
-Path → feature: `/lineas` lines · `/campos-captura` capture-fields · `/actividades` activities · `/posiciones` positions · `/skus` skus · `/items-material-empaque` packing-materials · `/items-materia-prima` raw-materials · `/tiempos-muertos` timeouts · `/clientes` clients · `/usuarios` users · `/permisos` permissions · `/rendimientos` performances · `/planes-semanales` weekly-plans · `/draft-planes-semanales` draft-weekly-plans · `/empleados-planes-semanales` weekly-plan-employees (index + bulk upload only) · `/material-empaque-transacciones` packing-material-transactions (no create route) · `/dashboard` · `/login`.
+Path → feature: `/lineas` lines · `/campos-captura` capture-fields · `/actividades` activities · `/posiciones` positions · `/skus` skus · `/items-material-empaque` packing-materials · `/items-materia-prima` raw-materials · `/tiempos-muertos` timeouts · `/clientes` clients · `/usuarios` users · `/permisos` permissions · `/rendimientos` performances · `/planes-semanales` weekly-plans · `/draft-planes-semanales` draft-weekly-plans · `/material-empaque-transacciones` packing-material-transactions (no create route) · `/dashboard` · `/login`. `weekly-plan-employees` has no routes registered (disabled on purpose).
 
 Non-CRUD routes exist too: `/planes-semanales/calendario/:id`, `/planes-semanales/tareas/:id`, `/planes-semanales/tareas/:lineCode/:date`, `/planes-semanales/tareas/asignar-personal/:id` (renders the `weekly-plan-task-employees` roster/assignment components).
 

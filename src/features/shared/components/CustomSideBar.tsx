@@ -1,11 +1,14 @@
 import { CustomNavLink } from "./CustomNavLink";
-import { NAV_SECTIONS } from "@/features/shared/shared";
+import { getVisibleNavSections, usePermissions } from "@/features/shared/shared";
 
 type Props = {
     collapsed?: boolean;
 }
 
 export function CustomSideBar({ collapsed = false }: Props) {
+    const { canAccess } = usePermissions();
+    const sections = getVisibleNavSections(canAccess);
+
     return (
         <aside
             className={`flex h-full shrink-0 flex-col gap-3 overflow-hidden py-3 transition-[width] duration-200 ease-out ${collapsed ? "w-0 px-0" : "w-64 px-3"
@@ -24,7 +27,7 @@ export function CustomSideBar({ collapsed = false }: Props) {
             </div>
 
             <nav className="flex-1 overflow-y-auto">
-                {NAV_SECTIONS.map((section, index) => (
+                {sections.map((section, index) => (
                     <div key={section.label ?? index}>
                         {section.label && (
                             <p className="px-3 pb-1 pt-4 text-[11px] font-medium text-ink-subtle">
