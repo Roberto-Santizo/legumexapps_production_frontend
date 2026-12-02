@@ -1,4 +1,4 @@
-import { ApiPaginatedResponseSchema } from "@/features/shared/shared";
+import { ApiPaginatedResponseSchema } from "@/features/shared/domain/schemas/schemas";
 import { z } from "zod";
 
 export const UserSchema = z.object({
