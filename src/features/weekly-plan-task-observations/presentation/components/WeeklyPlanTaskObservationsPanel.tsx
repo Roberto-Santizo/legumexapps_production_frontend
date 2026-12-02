@@ -1,4 +1,4 @@
-import { CustomFilledButton, handleSetQueryParam } from "@/features/shared/shared";
+import { CustomFilledButton, handleSetQueryParam, Can } from "@/features/shared/shared";
 import { weeklyPlanTaskObservationProvider, type WeeklyPlanTaskObservation } from "@/features/weekly-plan-task-observations/weekly-plan-task-observations";
 import { useQuery } from "@tanstack/react-query";
 import { PlusIcon } from "lucide-react";
@@ -75,12 +75,14 @@ export function WeeklyPlanTaskObservationsPanel({ weeklyPlanTaskId }: Props) {
 
             <div className="flex justify-between items-center gap-5">
                 <h2 className="text-sm font-semibold text-ink">Observaciones</h2>
-                <CustomFilledButton
-                    label="Agregar Observación"
-                    icon={<PlusIcon />}
-                    type="button"
-                    onClick={() => handleOnObservationAction()}
-                />
+                <Can permission="weekly-plan-tasks.execute">
+                    <CustomFilledButton
+                        label="Agregar Observación"
+                        icon={<PlusIcon />}
+                        type="button"
+                        onClick={() => handleOnObservationAction()}
+                    />
+                </Can>
             </div>
 
             <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">

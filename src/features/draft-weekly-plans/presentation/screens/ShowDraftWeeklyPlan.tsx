@@ -1,4 +1,4 @@
-import { BarChartCard, CustomFilledButton, FadeInUp, formatNumber, getCurrentDate, getIsoWeekDates, Loading, parseDateValue, useNotification } from "@/features/shared/shared";
+import { BarChartCard, CustomFilledButton, FadeInUp, formatNumber, getCurrentDate, getIsoWeekDates, Loading, parseDateValue, useNotification, usePermissions } from "@/features/shared/shared";
 import { draftWeeklyPlanProvider } from "@/features/draft-weekly-plans/draft-weekly-plans";
 import { DraftWeeklyPlanTasksSidebar } from "@/features/draft-weekly-plan-tasks/draft-weekly-plan-tasks";
 import { useParams } from "react-router-dom";
@@ -10,6 +10,7 @@ const WEEK_DAYS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 const monthFormatter = new Intl.DateTimeFormat('es-GT', { day: 'numeric', month: 'short' });
 
 export function ShowDraftWeeklyPlan() {
+    const { hasPermission } = usePermissions();
     const { id } = useParams();
     const notification = useNotification();
 
@@ -95,7 +96,7 @@ export function ShowDraftWeeklyPlan() {
                                     </p>
                                 </div>
 
-                                {!isConfirmed && (
+                                {!isConfirmed && hasPermission('draft-weekly-plans.confirm') && (
                                     <CustomFilledButton
                                         label={isPending ? 'Confirmando...' : 'Confirmar plan'}
                                         type="button"

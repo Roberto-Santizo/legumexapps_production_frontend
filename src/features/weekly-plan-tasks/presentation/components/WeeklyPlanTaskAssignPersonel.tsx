@@ -1,5 +1,5 @@
 import { MotionConfig } from "framer-motion";
-import { ErrorComponent, FadeSwitch, Loading } from "@/features/shared/shared";
+import { ErrorComponent, FadeSwitch, Loading, usePermissions } from "@/features/shared/shared";
 import { useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { WeeklyPlanTaskHeader, weeklyPlanTaskProvider } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
@@ -8,6 +8,8 @@ import { ConfirmByPositionPanel, getStaffMode, hasTaskPositions, WeeklyPlanTaskE
 
 export function WeeklyPlanTaskAssignPersonel() {
   const { id } = useParams();
+  const { hasPermission } = usePermissions();
+  const canExecute = hasPermission('weekly-plan-tasks.execute');
 
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ['getWeeklyPlanTaskById', id],
@@ -32,11 +34,11 @@ export function WeeklyPlanTaskAssignPersonel() {
           <FadeSwitch switchKey={mode} className="space-y-6">
             <WeeklyPlanTaskStaffHeader status={data.status} />
 
-            {mode === 'confirm' && showCandidates && <ConfirmByPositionPanel taskId={id!} />}
+            {mode === 'confirm' && showCandidates && canExecute && <ConfirmByPositionPanel taskId={id!} />}
 
             {mode === 'confirm'
               ? <WeeklyPlanTaskEmployeesConfirm taskId={id!} lineSkuId={data.line_sku_id} showCandidates={showCandidates} allowUnassigned={isWildcard} />
-              : <WeeklyPlanTaskEmployeesRoster taskId={id!} lineSkuId={data.line_sku_id} editable={mode === 'edit'} />}
+              : <WeeklyPlanTaskEmployeesRoster taskId={id!} lineSkuId={data.line_sku_id} editable={mode === 'edit' && canExecute} />}
           </FadeSwitch>
         </div>
       </MotionConfig>

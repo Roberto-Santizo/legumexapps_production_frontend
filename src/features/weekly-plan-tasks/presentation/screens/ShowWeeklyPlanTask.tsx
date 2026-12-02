@@ -1,4 +1,4 @@
-import { ErrorComponent, Loading, TimelineStep } from "@/features/shared/shared";
+import { ErrorComponent, Loading, TimelineStep, usePermissions } from "@/features/shared/shared";
 import { ModalCreateWeeklyPlanTaskObservation, WeeklyPlanTaskObservationsPanel } from "@/features/weekly-plan-task-observations/weekly-plan-task-observations";
 import { ModalUpdateWeeklyPlanTaskPerformanceRecord, PoundsProgressMeter } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
 import { ModalUpdateWeeklyPlanTaskLotRecord } from "@/features/weekly-plan-task-lot-records/weekly-plan-task-lot-records";
@@ -12,6 +12,7 @@ import { useQuery } from "@tanstack/react-query";
 
 export function ShowWeeklyPlanTask() {
     const { id } = useParams();
+    const { hasPermission } = usePermissions();
 
     const { data, isLoading, isError, error } = useQuery({
         queryKey: ['getWeeklyPlanTaskById', id],
@@ -67,7 +68,7 @@ export function ShowWeeklyPlanTask() {
 
             <WeeklyPlanTaskEmployeesRoster taskId={id!} lineSkuId={data.line_sku_id} editable={false} />
 
-            <WeeklyPlanTaskTimeoutsPanel weeklyPlanTaskId={id!} editable={data.status === 4} />
+            <WeeklyPlanTaskTimeoutsPanel weeklyPlanTaskId={id!} editable={data.status === 4 && hasPermission('weekly-plan-tasks.execute')} />
 
             <WeeklyPlanTaskObservationsPanel weeklyPlanTaskId={id!} />
 

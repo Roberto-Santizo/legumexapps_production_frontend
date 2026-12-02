@@ -25,8 +25,8 @@ export function PerformanceRecordRow<T extends CapturedRecordMeta>({ record, edi
                 <td className="px-3 py-3.5 text-right">
                     <ActionsMenu
                         items={[
-                            { label: "Editar", icon: <PencilIcon />, onClick: () => onEdit(record) },
-                            { label: "Eliminar", icon: <Trash2Icon />, onClick: () => onDelete(record), danger: true },
+                            { label: "Editar", permission: "weekly-plan-tasks.execute", icon: <PencilIcon />, onClick: () => onEdit(record) },
+                            { label: "Eliminar", permission: "weekly-plan-tasks.execute", icon: <Trash2Icon />, onClick: () => onDelete(record), danger: true },
                         ]}
                     />
                 </td>

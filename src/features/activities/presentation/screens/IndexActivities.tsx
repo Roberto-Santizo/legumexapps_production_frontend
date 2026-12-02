@@ -1,4 +1,4 @@
-import { CustomFilledButton, ErrorComponent, FiltersButton, FiltersDrawer, LoadingData, Pagination, Table, Tbody, Th, Thead, Title, usePagination } from "@/features/shared/shared";
+import { CustomFilledButton, ErrorComponent, FiltersButton, FiltersDrawer, LoadingData, Pagination, Table, Tbody, Th, Thead, Title, usePagination, Can } from "@/features/shared/shared";
 import { ActivityRow, activitiesQueryKey, activityFilterFields, activityProvider, useActivityFilters, useDeleteActivity } from "@/features/activities/activities";
 import { PlusIcon } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -27,12 +27,14 @@ export function IndexActivities() {
                 <Title title="Actividades" subtitle="Catálogo de actividades que las líneas usan para definir su dotación" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
-                    <CustomFilledButton
-                        label="Crear Actividad"
-                        type="button"
-                        icon={<PlusIcon />}
-                        onClick={() => navigate('/actividades/crear')}
-                    />
+                    <Can permission="activities.manage">
+                        <CustomFilledButton
+                            label="Crear Actividad"
+                            type="button"
+                            icon={<PlusIcon />}
+                            onClick={() => navigate('/actividades/crear')}
+                        />
+                    </Can>
                 </div>
             </div>
 

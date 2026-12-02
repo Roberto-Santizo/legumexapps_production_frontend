@@ -1,4 +1,4 @@
-import { FiltersButton, FiltersDrawer, ActionsMenu, CustomFilledButton, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination } from "@/features/shared/shared";
+import { FiltersButton, FiltersDrawer, ActionsMenu, CustomFilledButton, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination, Can } from "@/features/shared/shared";
 import { EditIcon, EyeIcon, PlusIcon } from "lucide-react";
 import { packingMaterialTransactionProvider, usePackingMaterialTransactionFilters, packingMaterialTransactionFilterFields } from "@/features/packing-material-transactions/packing-material-transactions";
 import { useQuery } from "@tanstack/react-query";
@@ -25,11 +25,13 @@ export function IndexPackingMaterialTransactions() {
                 <Title title="Transacciones de Material de Empaque" subtitle="Listado de transacciones de material de empaque registradas" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
-                    <CustomFilledButton
-                        label="Crear Transacción"
-                        type="button"
-                        icon={<PlusIcon />}
-                    />
+                    <Can permission="packing-material-transactions.manage">
+                        <CustomFilledButton
+                            label="Crear Transacción"
+                            type="button"
+                            icon={<PlusIcon />}
+                        />
+                    </Can>
                 </div>
             </div>
 
@@ -61,7 +63,7 @@ export function IndexPackingMaterialTransactions() {
                                     <ActionsMenu
                                         items={[
                                             { label: "Ver Detalles", icon: <EyeIcon />, onClick: () => navigate(`/material-empaque-transacciones/${transaction.id}`) },
-                                            { label: "Editar", icon: <EditIcon />, onClick: () => navigate(`/material-empaque-transacciones/${transaction.id}/editar`) },
+                                            { label: "Editar", permission: "packing-material-transactions.manage", icon: <EditIcon />, onClick: () => navigate(`/material-empaque-transacciones/${transaction.id}/editar`) },
                                         ]}
                                     />
                                 </Td>

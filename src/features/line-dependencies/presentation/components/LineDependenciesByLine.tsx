@@ -1,4 +1,4 @@
-import { CustomFilledButton, useNotification } from "@/features/shared/shared";
+import { CustomFilledButton, useNotification, Can } from "@/features/shared/shared";
 import { lineDependenciesRepositoryProvider, ModalCreateDependency } from "@/features/line-dependencies/line-dependencies";
 import { TrashIcon, WorkflowIcon } from "lucide-react";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -53,11 +53,13 @@ export function LineDependenciesByLine({ id }: Props) {
 
                                 </div>
                             </div>
-                            <CustomFilledButton
-                                label="Agregar Línea Dependiente"
-                                type="button"
-                                onClick={() => setModal(true)}
-                            />
+                            <Can permission="line-dependencies.manage">
+                                <CustomFilledButton
+                                    label="Agregar Línea Dependiente"
+                                    type="button"
+                                    onClick={() => setModal(true)}
+                                />
+                            </Can>
                         </div>
                     </div>
 
@@ -68,9 +70,11 @@ export function LineDependenciesByLine({ id }: Props) {
                                 className="group relative flex items-center gap-4 px-5 py-4 transition-colors hover:bg-surface-muted"
                             >
                                 <div className="relative flex size-9 shrink-0 items-center justify-center">
-                                    <button className="cursor-pointer hover:text-gray-400" type="button" onClick={() => handleOnDelete(`${dependency.id}`)}>
-                                        <TrashIcon size={20} />
-                                    </button>
+                                    <Can permission="line-dependencies.manage">
+                                        <button className="cursor-pointer hover:text-gray-400" type="button" onClick={() => handleOnDelete(`${dependency.id}`)}>
+                                            <TrashIcon size={20} />
+                                        </button>
+                                    </Can>
                                 </div>
 
                                 <div className="min-w-0 flex-1">
@@ -102,11 +106,13 @@ export function LineDependenciesByLine({ id }: Props) {
                 <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-line bg-surface py-10 text-center">
                     <WorkflowIcon className="size-6 text-ink-subtle" />
                     <p className="text-sm text-ink-muted">Esta línea no tiene líneas dependientes registradas</p>
-                    <CustomFilledButton
-                        label="Agregar Línea Dependiente"
-                        type="button"
-                        onClick={() => setModal(true)}
-                    />
+                    <Can permission="line-dependencies.manage">
+                        <CustomFilledButton
+                            label="Agregar Línea Dependiente"
+                            type="button"
+                            onClick={() => setModal(true)}
+                        />
+                    </Can>
                 </div>
             )}
 

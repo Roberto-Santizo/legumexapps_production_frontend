@@ -1,8 +1,10 @@
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { EllipsisVertical } from "lucide-react";
 import type { ReactNode } from "react";
+import type { AccessRule } from "@/features/shared/domain/types/types";
+import { usePermissions } from "@/features/shared/hooks/usePermission";
 
-export type ActionMenuItem = {
+export type ActionMenuItem = AccessRule & {
     label: string;
     icon: ReactNode;
     onClick: () => void;
@@ -14,6 +16,11 @@ type Props = {
 };
 
 export function ActionsMenu({ items }: Props) {
+    const { canAccess } = usePermissions();
+    const visibleItems = items.filter(item => canAccess(item));
+
+    if (visibleItems.length === 0) return null;
+
     return (
         <Menu as="div" className="relative inline-block text-left">
             <MenuButton
@@ -29,7 +36,7 @@ export function ActionsMenu({ items }: Props) {
                 transition
                 className="z-20 w-44 origin-top-right rounded-xl border border-line bg-surface p-1 shadow-lg transition duration-150 ease-out [--anchor-gap:6px] focus:outline-none data-closed:scale-95 data-closed:opacity-0"
             >
-                {items.map((item, index) => (
+                {visibleItems.map((item, index) => (
                     <MenuItem key={index}>
                         <button
                             type="button"

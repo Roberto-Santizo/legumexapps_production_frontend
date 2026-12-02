@@ -1,4 +1,4 @@
-import { FiltersButton, FiltersDrawer, BulkUploadModal, type BulkUploadColumn, ActionsMenu, CustomFilledButton, ErrorComponent, LoadingData, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination } from "@/features/shared/shared";
+import { FiltersButton, FiltersDrawer, BulkUploadModal, type BulkUploadColumn, ActionsMenu, CustomFilledButton, ErrorComponent, LoadingData, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination, Can } from "@/features/shared/shared";
 import { EditIcon, EyeIcon, PlusIcon, SlidersHorizontalIcon, UploadIcon } from "lucide-react";
 import { linesRepositoryProvider, useLineFilters, lineFilterFields, lineWildcardLabel, lineSupervisorLabel, lineShiftLabel, lineConfigurationsPath } from "@/features/lines/lines";
 import { captureTypeLabels } from "@/features/capture-fields/capture-fields";
@@ -36,18 +36,22 @@ export function IndexLines() {
                 <Title title="Líneas" subtitle="Listado de líneas registradas" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
-                    <CustomFilledButton
-                        label="Carga Masiva"
-                        type="button"
-                        icon={<UploadIcon />}
-                        onClick={() => setBulkUpload(true)}
-                    />
-                    <CustomFilledButton
-                        label="Crear Línea"
-                        type="button"
-                        icon={<PlusIcon />}
-                        onClick={() => navigate('/lineas/crear')}
-                    />
+                    <Can permission="lines.manage">
+                        <CustomFilledButton
+                            label="Carga Masiva"
+                            type="button"
+                            icon={<UploadIcon />}
+                            onClick={() => setBulkUpload(true)}
+                        />
+                    </Can>
+                    <Can permission="lines.manage">
+                        <CustomFilledButton
+                            label="Crear Línea"
+                            type="button"
+                            icon={<PlusIcon />}
+                            onClick={() => navigate('/lineas/crear')}
+                        />
+                    </Can>
                 </div>
             </div>
 
@@ -95,8 +99,8 @@ export function IndexLines() {
                                     <ActionsMenu
                                         items={[
                                             { label: "Ver Detalles", icon: <EyeIcon />, onClick: () => navigate(`/lineas/${line.code}`) },
-                                            { label: "Configuraciones", icon: <SlidersHorizontalIcon />, onClick: () => navigate(lineConfigurationsPath(line.code)) },
-                                            { label: "Editar", icon: <EditIcon />, onClick: () => navigate(`/lineas/${line.code}/editar`) },
+                                            { label: "Configuraciones", permission: "performances.view", icon: <SlidersHorizontalIcon />, onClick: () => navigate(lineConfigurationsPath(line.code)) },
+                                            { label: "Editar", permission: "lines.manage", icon: <EditIcon />, onClick: () => navigate(`/lineas/${line.code}/editar`) },
                                         ]}
                                     />
                                 </Td>

@@ -1,6 +1,6 @@
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { CheckIcon, ChevronDownIcon, UsersIcon } from "lucide-react";
-import { CustomFilledButton } from "@/features/shared/shared";
+import { CustomFilledButton, Can } from "@/features/shared/shared";
 import { getSummaryStatusLabel, SummaryFigure, type ConfirmSummary } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
 
 type Props = {
@@ -60,18 +60,20 @@ export function ConfirmSummaryBubble({ summary, blockReason, hasChanges, isPendi
                         )}
 
                         <div className="flex flex-col gap-2">
-                            <CustomFilledButton
-                                type="button"
-                                label="Confirmar personal"
-                                icon={<CheckIcon className="size-4" />}
-                                onClick={() => {
-                                    close();
-                                    onConfirm();
-                                }}
-                                disabled={isPending || !ready}
-                                isLoading={isPending}
-                                fullWitdh
-                            />
+                            <Can permission="weekly-plan-tasks.execute">
+                                <CustomFilledButton
+                                    type="button"
+                                    label="Confirmar personal"
+                                    icon={<CheckIcon className="size-4" />}
+                                    onClick={() => {
+                                        close();
+                                        onConfirm();
+                                    }}
+                                    disabled={isPending || !ready}
+                                    isLoading={isPending}
+                                    fullWitdh
+                                />
+                            </Can>
 
                             {hasChanges && (
                                 <button

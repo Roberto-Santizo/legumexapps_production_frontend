@@ -1,6 +1,7 @@
 import { CaptureFieldTags } from "@/features/capture-fields/capture-fields";
 import { formatOrderNumber, LineFieldRequiredSwitch, type LineField } from "@/features/line-fields/line-fields";
 import { ChevronDownIcon, ChevronUpIcon, PencilIcon, Trash2Icon } from "lucide-react";
+import { Can, usePermissions } from "@/features/shared/shared";
 
 type Props = {
     field: LineField;
@@ -19,6 +20,8 @@ type Props = {
 const iconButton = "rounded-md p-1.5 text-ink-subtle transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-ink disabled:pointer-events-none disabled:opacity-30";
 
 export function LineFieldRow({ field, position, isFirst, isLast, blockers, busy, onMoveUp, onMoveDown, onToggleRequired, onEdit, onRemove }: Props) {
+    const { hasPermission } = usePermissions();
+    const canManage = hasPermission('lines.manage');
     const removeBlockedMessage = blockers.length
         ? `No se puede quitar ${field.label}: lo usa ${blockers.map(item => item.label).join(', ')}`
         : undefined;
@@ -52,29 +55,31 @@ export function LineFieldRow({ field, position, isFirst, isLast, blockers, busy,
                     ? <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-subtle">Solo lectura</span>
                     : <LineFieldRequiredSwitch
                         checked={field.is_required}
-                        disabled={busy}
+                        disabled={busy || !canManage}
                         label={`Marcar ${field.label} como obligatorio`}
                         onChange={onToggleRequired}
                     />}
             </div>
 
-            <div className="flex shrink-0 items-center gap-0.5">
-                <button type="button" className={iconButton} onClick={onMoveUp} disabled={isFirst || busy} aria-label={`Subir ${field.label}`} title="Subir">
-                    <ChevronUpIcon className="size-4" />
-                </button>
-                <button type="button" className={iconButton} onClick={onMoveDown} disabled={isLast || busy} aria-label={`Bajar ${field.label}`} title="Bajar">
-                    <ChevronDownIcon className="size-4" />
-                </button>
-                <span className="mx-1 h-4 w-px bg-line" aria-hidden="true" />
-                <button type="button" className={iconButton} onClick={onEdit} disabled={busy} aria-label={`Editar ${field.label}`} title="Editar etiqueta">
-                    <PencilIcon className="size-4" />
-                </button>
-                <span title={removeBlockedMessage ?? 'Quitar de la línea'}>
-                    <button type="button" className={`${iconButton} hover:text-red-600`} onClick={onRemove} disabled={busy || blockers.length > 0} aria-label={removeBlockedMessage ?? `Quitar ${field.label}`}>
-                        <Trash2Icon className="size-4" />
+            <Can permission="lines.manage">
+                <div className="flex shrink-0 items-center gap-0.5">
+                    <button type="button" className={iconButton} onClick={onMoveUp} disabled={isFirst || busy} aria-label={`Subir ${field.label}`} title="Subir">
+                        <ChevronUpIcon className="size-4" />
                     </button>
-                </span>
-            </div>
+                    <button type="button" className={iconButton} onClick={onMoveDown} disabled={isLast || busy} aria-label={`Bajar ${field.label}`} title="Bajar">
+                        <ChevronDownIcon className="size-4" />
+                    </button>
+                    <span className="mx-1 h-4 w-px bg-line" aria-hidden="true" />
+                    <button type="button" className={iconButton} onClick={onEdit} disabled={busy} aria-label={`Editar ${field.label}`} title="Editar etiqueta">
+                        <PencilIcon className="size-4" />
+                    </button>
+                    <span title={removeBlockedMessage ?? 'Quitar de la línea'}>
+                        <button type="button" className={`${iconButton} hover:text-red-600`} onClick={onRemove} disabled={busy || blockers.length > 0} aria-label={removeBlockedMessage ?? `Quitar ${field.label}`}>
+                            <Trash2Icon className="size-4" />
+                        </button>
+                    </span>
+                </div>
+            </Can>
         </li>
     )
 }

@@ -1,6 +1,7 @@
 import { taskHoursFormat } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { AnimatePresence, motion } from "framer-motion";
 import { CalendarPlusIcon, XIcon } from "lucide-react";
+import { Can } from "@/features/shared/shared";
 
 type Props = {
     selectedCount: number;
@@ -40,14 +41,16 @@ export function WeeklyPlanTasksSelectionBar({ selectedCount, selectedHours, onCl
                             <XIcon className="size-4" />
                         </button>
 
-                        <button
-                            type="button"
-                            onClick={onAssignDate}
-                            className="inline-flex items-center gap-2 rounded-lg bg-surface px-3.5 py-2 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface/40"
-                        >
-                            <CalendarPlusIcon className="size-4" />
-                            Asignar fecha
-                        </button>
+                        <Can permission="weekly-plan-tasks.manage">
+                            <button
+                                type="button"
+                                onClick={onAssignDate}
+                                className="inline-flex items-center gap-2 rounded-lg bg-surface px-3.5 py-2 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface/40"
+                            >
+                                <CalendarPlusIcon className="size-4" />
+                                Asignar fecha
+                            </button>
+                        </Can>
                     </div>
                 </motion.div>
             )}

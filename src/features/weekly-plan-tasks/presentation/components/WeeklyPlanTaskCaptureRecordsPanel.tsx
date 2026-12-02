@@ -3,6 +3,7 @@ import { PerformanceRecordsSkeleton, WeeklyPlanTaskPerformanceRecordsPanel } fro
 import { WeeklyPlanTaskLotRecordsPanel } from "@/features/weekly-plan-task-lot-records/weekly-plan-task-lot-records";
 import { WeeklyPlanTaskProductRecordsPanel } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
 import type { WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { usePermissions } from "@/features/shared/shared";
 
 type Props = {
     task: WeeklyPlanTask;
@@ -11,7 +12,8 @@ type Props = {
 }
 
 export function WeeklyPlanTaskCaptureRecordsPanel({ task, captureType, isLoading }: Props) {
-    const props = { weeklyPlanTaskId: String(task.id), lineCode: task.line_code, editable: task.status === 4 };
+    const { hasPermission } = usePermissions();
+    const props = { weeklyPlanTaskId: String(task.id), lineCode: task.line_code, editable: task.status === 4 && hasPermission('weekly-plan-tasks.execute') };
 
     if (isLoading) return <PerformanceRecordsSkeleton />;
 

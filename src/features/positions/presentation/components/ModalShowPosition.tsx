@@ -1,4 +1,4 @@
-import { CustomFilledButton, Modal } from "@/features/shared/shared";
+import { CustomFilledButton, Modal, Can } from "@/features/shared/shared";
 import { PositionDetails, PositionOutlineButton, usePositionById, type Position } from "@/features/positions/positions";
 import { EditIcon, Trash2Icon } from "lucide-react";
 
@@ -24,8 +24,12 @@ export function ModalShowPosition({ id, close, onEdit, onRemove, busy }: Props) 
                     <PositionDetails position={data} />
 
                     <div className="flex flex-wrap justify-end gap-2">
-                        <PositionOutlineButton label="Eliminar" icon={<Trash2Icon />} onClick={() => onRemove(data)} disabled={busy} danger />
-                        <CustomFilledButton label="Editar" type="button" icon={<EditIcon className="size-4" />} onClick={() => onEdit(data.id)} />
+                        <Can permission="positions.manage">
+                            <PositionOutlineButton label="Eliminar" icon={<Trash2Icon />} onClick={() => onRemove(data)} disabled={busy} danger />
+                        </Can>
+                        <Can permission="positions.manage">
+                            <CustomFilledButton label="Editar" type="button" icon={<EditIcon className="size-4" />} onClick={() => onEdit(data.id)} />
+                        </Can>
                     </div>
                 </div>
             )}

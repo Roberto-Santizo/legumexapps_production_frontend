@@ -66,7 +66,7 @@ export function WeeklyPlanTaskRowComponent({ task, captureType, refetch }: Props
                 {task.status == 2 && (
                     <ActionsMenu
                         items={[
-                            { label: "Asignar Personal", icon: <PersonStandingIcon />, onClick: () => navigate(`/planes-semanales/tareas/asignar-personal/${task.id}`) },
+                            { label: "Asignar Personal", permission: "weekly-plan-tasks.execute", icon: <PersonStandingIcon />, onClick: () => navigate(`/planes-semanales/tareas/asignar-personal/${task.id}`) },
                         ]}
                     />
                 )}
@@ -75,7 +75,7 @@ export function WeeklyPlanTaskRowComponent({ task, captureType, refetch }: Props
                     <ActionsMenu
                         items={[
                             { label: "Ver Asignaciones", icon: <EyeIcon />, onClick: () => navigate(`/planes-semanales/tareas/asignar-personal/${task.id}`) },
-                            { label: "Iniciar Tarea", icon: <PlayIcon />, onClick: () => handleStartTask(String(task.id)) },
+                            { label: "Iniciar Tarea", permission: "weekly-plan-tasks.execute", icon: <PlayIcon />, onClick: () => handleStartTask(String(task.id)) },
                         ]}
                     />
                 )}
@@ -84,12 +84,12 @@ export function WeeklyPlanTaskRowComponent({ task, captureType, refetch }: Props
                     <ActionsMenu
                         items={[
                             { label: "Ver Detalles", icon: <EyeIcon />, onClick: () => navigate(`/planes-semanales/tareas/${task.id}`) },
-                            { label: captureAction.label, icon: <TableIcon />, onClick: () => handleSetQueryParam(location, navigate, captureAction.queryParam, String(task.id)) },
+                            { label: captureAction.label, permission: "weekly-plan-tasks.execute", icon: <TableIcon />, onClick: () => handleSetQueryParam(location, navigate, captureAction.queryParam, String(task.id)) },
                             ...(isStopped
-                                ? [{ label: "Cerrar Tiempo Muerto", icon: <TimerOffIcon />, onClick: () => handleSetQueryParam(location, navigate, 'endTimeout', String(task.id)) }]
+                                ? [{ label: "Cerrar Tiempo Muerto", permission: "weekly-plan-tasks.execute" as const, icon: <TimerOffIcon />, onClick: () => handleSetQueryParam(location, navigate, 'endTimeout', String(task.id)) }]
                                 : [
-                                    { label: "Abrir Tiempo Muerto", icon: <TimerIcon />, onClick: () => handleSetQueryParam(location, navigate, 'startTimeout', String(task.id)) },
-                                    { label: "Cerrar Tarea", icon: <StopCircleIcon />, onClick: () => setEndModal(true) },
+                                    { label: "Abrir Tiempo Muerto", permission: "weekly-plan-tasks.execute" as const, icon: <TimerIcon />, onClick: () => handleSetQueryParam(location, navigate, 'startTimeout', String(task.id)) },
+                                    { label: "Cerrar Tarea", permission: "weekly-plan-tasks.execute" as const, icon: <StopCircleIcon />, onClick: () => setEndModal(true) },
                                 ]),
                         ]}
                     />

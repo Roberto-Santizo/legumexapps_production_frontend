@@ -1,4 +1,4 @@
-import { ActionsMenu, CustomFilledButton, Table, Tbody, Td, Th, Thead, Tr, useNotification } from "@/features/shared/shared";
+import { ActionsMenu, CustomFilledButton, Table, Tbody, Td, Th, Thead, Tr, useNotification, Can } from "@/features/shared/shared";
 import { EditIcon, PackageSearch, TrashIcon } from "lucide-react";
 import { ModalCreateSkuPackingMaterial, ModalUpdateSkuPackingMaterial, skuPackingMaterialProvider } from "@/features/sku-packing-materials/sku-packing-materials";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -42,11 +42,13 @@ export function ItemsBySku() {
         <section className="space-y-3">
             <div className="flex justify-between items-center">
                 <h2 className="text-sm font-semibold text-ink">Receta de Material de Empaque</h2>
-                <CustomFilledButton
-                    label="Agregar Item"
-                    type="button"
-                    onClick={() => setModal(true)}
-                />
+                <Can permission="sku-packing-materials.manage">
+                    <CustomFilledButton
+                        label="Agregar Item"
+                        type="button"
+                        onClick={() => setModal(true)}
+                    />
+                </Can>
             </div>
 
             <ModalCreateSkuPackingMaterial
@@ -85,8 +87,8 @@ export function ItemsBySku() {
                                 <Td>
                                     <ActionsMenu
                                         items={[
-                                            { label: "Editar", icon: <EditIcon />, onClick: () => navigate(`?packingMaterialItemId=${item.id}`), danger: false },
-                                            { label: "Eliminar", icon: <TrashIcon />, onClick: () => handleDeleteItem(`${item.id}`), danger: true },
+                                            { label: "Editar", permission: "sku-packing-materials.manage", icon: <EditIcon />, onClick: () => navigate(`?packingMaterialItemId=${item.id}`), danger: false },
+                                            { label: "Eliminar", permission: "sku-packing-materials.manage", icon: <TrashIcon />, onClick: () => handleDeleteItem(`${item.id}`), danger: true },
                                         ]}
                                     />
                                 </Td>

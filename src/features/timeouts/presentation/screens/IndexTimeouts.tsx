@@ -1,4 +1,4 @@
-import { FiltersButton, FiltersDrawer, BulkUploadModal, type BulkUploadColumn, ActionsMenu, CustomFilledButton, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination } from "@/features/shared/shared";
+import { FiltersButton, FiltersDrawer, BulkUploadModal, type BulkUploadColumn, ActionsMenu, CustomFilledButton, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination, Can } from "@/features/shared/shared";
 import { EditIcon, EyeIcon, PlusIcon, UploadIcon } from "lucide-react";
 import { timeoutProvider, useTimeoutFilters, timeoutFilterFields } from "@/features/timeouts/timeouts";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -31,18 +31,22 @@ export function IndexTimeouts() {
                 <Title title="Tiempos Muertos" subtitle="Listado de tiempos muertos registrados" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
-                    <CustomFilledButton
-                        label="Carga Masiva"
-                        type="button"
-                        icon={<UploadIcon />}
-                        onClick={() => setBulkUpload(true)}
-                    />
-                    <CustomFilledButton
-                        label="Crear Tiempo Muerto"
-                        type="button"
-                        icon={<PlusIcon />}
-                        onClick={() => navigate('/tiempos-muertos/crear')}
-                    />
+                    <Can permission="timeouts.manage">
+                        <CustomFilledButton
+                            label="Carga Masiva"
+                            type="button"
+                            icon={<UploadIcon />}
+                            onClick={() => setBulkUpload(true)}
+                        />
+                    </Can>
+                    <Can permission="timeouts.manage">
+                        <CustomFilledButton
+                            label="Crear Tiempo Muerto"
+                            type="button"
+                            icon={<PlusIcon />}
+                            onClick={() => navigate('/tiempos-muertos/crear')}
+                        />
+                    </Can>
                 </div>
             </div>
 
@@ -80,7 +84,7 @@ export function IndexTimeouts() {
                                     <ActionsMenu
                                         items={[
                                             { label: "Ver Detalles", icon: <EyeIcon />, onClick: () => navigate(`/tiempos-muertos/${item.id}`) },
-                                            { label: "Editar", icon: <EditIcon />, onClick: () => navigate(`/tiempos-muertos/${item.id}/editar`) },
+                                            { label: "Editar", permission: "timeouts.manage", icon: <EditIcon />, onClick: () => navigate(`/tiempos-muertos/${item.id}/editar`) },
                                         ]}
                                     />
                                 </Td>

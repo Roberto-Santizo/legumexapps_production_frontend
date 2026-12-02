@@ -1,4 +1,4 @@
-import { CustomFilledButton } from "@/features/shared/shared";
+import { CustomFilledButton, Can } from "@/features/shared/shared";
 import { PositionOutlineButton, positionsSummaryLabel } from "@/features/positions/positions";
 import { PlusIcon, UploadIcon, UserCogIcon } from "lucide-react";
 
@@ -23,9 +23,13 @@ export function PositionsHeader({ count, active, onAdd, onBulkUpload }: Props) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-                <PositionOutlineButton label="Carga masiva" icon={<UploadIcon />} onClick={onBulkUpload} />
+                <Can permission="positions.manage">
+                    <PositionOutlineButton label="Carga masiva" icon={<UploadIcon />} onClick={onBulkUpload} />
+                </Can>
                 {count > 0 && (
-                    <CustomFilledButton label="Crear posición" type="button" icon={<PlusIcon className="size-4" />} onClick={onAdd} />
+                    <Can permission="positions.manage">
+                        <CustomFilledButton label="Crear posición" type="button" icon={<PlusIcon className="size-4" />} onClick={onAdd} />
+                    </Can>
                 )}
             </div>
         </div>

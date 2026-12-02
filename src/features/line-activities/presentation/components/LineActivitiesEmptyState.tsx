@@ -1,4 +1,4 @@
-import { CustomFilledButton } from "@/features/shared/shared";
+import { CustomFilledButton, Can } from "@/features/shared/shared";
 import { UserPlusIcon } from "lucide-react";
 
 type Props = {
@@ -13,7 +13,9 @@ export function LineActivitiesEmptyState({ onAdd }: Props) {
                 <p className="text-sm font-medium text-ink">SKU sin actividades configuradas</p>
                 <p className="mt-1 text-sm text-ink-muted">Asigna las actividades que requiere este SKU y cuántas personas necesita cada una.</p>
             </div>
-            <CustomFilledButton label="Asignar actividad" type="button" onClick={onAdd} />
+            <Can permission="performances.manage">
+                <CustomFilledButton label="Asignar actividad" type="button" onClick={onAdd} />
+            </Can>
         </div>
     )
 }

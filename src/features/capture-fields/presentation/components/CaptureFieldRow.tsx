@@ -12,8 +12,8 @@ type Props = {
 export function CaptureFieldRow({ field, onShow, onEdit, onDelete }: Props) {
     const items: ActionMenuItem[] = [
         { label: "Ver Detalles", icon: <EyeIcon />, onClick: () => onShow(field) },
-        ...(canEditCaptureField(field) ? [{ label: "Editar", icon: <EditIcon />, onClick: () => onEdit(field) }] : []),
-        ...(canDeleteCaptureField(field) ? [{ label: "Eliminar", icon: <Trash2Icon />, onClick: () => onDelete(field), danger: true }] : []),
+        ...(canEditCaptureField(field) ? [{ label: "Editar", permission: "capture-fields.manage" as const, icon: <EditIcon />, onClick: () => onEdit(field) }] : []),
+        ...(canDeleteCaptureField(field) ? [{ label: "Eliminar", permission: "capture-fields.manage" as const, icon: <Trash2Icon />, onClick: () => onDelete(field), danger: true }] : []),
     ];
 
     return (

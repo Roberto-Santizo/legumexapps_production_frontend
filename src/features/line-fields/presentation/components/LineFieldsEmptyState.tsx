@@ -1,4 +1,4 @@
-import { CustomFilledButton } from "@/features/shared/shared";
+import { CustomFilledButton, Can } from "@/features/shared/shared";
 import { ListPlusIcon } from "lucide-react";
 
 type Props = {
@@ -13,7 +13,7 @@ export function LineFieldsEmptyState({ onAdd }: Props) {
                 <p className="text-sm font-medium text-ink">Línea sin campos configurados</p>
                 <p className="mt-1 text-sm text-ink-muted">Agrega los datos que el personal registrará en esta línea.</p>
             </div>
-            {onAdd && <CustomFilledButton label="Agregar campos" type="button" onClick={onAdd} />}
+            {onAdd && <Can permission="lines.manage"><CustomFilledButton label="Agregar campos" type="button" onClick={onAdd} /></Can>}
         </div>
     )
 }

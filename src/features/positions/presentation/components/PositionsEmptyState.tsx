@@ -1,4 +1,4 @@
-import { CustomFilledButton } from "@/features/shared/shared";
+import { CustomFilledButton, Can } from "@/features/shared/shared";
 import { UserCogIcon } from "lucide-react";
 
 type Props = {
@@ -13,7 +13,9 @@ export function PositionsEmptyState({ onAdd }: Props) {
                 <p className="text-sm font-medium text-ink">SKU sin posiciones registradas</p>
                 <p className="mt-1 text-sm text-ink-muted">Crea los puestos que requiere este SKU y asigna a cada uno una de sus actividades.</p>
             </div>
-            <CustomFilledButton label="Crear posición" type="button" onClick={onAdd} />
+            <Can permission="positions.manage">
+                <CustomFilledButton label="Crear posición" type="button" onClick={onAdd} />
+            </Can>
         </div>
     )
 }

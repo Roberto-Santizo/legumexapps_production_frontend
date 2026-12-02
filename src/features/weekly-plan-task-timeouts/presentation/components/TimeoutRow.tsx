@@ -43,8 +43,8 @@ export function TimeoutRow({ timeout, editable, onEdit, onDelete }: Props) {
                 <td className="px-3 py-3.5 text-right">
                     <ActionsMenu
                         items={[
-                            { label: "Editar", icon: <PencilIcon />, onClick: () => onEdit(timeout) },
-                            { label: "Eliminar", icon: <Trash2Icon />, onClick: () => onDelete(timeout), danger: true },
+                            { label: "Editar", permission: "weekly-plan-tasks.execute", icon: <PencilIcon />, onClick: () => onEdit(timeout) },
+                            { label: "Eliminar", permission: "weekly-plan-tasks.execute", icon: <Trash2Icon />, onClick: () => onDelete(timeout), danger: true },
                         ]}
                     />
                 </td>

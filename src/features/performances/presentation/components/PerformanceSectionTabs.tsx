@@ -1,14 +1,15 @@
-import { performanceSectionTabs, type PerformanceSectionTab } from "@/features/performances/performances";
+import { type PerformanceSectionTab, type PerformanceSectionTabItem } from "@/features/performances/performances";
 
 type Props = {
-    value: PerformanceSectionTab;
+    tabs: readonly PerformanceSectionTabItem[];
+    value?: PerformanceSectionTab;
     onChange: (tab: PerformanceSectionTab) => void;
 }
 
-export function PerformanceSectionTabs({ value, onChange }: Props) {
+export function PerformanceSectionTabs({ tabs, value, onChange }: Props) {
     return (
         <div className="flex gap-1 overflow-x-auto border-b border-line" role="tablist" aria-label="Configuración del SKU de línea">
-            {performanceSectionTabs.map(item => (
+            {tabs.map(item => (
                 <button
                     key={item.id}
                     type="button"

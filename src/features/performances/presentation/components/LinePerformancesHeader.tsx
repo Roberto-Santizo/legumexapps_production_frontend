@@ -1,4 +1,4 @@
-import { CustomFilledButton } from "@/features/shared/shared";
+import { CustomFilledButton, Can } from "@/features/shared/shared";
 import { configurationsCountLabel } from "@/features/performances/performances";
 import { PlusIcon, SlidersHorizontalIcon } from "lucide-react";
 
@@ -23,7 +23,9 @@ export function LinePerformancesHeader({ count, onAdd }: Props) {
             </div>
 
             {count > 0 && (
-                <CustomFilledButton label="Agregar SKU" type="button" icon={<PlusIcon className="size-4" />} onClick={onAdd} />
+                <Can permission="performances.manage">
+                    <CustomFilledButton label="Agregar SKU" type="button" icon={<PlusIcon className="size-4" />} onClick={onAdd} />
+                </Can>
             )}
         </div>
     )

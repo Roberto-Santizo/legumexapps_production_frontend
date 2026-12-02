@@ -93,7 +93,8 @@ Backend contract: `feat-references/route-permissions.md`. Every API route except
 
 - Routes: each group in `router.tsx` is wrapped in `<RequirePermission permission=… />` or `<RequirePermission adminOnly />` inside `ProtectedLayout`; without access it renders `Forbidden`. Index/show use `<x>.view`, crear/editar use `<x>.manage`.
 - Menu: `NavItem` carries `permission` / `adminOnly`; `CustomSideBar` renders `getVisibleNavSections(canAccess)` (empty sections are dropped).
-- In screens: `usePermissions().hasPermission(required)` or `<Can permission=…>` to hide buttons/tabs.
+- In screens: `usePermissions().hasPermission(required)` or `<Can permission=…>` to hide buttons. `ActionMenuItem` accepts `permission` / `adminOnly` and `ActionsMenu` drops items the user can't use (and renders nothing when none is left; inside conditional spreads use `as const` on the permission literal). Create/bulk upload/edit/delete → `<x>.manage`; task start/end, captures, timeouts, observations and staff changes → `weekly-plan-tasks.execute` (ANDed into the panels' `editable` flag); task create/edit/delete, assign date, split → `weekly-plan-tasks.manage`; draft confirm → `draft-weekly-plans.confirm`; delivering packing material → `packing-material-transactions.manage`.
+- Section tabs (`lineSectionTabs`, `performanceSectionTabs`) carry a `permission`; `useLineSectionTab` / `usePerformanceSectionTab` return only the allowed `tabs`, and screens mount a panel only when `hasLineSectionTab` / `hasPerformanceSectionTab` say so (hidden panels would still fetch).
 - 403: the axios response interceptor shows one warning toast per 3 s for `GET` 403s (mutations already toast via `onError`) and never logs out; `isForbiddenError(error)` (message equals `FORBIDDEN_MESSAGE`) stops TanStack Query retries.
 
 ### Notifications

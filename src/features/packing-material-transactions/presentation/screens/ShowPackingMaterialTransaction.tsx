@@ -99,8 +99,8 @@ export function ShowPackingMaterialTransaction() {
                                     <Td>
                                         <ActionsMenu
                                             items={[
-                                                { label: "Editar", icon: <EditIcon />, onClick: () => openUpdateModal(item.id), danger: false },
-                                                { label: "Eliminar", icon: <TrashIcon />, onClick: () => handleDeleteItem(`${item.id}`), danger: true },
+                                                { label: "Editar", permission: "packing-material-transactions.manage", icon: <EditIcon />, onClick: () => openUpdateModal(item.id), danger: false },
+                                                { label: "Eliminar", permission: "packing-material-transactions.manage", icon: <TrashIcon />, onClick: () => handleDeleteItem(`${item.id}`), danger: true },
                                             ]}
                                         />
                                     </Td>

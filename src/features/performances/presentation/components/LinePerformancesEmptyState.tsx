@@ -1,4 +1,4 @@
-import { CustomFilledButton } from "@/features/shared/shared";
+import { CustomFilledButton, Can } from "@/features/shared/shared";
 import { PackagePlusIcon } from "lucide-react";
 
 type Props = {
@@ -13,7 +13,9 @@ export function LinePerformancesEmptyState({ onAdd }: Props) {
                 <p className="text-sm font-medium text-ink">La línea no tiene SKUs configurados</p>
                 <p className="mt-1 text-sm text-ink-muted">Agrega un SKU con su rendimiento para definir sus actividades y posiciones.</p>
             </div>
-            <CustomFilledButton label="Agregar SKU" type="button" onClick={onAdd} />
+            <Can permission="performances.manage">
+                <CustomFilledButton label="Agregar SKU" type="button" onClick={onAdd} />
+            </Can>
         </div>
     )
 }

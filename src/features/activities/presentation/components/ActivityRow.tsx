@@ -12,8 +12,8 @@ type Props = {
 export function ActivityRow({ activity, onShow, onEdit, onDelete }: Props) {
     const items: ActionMenuItem[] = [
         { label: "Ver Detalles", icon: <EyeIcon />, onClick: () => onShow(activity) },
-        { label: "Editar", icon: <EditIcon />, onClick: () => onEdit(activity) },
-        { label: "Eliminar", icon: <Trash2Icon />, onClick: () => onDelete(activity), danger: true },
+        { label: "Editar", permission: "activities.manage", icon: <EditIcon />, onClick: () => onEdit(activity) },
+        { label: "Eliminar", permission: "activities.manage", icon: <Trash2Icon />, onClick: () => onDelete(activity), danger: true },
     ];
 
     return (
