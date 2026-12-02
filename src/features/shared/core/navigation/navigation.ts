@@ -47,6 +47,12 @@ export const NAV_SECTIONS: NavSection[] = [
             { to: "/asistente-tareas", text: "Asistente de Tareas", icon: Sparkles },
         ],
     },
+    {
+        label: "Administración",
+        items: [
+            { to: "/usuarios", text: "Usuarios", icon: Users },
+        ],
+    },
 ];
 
 const ALL_NAV_ITEMS = NAV_SECTIONS.flatMap(section => section.items);
