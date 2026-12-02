@@ -18,6 +18,7 @@ export function PerformanceSelectFormField<T extends FieldValues>({ label = 'SKU
             {...props}
             label={label}
             queryKey="searchPerformanceOptions"
+            requiredPermission="performances.view"
             search={searchPerformanceOptions}
             placeholder="Buscar por SKU"
             noOptionsMessage="Ningún rendimiento coincide con ese SKU"

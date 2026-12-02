@@ -1,5 +1,5 @@
 import { rawMaterialOptions, rawMaterialProvider } from "@/features/raw-materials/raw-materials";
-import { SelectFormField, TextFormField } from "@/features/shared/shared";
+import { SelectFormField, TextFormField, usePermissions } from "@/features/shared/shared";
 import { useQuery } from "@tanstack/react-query";
 import type { Control, FieldErrors, UseFormRegister } from "react-hook-form";
 import type { SkuRawMaterialForm } from "@/features/skus-raw-materials/skus-raw-materials";
@@ -11,12 +11,16 @@ type Props = {
 }
 
 export function SkuRawMaterialFormComponent({ register, errors, control }: Props) {
+    const { hasPermission } = usePermissions();
+    const canListRawMaterials = hasPermission('raw-materials.view');
+
     const { data: rawMaterialsData } = useQuery({
         queryKey: ['getRawMaterialItems'],
-        queryFn: () => rawMaterialProvider.getRawMaterialItems('', '')
+        queryFn: () => rawMaterialProvider.getRawMaterialItems('', ''),
+        enabled: canListRawMaterials
     });
 
-    if (rawMaterialsData) return (
+    if (rawMaterialsData || !canListRawMaterials) return (
         <>
             <TextFormField<SkuRawMaterialForm>
                 name="percentage"
@@ -38,7 +42,8 @@ export function SkuRawMaterialFormComponent({ register, errors, control }: Props
                 label="Materia Prima"
                 control={control}
                 validation={{ required: 'El campo es requerido' }}
-                options={rawMaterialOptions(rawMaterialsData.data)}
+                options={rawMaterialOptions(rawMaterialsData?.data ?? [])}
+                requiredPermission="raw-materials.view"
                 errorMessage={errors.raw_material_id?.message}
             />
         </>

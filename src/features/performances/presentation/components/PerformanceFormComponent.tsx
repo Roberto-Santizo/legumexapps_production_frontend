@@ -1,6 +1,6 @@
 import { linesOptions, linesRepositoryProvider } from "@/features/lines/lines";
 import { paymentMethodOptions, type PerformanceForm } from "@/features/performances/performances";
-import { SelectFormField, TextFormField } from "@/features/shared/shared";
+import { SelectFormField, TextFormField, usePermissions } from "@/features/shared/shared";
 import { skuOptions, skuProvider } from "@/features/skus/skus";
 import { useQuery } from "@tanstack/react-query";
 import type { Control, FieldErrors, UseFormRegister } from "react-hook-form";
@@ -13,24 +13,33 @@ type Props = {
 }
 
 export function PerformanceFormComponent({ register, errors, control, lineLocked = false }: Props) {
+    const { hasPermission } = usePermissions();
+    const canListSkus = hasPermission('skus.view');
+    const canListLines = hasPermission('lines.view');
+
     const { data: skusData } = useQuery({
         queryKey: ['getSkus'],
-        queryFn: () => skuProvider.getSkus('', '')
+        queryFn: () => skuProvider.getSkus('', ''),
+        enabled: canListSkus
     });
 
     const { data: linesData } = useQuery({
         queryKey: ['getLines'],
-        queryFn: () => linesRepositoryProvider.getLines('', '')
+        queryFn: () => linesRepositoryProvider.getLines('', ''),
+        enabled: canListLines
     });
 
-    if (linesData && skusData) return (
+    const ready = (!canListSkus || skusData) && (!canListLines || linesData);
+
+    if (ready) return (
         <>
             <SelectFormField<PerformanceForm>
                 name="sku_id"
                 label="SKU"
                 control={control}
                 validation={{ required: 'El campo es requerido' }}
-                options={skuOptions(skusData.data)}
+                options={skuOptions(skusData?.data ?? [])}
+                requiredPermission="skus.view"
                 errorMessage={errors.sku_id?.message}
             />
 
@@ -39,7 +48,8 @@ export function PerformanceFormComponent({ register, errors, control, lineLocked
                 label="Línea"
                 control={control}
                 validation={{ required: 'El campo es requerido' }}
-                options={linesOptions(linesData.data)}
+                options={linesOptions(linesData?.data ?? [])}
+                requiredPermission="lines.view"
                 errorMessage={errors.line_id?.message}
                 disabled={lineLocked}
             />

@@ -1,4 +1,4 @@
-import { CustomFilledButton, CustomForm, Modal } from "@/features/shared/shared";
+import { CustomFilledButton, CustomForm, Modal, PermissionNotice, usePermissions } from "@/features/shared/shared";
 import { activitiesQueryKey, activityProvider } from "@/features/activities/activities";
 import { AssignLineActivityFormComponent, availableActivityOptions, useAssignLineActivity, type AssignLineActivityForm, type LineActivity } from "@/features/line-activities/line-activities";
 import { useQuery } from "@tanstack/react-query";
@@ -28,10 +28,13 @@ export function ModalAssignLineActivity({ open, close, lineSkuId, assigned }: Pr
 
     const { assignActivity, isAssigning } = useAssignLineActivity({ lineSkuId, onSuccess: handleClose });
 
+    const { hasPermission } = usePermissions();
+    const canListActivities = hasPermission('activities.view');
+
     const { data, isLoading, isError, error } = useQuery({
         queryKey: [...activitiesQueryKey, 'catalog'],
         queryFn: () => activityProvider.getActivities('', ''),
-        enabled: open,
+        enabled: open && canListActivities,
         retry: false
     });
 
@@ -41,6 +44,8 @@ export function ModalAssignLineActivity({ open, close, lineSkuId, assigned }: Pr
 
     return (
         <Modal modal={open} closeModal={handleClose} title="Asignar actividad" width="sm:max-w-lg">
+            {!canListActivities && <PermissionNotice permission="activities.view" message="No tienes permiso para consultar el catálogo de actividades." />}
+
             {isLoading && <div className="h-40 animate-pulse rounded-xl bg-canvas motion-reduce:animate-none" />}
 
             {isError && <p className="text-sm text-red-500">{error.message}</p>}

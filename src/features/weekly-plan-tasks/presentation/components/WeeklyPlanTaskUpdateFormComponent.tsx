@@ -1,4 +1,4 @@
-import { DateFormField, SelectFormField, TextFormField } from "@/features/shared/shared";
+import { DateFormField, SelectFormField, TextFormField, usePermissions } from "@/features/shared/shared";
 import { peformancesOptions, performanceProvider } from "@/features/performances/performances";
 import { useQuery } from "@tanstack/react-query";
 import type { Control, FieldErrors, UseFormRegister } from "react-hook-form";
@@ -11,19 +11,24 @@ type Props = {
 }
 
 export function WeeklyPlanTaskUpdateFormComponent({ register, errors, control }: Props) {
+    const { hasPermission } = usePermissions();
+    const canListPerformances = hasPermission('performances.view');
+
     const { data: performancesData } = useQuery({
         queryKey: ['getPerformances'],
-        queryFn: () => performanceProvider.getPerformances('', '')
+        queryFn: () => performanceProvider.getPerformances('', ''),
+        enabled: canListPerformances
     });
 
-    if (performancesData) return (
+    if (performancesData || !canListPerformances) return (
         <>
             <SelectFormField<WeeklyPlanTaskUpdateForm>
                 name="line_sku_id"
                 label="SKU"
                 control={control}
                 validation={{ required: 'El campo es requerido' }}
-                options={peformancesOptions(performancesData.data)}
+                options={peformancesOptions(performancesData?.data ?? [])}
+                requiredPermission="performances.view"
                 errorMessage={errors.line_sku_id?.message}
             />
 

@@ -1,5 +1,5 @@
 import { clientProvider } from "@/features/clients/clients";
-import { SelectFormField, TextFormField } from "@/features/shared/shared";
+import { SelectFormField, TextFormField, usePermissions } from "@/features/shared/shared";
 import { useQuery } from "@tanstack/react-query";
 import type { Control, FieldErrors, UseFormRegister } from "react-hook-form";
 import type { SkuForm } from "@/features/skus/skus";
@@ -11,9 +11,12 @@ type Props = {
 }
 
 export function SkuFormComponent({ register, errors, control }: Props) {
+    const { hasPermission } = usePermissions();
+
     const { data } = useQuery({
         queryKey: ['getClients'],
-        queryFn: () => clientProvider.getClients('', '')
+        queryFn: () => clientProvider.getClients('', ''),
+        enabled: hasPermission('clients.view')
     });
 
     const clientOptions = data?.data.map(client => ({ value: client.id, label: client.name })) ?? [];
@@ -66,6 +69,7 @@ export function SkuFormComponent({ register, errors, control }: Props) {
                 control={control}
                 validation={{ required: 'El campo es requerido' }}
                 options={clientOptions}
+                requiredPermission="clients.view"
                 errorMessage={errors.client_id?.message}
             />
         </>

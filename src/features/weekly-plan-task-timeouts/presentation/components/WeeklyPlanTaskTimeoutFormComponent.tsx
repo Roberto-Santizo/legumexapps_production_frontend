@@ -1,4 +1,4 @@
-import { SelectFormField, TextAreaFormField } from "@/features/shared/shared";
+import { SelectFormField, TextAreaFormField, usePermissions } from "@/features/shared/shared";
 import { timeoutOptions, timeoutProvider } from "@/features/timeouts/timeouts";
 import { toNullableText, type WeeklyPlanTaskTimeoutForm } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
 import { useQuery } from "@tanstack/react-query";
@@ -11,9 +11,12 @@ type Props = {
 }
 
 export function WeeklyPlanTaskTimeoutFormComponent({ register, errors, control }: Props) {
+    const { hasPermission } = usePermissions();
+
     const { data, isLoading } = useQuery({
         queryKey: ['getTimeouts'],
-        queryFn: () => timeoutProvider.getTimeouts('', '')
+        queryFn: () => timeoutProvider.getTimeouts('', ''),
+        enabled: hasPermission('timeouts.view')
     });
 
     if (isLoading) return (
@@ -28,6 +31,7 @@ export function WeeklyPlanTaskTimeoutFormComponent({ register, errors, control }
                 control={control}
                 validation={{ required: 'El tipo de tiempo muerto es obligatorio' }}
                 options={timeoutOptions(data?.data ?? [])}
+                requiredPermission="timeouts.view"
                 errorMessage={errors.timeout_id?.message}
             />
 
