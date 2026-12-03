@@ -1,4 +1,4 @@
-import { FiltersButton, FiltersDrawer, ActionsMenu, CustomFilledButton, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, useNotification, usePagination } from "@/features/shared/shared";
+import { FiltersButton, FiltersDrawer, ActionsMenu, CustomFilledButton, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, useNotification, usePagination, Can } from "@/features/shared/shared";
 import { EditIcon, EyeIcon, PlusIcon, TrashIcon } from "lucide-react";
 import { draftWeeklyPlanProvider, useDraftWeeklyPlanFilters, draftWeeklyPlanFilterFields } from "@/features/draft-weekly-plans/draft-weekly-plans";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -38,12 +38,14 @@ export function IndexDraftWeeklyPlans() {
                 <Title title="Planes Semanales Borrador" subtitle="Listado de planes semanales borrador registrados" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
-                    <CustomFilledButton
-                        label="Crear Plan"
-                        type="button"
-                        icon={<PlusIcon />}
-                        onClick={() => navigate('/draft-planes-semanales/crear')}
-                    />
+                    <Can permission="draft-weekly-plans.manage">
+                        <CustomFilledButton
+                            label="Crear Plan"
+                            type="button"
+                            icon={<PlusIcon />}
+                            onClick={() => navigate('/draft-planes-semanales/crear')}
+                        />
+                    </Can>
                 </div>
             </div>
 
@@ -75,8 +77,8 @@ export function IndexDraftWeeklyPlans() {
                                      <ActionsMenu
                                         items={[
                                             { label: "Ver Detalles", icon: <EyeIcon />, onClick: () => navigate(`/draft-planes-semanales/${item.id}`) },
-                                            { label: "Editar", icon: <EditIcon />, onClick: () => navigate(`/draft-planes-semanales/${item.id}/editar`) },
-                                            { label: "Eliminar", icon: <TrashIcon />, onClick: () => handleDeleteItem(`${item.id}`), danger: true },
+                                            { label: "Editar", permission: "draft-weekly-plans.manage", icon: <EditIcon />, onClick: () => navigate(`/draft-planes-semanales/${item.id}/editar`) },
+                                            { label: "Eliminar", permission: "draft-weekly-plans.manage", icon: <TrashIcon />, onClick: () => handleDeleteItem(`${item.id}`), danger: true },
                                         ]}
                                     />
                                 </Td>

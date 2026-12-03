@@ -1,4 +1,4 @@
-import { CustomFilledButton, ErrorComponent, FiltersButton, FiltersDrawer, LoadingData, Pagination, Table, Tbody, Th, Thead, Title, usePagination } from "@/features/shared/shared";
+import { CustomFilledButton, ErrorComponent, FiltersButton, FiltersDrawer, LoadingData, Pagination, Table, Tbody, Th, Thead, Title, usePagination, Can } from "@/features/shared/shared";
 import { CaptureFieldRow, captureFieldFilterFields, captureFieldsProvider, useCaptureFieldFilters, useDeleteCaptureField } from "@/features/capture-fields/capture-fields";
 import { PlusIcon } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -27,12 +27,14 @@ export function IndexCaptureFields() {
                 <Title title="Campos de Captura" subtitle="Catálogo de datos que las líneas pueden registrar" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
-                    <CustomFilledButton
-                        label="Crear Campo"
-                        type="button"
-                        icon={<PlusIcon />}
-                        onClick={() => navigate('/campos-captura/crear')}
-                    />
+                    <Can permission="capture-fields.manage">
+                        <CustomFilledButton
+                            label="Crear Campo"
+                            type="button"
+                            icon={<PlusIcon />}
+                            onClick={() => navigate('/campos-captura/crear')}
+                        />
+                    </Can>
                 </div>
             </div>
 

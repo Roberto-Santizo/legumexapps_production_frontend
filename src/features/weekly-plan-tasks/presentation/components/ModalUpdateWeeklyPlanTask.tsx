@@ -1,5 +1,5 @@
 import { CustomFilledButton, CustomForm, Modal, useNotification } from "@/features/shared/shared";
-import { WeeklyPlanTaskUpdateFormComponent, weeklyPlanTaskProvider, type WeeklyPlanTaskUpdateForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { toWeeklyPlanTaskUpdateFormValues, toWeeklyPlanTaskUpdatePayload, WeeklyPlanTaskUpdateFormComponent, weeklyPlanTaskProvider, type WeeklyPlanTaskUpdateForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -41,13 +41,10 @@ export function ModalUpdateWeeklyPlanTask({ modal, closeModal, refetch, taskId }
     });
 
     useEffect(() => {
-        if (data) {
-            const { boxes, produced_boxes, pallets, produced_pallets, hours, weighed_pounds, waste_pounds, destination, operation_date, start_date, end_date, weekly_plan_id, line_sku_id } = data;
-            setValues({ boxes, produced_boxes, pallets, produced_pallets, hours, weighed_pounds, waste_pounds, destination, operation_date, start_date, end_date, weekly_plan_id, line_sku_id });
-        }
+        if (data) setValues(toWeeklyPlanTaskUpdateFormValues(data));
     }, [data]);
 
-    const onSubmit = (payload: WeeklyPlanTaskUpdateForm) => mutate(payload);
+    const onSubmit = (form: WeeklyPlanTaskUpdateForm) => mutate(toWeeklyPlanTaskUpdatePayload(form));
 
     return (
         <Modal modal={modal} closeModal={closeModal} title="Editar Tarea de Plan Semanal">

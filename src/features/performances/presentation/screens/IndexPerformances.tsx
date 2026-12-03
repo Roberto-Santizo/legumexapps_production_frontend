@@ -1,4 +1,4 @@
-import { FiltersButton, FiltersDrawer, BulkUploadModal, type BulkUploadColumn, CustomFilledButton, Loading, Pagination, Title, usePagination } from "@/features/shared/shared";
+import { FiltersButton, FiltersDrawer, BulkUploadModal, type BulkUploadColumn, CustomFilledButton, Loading, Pagination, Title, usePagination, Can } from "@/features/shared/shared";
 import { PlusIcon, UploadIcon } from "lucide-react";
 import { createPerformancePath, editPerformancePath, invalidatePerformanceQueries, performanceFilterFields, performanceProvider, performancesQueryKey, PerformancesTable, showPerformancePath, useDeletePerformance, usePerformancesFilters, useTogglePerformanceStatus } from "@/features/performances/performances";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -37,18 +37,22 @@ export function IndexPerformances() {
                 <Title title="Rendimientos" subtitle="Listado de rendimientos registrados" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
-                    <CustomFilledButton
-                        label="Carga Masiva"
-                        type="button"
-                        icon={<UploadIcon />}
-                        onClick={() => setBulkUpload(true)}
-                    />
-                    <CustomFilledButton
-                        label="Crear Rendimiento"
-                        type="button"
-                        icon={<PlusIcon />}
-                        onClick={() => navigate(createPerformancePath())}
-                    />
+                    <Can permission="performances.manage">
+                        <CustomFilledButton
+                            label="Carga Masiva"
+                            type="button"
+                            icon={<UploadIcon />}
+                            onClick={() => setBulkUpload(true)}
+                        />
+                    </Can>
+                    <Can permission="performances.manage">
+                        <CustomFilledButton
+                            label="Crear Rendimiento"
+                            type="button"
+                            icon={<PlusIcon />}
+                            onClick={() => navigate(createPerformancePath())}
+                        />
+                    </Can>
                 </div>
             </div>
 

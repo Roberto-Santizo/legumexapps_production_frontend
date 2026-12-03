@@ -30,8 +30,8 @@ export function DraftWeeklyPlanTaskComponent({ task, setTaskId, deleteTask }: Pr
                     <div className="-mr-1 shrink-0 opacity-70 transition group-hover:opacity-100 group-focus-within:opacity-100">
                         <ActionsMenu
                             items={[
-                                { label: "Editar", icon: <EditIcon />, onClick: () => setTaskId(`${task.id}`), danger: false },
-                                { label: "Eliminar", icon: <TrashIcon />, onClick: () => deleteTask(`${task.id}`), danger: true },
+                                { label: "Editar", permission: "draft-weekly-plans.manage", icon: <EditIcon />, onClick: () => setTaskId(`${task.id}`), danger: false },
+                                { label: "Eliminar", permission: "draft-weekly-plans.manage", icon: <TrashIcon />, onClick: () => deleteTask(`${task.id}`), danger: true },
                             ]}
                         />
                     </div>

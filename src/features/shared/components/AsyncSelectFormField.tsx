@@ -2,7 +2,9 @@ import { useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Controller, type Control, type FieldValues, type Path, type RegisterOptions } from "react-hook-form";
 import Select from "react-select";
-import { useDebouncedValue, type Option } from "@/features/shared/shared";
+import { useDebouncedValue, type Option, type PermissionRequirement } from "@/features/shared/shared";
+import { usePermissions } from "@/features/shared/hooks/usePermission";
+import { PermissionNotice } from "./PermissionNotice";
 
 type Props<T extends FieldValues> = {
     label: string;
@@ -16,6 +18,7 @@ type Props<T extends FieldValues> = {
     disabled?: boolean;
     placeholder?: string;
     noOptionsMessage?: string;
+    requiredPermission?: PermissionRequirement;
 };
 
 export function AsyncSelectFormField<T extends FieldValues>({
@@ -29,8 +32,11 @@ export function AsyncSelectFormField<T extends FieldValues>({
     errorMessage,
     disabled = false,
     placeholder = 'Escribe para buscar',
-    noOptionsMessage = 'Sin resultados'
+    noOptionsMessage = 'Sin resultados',
+    requiredPermission
 }: Props<T>) {
+    const { hasPermission } = usePermissions();
+    const locked = requiredPermission ? !hasPermission(requiredPermission) : false;
     const [term, setTerm] = useState('');
     const [isOpen, setIsOpen] = useState(false);
     const [picked, setPicked] = useState<Option | null>(null);
@@ -39,7 +45,7 @@ export function AsyncSelectFormField<T extends FieldValues>({
     const { data: options = [], isFetching, isError } = useQuery({
         queryKey: [queryKey, debouncedTerm],
         queryFn: () => search(debouncedTerm),
-        enabled: isOpen,
+        enabled: isOpen && !locked,
         placeholderData: keepPreviousData
     });
 
@@ -68,7 +74,7 @@ export function AsyncSelectFormField<T extends FieldValues>({
                         onMenuClose={() => setIsOpen(false)}
                         filterOption={null}
                         isLoading={isFetching}
-                        isDisabled={disabled}
+                        isDisabled={disabled || locked}
                         isSearchable
                         placeholder={placeholder}
                         noOptionsMessage={() => isError ? 'No se pudo completar la búsqueda. Intenta de nuevo.' : noOptionsMessage}
@@ -77,6 +83,8 @@ export function AsyncSelectFormField<T extends FieldValues>({
                     />
                 )}
             />
+
+            {locked && requiredPermission && <PermissionNotice permission={requiredPermission} />}
 
             <p className="text-red-400 text-xs">{errorMessage}</p>
         </div>

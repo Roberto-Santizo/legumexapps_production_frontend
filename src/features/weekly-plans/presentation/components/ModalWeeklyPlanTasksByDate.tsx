@@ -1,4 +1,4 @@
-import { getQueryParam, handleDeleteQueryParam, Modal, queryParamExists } from "@/features/shared/shared";
+import { getQueryParam, handleDeleteQueryParam, Modal, queryParamExists, usePermissions } from "@/features/shared/shared";
 import { DrawerTasksEmptyState, DrawerTasksFilters, DrawerTasksLoadingState, useDrawerTaskFilters, weeklyPlanTaskProvider } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { linesRepositoryProvider } from "@/features/lines/lines";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
@@ -20,10 +20,12 @@ export function ModalWeeklyPlanTasksByDate() {
         handleDeleteQueryParam(location, navigate, 'date');
     }
 
+    const { hasPermission } = usePermissions();
+
     const { data: lines } = useQuery({
         queryKey: ['getLinesModalWeeklyPlanTasksByDate'],
         queryFn: () => linesRepositoryProvider.getLines('', ''),
-        enabled: show
+        enabled: show && hasPermission('lines.view')
     });
 
     const { data, isLoading, isFetching, refetch } = useQuery({

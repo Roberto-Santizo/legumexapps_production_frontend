@@ -1,4 +1,4 @@
-import { CustomFilledButton, ErrorComponent, InformationField, Loading, Title } from "@/features/shared/shared";
+import { CustomFilledButton, ErrorComponent, InformationField, Loading, Title, Can } from "@/features/shared/shared";
 import { activityByIdQueryKey, activityProvider, useDeleteActivity } from "@/features/activities/activities";
 import { EditIcon, Trash2Icon } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -23,19 +23,23 @@ export function ShowActivity() {
                 <Title title={data.name} subtitle="Actividad del catálogo" />
 
                 <div className="flex gap-3">
-                    <CustomFilledButton
-                        label="Editar"
-                        type="button"
-                        icon={<EditIcon className="size-4" />}
-                        onClick={() => navigate(`/actividades/${data.id}/editar`)}
-                    />
-                    <CustomFilledButton
-                        label="Eliminar"
-                        type="button"
-                        icon={<Trash2Icon className="size-4" />}
-                        disabled={isDeleting}
-                        onClick={() => handleDeleteActivity(data)}
-                    />
+                    <Can permission="activities.manage">
+                        <CustomFilledButton
+                            label="Editar"
+                            type="button"
+                            icon={<EditIcon className="size-4" />}
+                            onClick={() => navigate(`/actividades/${data.id}/editar`)}
+                        />
+                    </Can>
+                    <Can permission="activities.manage">
+                        <CustomFilledButton
+                            label="Eliminar"
+                            type="button"
+                            icon={<Trash2Icon className="size-4" />}
+                            disabled={isDeleting}
+                            onClick={() => handleDeleteActivity(data)}
+                        />
+                    </Can>
                 </div>
             </div>
 

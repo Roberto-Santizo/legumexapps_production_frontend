@@ -1,4 +1,4 @@
-import { CustomFilledButton, useNotification } from "@/features/shared/shared";
+import { CustomFilledButton, useNotification, Can } from "@/features/shared/shared";
 import { AnimatePresence } from "framer-motion";
 import { ClipboardList, MapPinIcon, PackageIcon, PlusIcon, WorkflowIcon, XIcon } from "lucide-react";
 import { DraftWeeklyPlanTaskComponent, defaultDraftWeeklyPlanTaskFilters, draftWeeklyPlanTaskProvider, ModalCreateDraftWeeklyPlanTask, ModalUpdateDraftWeeklyPlanTask, useDraftWeeklyPlanTaskFilters, type DraftWeeklyPlanTaskFilters } from "@/features/draft-weekly-plan-tasks/draft-weekly-plan-tasks";
@@ -71,12 +71,14 @@ export function DraftWeeklyPlanTasksSidebar() {
         <aside className="flex w-full h-dvh hrink-0 flex-col space-y-3 lg:w-80 shadow-xl p-5">
             <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-ink">Tareas</h3>
-                <CustomFilledButton
-                    label="Crear"
-                    type="button"
-                    icon={<PlusIcon />}
-                    onClick={() => setCreateModal(true)}
-                />
+                <Can permission="draft-weekly-plans.manage">
+                    <CustomFilledButton
+                        label="Crear"
+                        type="button"
+                        icon={<PlusIcon />}
+                        onClick={() => setCreateModal(true)}
+                    />
+                </Can>
             </div>
 
             <div className="space-y-2 border-b border-line pb-3">

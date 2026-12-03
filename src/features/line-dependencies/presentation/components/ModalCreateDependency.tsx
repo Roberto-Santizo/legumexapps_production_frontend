@@ -1,4 +1,4 @@
-import { CustomFilledButton, CustomForm, Modal, SelectFormField, useNotification } from "@/features/shared/shared";
+import { CustomFilledButton, CustomForm, Modal, SelectFormField, useNotification, usePermissions } from "@/features/shared/shared";
 import { lineDependenciesRepositoryProvider, type LineDependencyForm } from "@/features/line-dependencies/line-dependencies";
 import { linesOptions, linesRepositoryProvider, type Line } from "@/features/lines/lines";
 import { useForm } from "react-hook-form";
@@ -21,9 +21,13 @@ export function ModalCreateDependency({ modal, closeModal, lineId }: Props) {
         reset,
     } = useForm<LineDependencyForm>();
 
+    const { hasPermission } = usePermissions();
+    const canListLines = hasPermission('lines.view');
+
     const { data } = useQuery({
         queryKey: ['getLines'],
-        queryFn: () => linesRepositoryProvider.getLines('', '', '')
+        queryFn: () => linesRepositoryProvider.getLines('', '', ''),
+        enabled: canListLines
     });
 
     const { mutate, isPending } = useMutation({
@@ -44,14 +48,15 @@ export function ModalCreateDependency({ modal, closeModal, lineId }: Props) {
         mutate(payload);
 
     }
-    if (data) return (
+    if (data || !canListLines) return (
         <Modal modal={modal} closeModal={closeModal} title="Agregar Línea Dependiente">
             <CustomForm onSubmit={handleSubmit(onSubmit)}>
                 <SelectFormField
                     label="Línea Dependiente"
                     control={control}
                     name="line_dependent_id"
-                    options={linesOptions(data.data)}
+                    options={linesOptions(data?.data ?? [])}
+                    requiredPermission="lines.view"
                     errorMessage={errors.line_dependent_id?.message}
                     validation={{ required: 'El campo es requerido' }}
                 />

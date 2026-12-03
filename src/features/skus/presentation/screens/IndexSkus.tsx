@@ -1,4 +1,4 @@
-import { FiltersButton, FiltersDrawer, BulkUploadModal, type BulkUploadColumn, ActionsMenu, CustomFilledButton, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination } from "@/features/shared/shared";
+import { FiltersButton, FiltersDrawer, BulkUploadModal, type BulkUploadColumn, ActionsMenu, CustomFilledButton, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination, Can } from "@/features/shared/shared";
 import { EditIcon, EyeIcon, PlusIcon, UploadIcon } from "lucide-react";
 import { skuProvider, useSkuFilters, skuFilterFields } from "@/features/skus/skus";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -35,18 +35,22 @@ export function IndexSkus() {
                 <Title title="SKUs" subtitle="Listado de SKUs registrados" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
-                    <CustomFilledButton
-                        label="Carga Masiva"
-                        type="button"
-                        icon={<UploadIcon />}
-                        onClick={() => setBulkUpload(true)}
-                    />
-                    <CustomFilledButton
-                        label="Crear SKU"
-                        type="button"
-                        icon={<PlusIcon />}
-                        onClick={() => navigate('/skus/crear')}
-                    />
+                    <Can permission="skus.manage">
+                        <CustomFilledButton
+                            label="Carga Masiva"
+                            type="button"
+                            icon={<UploadIcon />}
+                            onClick={() => setBulkUpload(true)}
+                        />
+                    </Can>
+                    <Can permission="skus.manage">
+                        <CustomFilledButton
+                            label="Crear SKU"
+                            type="button"
+                            icon={<PlusIcon />}
+                            onClick={() => navigate('/skus/crear')}
+                        />
+                    </Can>
                 </div>
             </div>
 
@@ -93,7 +97,7 @@ export function IndexSkus() {
                                     <ActionsMenu
                                         items={[
                                             { label: "Ver Detalles", icon: <EyeIcon />, onClick: () => navigate(`/skus/${item.code}`) },
-                                            { label: "Editar", icon: <EditIcon />, onClick: () => navigate(`/skus/${item.code}/editar`) },
+                                            { label: "Editar", permission: "skus.manage", icon: <EditIcon />, onClick: () => navigate(`/skus/${item.code}/editar`) },
                                         ]}
                                     />
                                 </Td>

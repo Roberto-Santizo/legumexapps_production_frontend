@@ -1,4 +1,4 @@
-import { CustomFilledButton, ErrorComponent, InformationField, Loading, Title } from "@/features/shared/shared";
+import { CustomFilledButton, ErrorComponent, InformationField, Loading, Title, Can } from "@/features/shared/shared";
 import { CaptureFieldTags, CaptureFieldValueList, canDeleteCaptureField, canEditCaptureField, captureFieldDataTypeLabels, captureFieldScopeLabel, captureFieldsProvider, useDeleteCaptureField } from "@/features/capture-fields/capture-fields";
 import { EditIcon, Trash2Icon } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -27,21 +27,25 @@ export function ShowCaptureField() {
 
                 <div className="flex gap-3">
                     {canEditCaptureField(data) && (
-                        <CustomFilledButton
-                            label="Editar"
-                            type="button"
-                            icon={<EditIcon className="size-4" />}
-                            onClick={() => navigate(`/campos-captura/${data.id}/editar`)}
-                        />
+                        <Can permission="capture-fields.manage">
+                            <CustomFilledButton
+                                label="Editar"
+                                type="button"
+                                icon={<EditIcon className="size-4" />}
+                                onClick={() => navigate(`/campos-captura/${data.id}/editar`)}
+                            />
+                        </Can>
                     )}
                     {canDeleteCaptureField(data) && (
-                        <CustomFilledButton
-                            label="Eliminar"
-                            type="button"
-                            icon={<Trash2Icon className="size-4" />}
-                            disabled={isDeleting}
-                            onClick={() => handleDeleteCaptureField(data)}
-                        />
+                        <Can permission="capture-fields.manage">
+                            <CustomFilledButton
+                                label="Eliminar"
+                                type="button"
+                                icon={<Trash2Icon className="size-4" />}
+                                disabled={isDeleting}
+                                onClick={() => handleDeleteCaptureField(data)}
+                            />
+                        </Can>
                     )}
                 </div>
             </div>

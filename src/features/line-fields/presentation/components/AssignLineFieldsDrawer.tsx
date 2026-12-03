@@ -1,4 +1,4 @@
-import { Drawer } from "@/features/shared/shared";
+import { Drawer, PermissionNotice, usePermissions } from "@/features/shared/shared";
 import { captureFieldsProvider, captureTypeLabels, type CaptureType } from "@/features/capture-fields/capture-fields";
 import { AvailableCaptureFieldItem, availableCaptureFields, groupAvailableFields, missingDependencyLabels, useAssignLineField, type LineField } from "@/features/line-fields/line-fields";
 import { useQuery } from "@tanstack/react-query";
@@ -14,10 +14,13 @@ type Props = {
 export function AssignLineFieldsDrawer({ open, close, lineCode, captureType, assigned }: Props) {
     const { assignField, isAssigning, assigningId } = useAssignLineField(lineCode);
 
+    const { hasPermission } = usePermissions();
+    const canListCaptureFields = hasPermission('capture-fields.view');
+
     const { data, isLoading, isError, error } = useQuery({
         queryKey: ['getCaptureFields', 'catalog', captureType],
         queryFn: () => captureFieldsProvider.getCaptureFields('', '', { captureType }),
-        enabled: open,
+        enabled: open && canListCaptureFields,
         retry: false
     });
 
@@ -29,6 +32,12 @@ export function AssignLineFieldsDrawer({ open, close, lineCode, captureType, ass
             <p className="text-sm text-ink-muted">
                 Campos de la familia <span className="font-medium text-ink">{captureTypeLabels[captureType]}</span> y globales. Se agregan al final del formulario.
             </p>
+
+            {!canListCaptureFields && (
+                <div className="mt-6">
+                    <PermissionNotice permission="capture-fields.view" message="No tienes permiso para consultar el catálogo de campos de captura." />
+                </div>
+            )}
 
             {isLoading && (
                 <div className="mt-6 space-y-3">

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { DateFormField, SelectFormField, TextFormField, type Option } from "@/features/shared/shared";
+import { DateFormField, SelectFormField, TextFormField, type Option, usePermissions } from "@/features/shared/shared";
 import { linesOptions, linesRepositoryProvider } from "@/features/lines/lines";
 import { SkuSelectFormField } from "@/features/skus/skus";
 import { useQuery } from "@tanstack/react-query";
@@ -34,10 +34,12 @@ function FormSection({ title, description, children }: SectionProps) {
 export function DraftWeeklyPlanTaskFormComponent({ register, errors, control, selectedSku }: Props) {
     const skuId = useWatch({ control, name: 'sku_id' });
 
+    const { hasPermission } = usePermissions();
+
     const { data: linesData, isFetching: isFetchingLines } = useQuery({
         queryKey: ['getLines', skuId],
         queryFn: () => linesRepositoryProvider.getLines('', '', `${skuId}`),
-        enabled: !!skuId
+        enabled: !!skuId && hasPermission('lines.view')
     });
 
     const linesCount = linesData?.data.length ?? 0;
@@ -77,6 +79,7 @@ export function DraftWeeklyPlanTaskFormComponent({ register, errors, control, se
                             control={control}
                             validation={{}}
                             options={linesOptions(linesData?.data ?? [])}
+                            requiredPermission="lines.view"
                             errorMessage={errors.line_id?.message}
                         />
                         <p className="-mt-1 text-xs text-ink-muted" aria-live="polite">{linesHint}</p>

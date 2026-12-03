@@ -1,6 +1,6 @@
-import { ActionsMenu, handleSetQueryParam, useNotification } from "@/features/shared/shared";
+import { ActionsMenu, handleSetQueryParam, useNotification, usePermissions } from "@/features/shared/shared";
 import { BoxIcon, EditIcon, EyeIcon, MessageSquareIcon, TrashIcon } from "lucide-react";
-import { ModalUpdateWeeklyPlanTask, weeklyPlanTaskProvider, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { ModalUpdateWeeklyPlanTask, WEEKLY_PLAN_TASK_EDIT_PERMISSIONS, weeklyPlanTaskProvider, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
@@ -13,6 +13,7 @@ type Props = {
 }
 
 export function WeeklyPlanTaskByDateComponent({ task, refetch }: Props) {
+    const { hasPermission } = usePermissions();
     const [modal, setModal] = useState(false);
     const notification = useNotification();
     const navigate = useNavigate();
@@ -64,10 +65,10 @@ export function WeeklyPlanTaskByDateComponent({ task, refetch }: Props) {
                     <StatusMessageComponent message={task.status_message} status={task.status} />
                     <ActionsMenu
                         items={[
-                            { label: "Ver Detalles", icon: <EyeIcon />, onClick: () => navigate(`/planes-semanales/tareas/${task.id}`) },
-                            { label: "Editar", icon: <EditIcon />, onClick: () => setModal(true) },
-                            { label: "Observaciones", icon: <MessageSquareIcon />, onClick: handleOnObservationAction },
-                            { label: "Eliminar", icon: <TrashIcon />, onClick: handleDeleteItem, danger: true },
+                            { label: "Ver Detalles", permission: "weekly-plan-tasks.view", icon: <EyeIcon />, onClick: () => navigate(`/planes-semanales/tareas/${task.id}`) },
+                            { label: "Editar", permission: WEEKLY_PLAN_TASK_EDIT_PERMISSIONS,icon: <EditIcon />, onClick: () => setModal(true) },
+                            { label: "Observaciones", permission: "weekly-plan-tasks.view", icon: <MessageSquareIcon />, onClick: handleOnObservationAction },
+                            { label: "Eliminar", permission: "weekly-plan-tasks.manage", icon: <TrashIcon />, onClick: handleDeleteItem, danger: true },
                         ]}
                     />
                 </div>
@@ -77,7 +78,7 @@ export function WeeklyPlanTaskByDateComponent({ task, refetch }: Props) {
                 <WeeklyPlanTaskProgressMetric label="Cajas" produced={task.produced_boxes} planned={task.boxes} />
             </div>
 
-            {task.status == 1 && (
+            {task.status == 1 && hasPermission('packing-material-transactions.manage') && (
                 <footer className="flex justify-end border-t border-line bg-canvas/60 px-4 py-2 rounded-b-xl">
                     <button
                         type="button"

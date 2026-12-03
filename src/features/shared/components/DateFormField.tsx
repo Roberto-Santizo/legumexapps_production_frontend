@@ -12,6 +12,7 @@ type Props<T extends Record<string, any>> = {
   validation?: RegisterOptions<T, Path<T>>;
   min?: string;
   max?: string;
+  type?: "date" | "datetime-local";
 };
 
 export function DateFormField<T extends Record<string, any>>({
@@ -22,6 +23,7 @@ export function DateFormField<T extends Record<string, any>>({
   validation,
   min,
   max,
+  type = "date",
 }: Props<T>) {
   return (
     <div className="flex flex-col gap-2 w-full">
@@ -33,7 +35,7 @@ export function DateFormField<T extends Record<string, any>>({
       </label>
 
       <input
-        type="date"
+        type={type}
         id={name}
         {...register(name, validation)}
         min={min}

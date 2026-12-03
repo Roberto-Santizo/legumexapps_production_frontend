@@ -1,4 +1,4 @@
-import { CustomFilledButton } from "@/features/shared/shared";
+import { CustomFilledButton, Can } from "@/features/shared/shared";
 import { peopleLabel } from "@/features/line-activities/line-activities";
 import { PlusIcon, UsersIcon } from "lucide-react";
 
@@ -24,7 +24,9 @@ export function LineActivitiesHeader({ total, count, onAdd }: Props) {
             </div>
 
             {count > 0 && (
-                <CustomFilledButton label="Asignar actividad" type="button" icon={<PlusIcon className="size-4" />} onClick={onAdd} />
+                <Can permission="performances.manage">
+                    <CustomFilledButton label="Asignar actividad" type="button" icon={<PlusIcon className="size-4" />} onClick={onAdd} />
+                </Can>
             )}
         </div>
     )

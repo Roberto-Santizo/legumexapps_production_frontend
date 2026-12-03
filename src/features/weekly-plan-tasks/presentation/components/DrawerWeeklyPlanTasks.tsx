@@ -1,4 +1,4 @@
-import { Drawer } from "@/features/shared/shared";
+import { Drawer, usePermissions } from "@/features/shared/shared";
 import { DrawerTasksEmptyState, DrawerTasksFilters, DrawerTasksLoadingState, groupTasksByLine, ModalAssignOperationDate, ModalSplitWeeklyPlanTask, sumSelectedTaskHours, useDrawerTaskFilters, useTaskSelection, weeklyPlanTaskProvider, WeeklyPlanTaskLineGroup, WeeklyPlanTasksSelectionBar, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { linesRepositoryProvider } from "@/features/lines/lines";
 import { useParams } from "react-router-dom";
@@ -18,10 +18,12 @@ export function DrawerWeeklyPlanTasks({ open, closeDrawer }: Props) {
     const { selectedTasksIds, toggleTaskSelection, setGroupSelection, clearSelection } = useTaskSelection();
     const { filters, skuSearch, setSkuSearch, hasFilters, handleLineChange, handleClearFilters } = useDrawerTaskFilters(clearSelection);
 
+    const { hasPermission } = usePermissions();
+
     const { data: lines } = useQuery({
         queryKey: ['getLinesDrawerWeeklyPlanTasks'],
         queryFn: () => linesRepositoryProvider.getLines('', ''),
-        enabled: open
+        enabled: open && hasPermission('lines.view')
     });
 
     const { data, isLoading, isFetching, refetch } = useQuery({

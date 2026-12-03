@@ -1,5 +1,6 @@
 import type { LineActivity } from "@/features/line-activities/line-activities";
 import { PencilIcon, Trash2Icon } from "lucide-react";
+import { Can } from "@/features/shared/shared";
 
 type Props = {
     item: LineActivity;
@@ -26,14 +27,16 @@ export function LineActivityRow({ item, shade, busy, onEdit, onRemove }: Props) 
                 <span className="ml-1.5 text-xs text-ink-muted">{item.quantity === 1 ? 'persona' : 'personas'}</span>
             </p>
 
-            <div className="flex shrink-0 items-center gap-0.5">
-                <button type="button" className={iconButton} onClick={onEdit} disabled={busy} aria-label={`Cambiar cantidad de ${item.activity}`} title="Cambiar cantidad">
-                    <PencilIcon className="size-4" />
-                </button>
-                <button type="button" className={`${iconButton} hover:text-red-600`} onClick={onRemove} disabled={busy} aria-label={`Quitar ${item.activity}`} title="Quitar del SKU">
-                    <Trash2Icon className="size-4" />
-                </button>
-            </div>
+            <Can permission="performances.manage">
+                <div className="flex shrink-0 items-center gap-0.5">
+                    <button type="button" className={iconButton} onClick={onEdit} disabled={busy} aria-label={`Cambiar cantidad de ${item.activity}`} title="Cambiar cantidad">
+                        <PencilIcon className="size-4" />
+                    </button>
+                    <button type="button" className={`${iconButton} hover:text-red-600`} onClick={onRemove} disabled={busy} aria-label={`Quitar ${item.activity}`} title="Quitar del SKU">
+                        <Trash2Icon className="size-4" />
+                    </button>
+                </div>
+            </Can>
         </li>
     )
 }

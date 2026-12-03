@@ -6,10 +6,19 @@ import { store } from './config/config';
 import { StrictMode } from 'react'
 import { Toaster } from './features/shared/components/Toaster';
 import { AppInitializer } from './features/shared/core/initializer/AppInitializer';
+import { isForbiddenError } from './features/shared/domain/errors/errors';
 import './index.css'
 import AppRouter from './router';
 
-const queryClient = new QueryClient;
+const MAX_QUERY_RETRIES = 3;
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: (failureCount, error) => !isForbiddenError(error) && failureCount < MAX_QUERY_RETRIES,
+    },
+  },
+});
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

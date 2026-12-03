@@ -18,6 +18,7 @@ export function PackingMaterialSelectFormField<T extends FieldValues>({ label = 
             {...props}
             label={label}
             queryKey="searchPackingMaterialOptions"
+            requiredPermission="packing-materials.view"
             search={searchPackingMaterialOptions}
             placeholder="Buscar por código"
             noOptionsMessage="Ningún material coincide con ese código"

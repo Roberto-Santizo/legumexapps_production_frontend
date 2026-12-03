@@ -18,6 +18,7 @@ export function SkuSelectFormField<T extends FieldValues>({ label = 'SKU', ...pr
             {...props}
             label={label}
             queryKey="searchSkuOptions"
+            requiredPermission="skus.view"
             search={searchSkuOptions}
             placeholder="Buscar por código"
             noOptionsMessage="Ningún SKU coincide con ese código"

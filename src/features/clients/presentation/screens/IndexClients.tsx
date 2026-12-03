@@ -1,4 +1,4 @@
-import { FiltersButton, FiltersDrawer, BulkUploadModal, type BulkUploadColumn, ActionsMenu, CustomFilledButton, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination } from "@/features/shared/shared";
+import { FiltersButton, FiltersDrawer, BulkUploadModal, type BulkUploadColumn, ActionsMenu, CustomFilledButton, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination, Can } from "@/features/shared/shared";
 import { EditIcon, EyeIcon, PlusIcon, UploadIcon } from "lucide-react";
 import { clientProvider, useClientFilters, clientFilterFields } from "@/features/clients/clients";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -31,18 +31,22 @@ export function IndexClients() {
                 <Title title="Clientes" subtitle="Listado de clientes registrados" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
-                    <CustomFilledButton
-                        label="Carga Masiva"
-                        type="button"
-                        icon={<UploadIcon />}
-                        onClick={() => setBulkUpload(true)}
-                    />
-                    <CustomFilledButton
-                        label="Crear Cliente"
-                        type="button"
-                        icon={<PlusIcon />}
-                        onClick={() => navigate('/clientes/crear')}
-                    />
+                    <Can permission="clients.manage">
+                        <CustomFilledButton
+                            label="Carga Masiva"
+                            type="button"
+                            icon={<UploadIcon />}
+                            onClick={() => setBulkUpload(true)}
+                        />
+                    </Can>
+                    <Can permission="clients.manage">
+                        <CustomFilledButton
+                            label="Crear Cliente"
+                            type="button"
+                            icon={<PlusIcon />}
+                            onClick={() => navigate('/clientes/crear')}
+                        />
+                    </Can>
                 </div>
             </div>
 
@@ -80,7 +84,7 @@ export function IndexClients() {
                                     <ActionsMenu
                                         items={[
                                             { label: "Ver Detalles", icon: <EyeIcon />, onClick: () => navigate(`/clientes/${item.id}`) },
-                                            { label: "Editar", icon: <EditIcon />, onClick: () => navigate(`/clientes/${item.id}/editar`) },
+                                            { label: "Editar", permission: "clients.manage", icon: <EditIcon />, onClick: () => navigate(`/clientes/${item.id}/editar`) },
                                         ]}
                                     />
                                 </Td>

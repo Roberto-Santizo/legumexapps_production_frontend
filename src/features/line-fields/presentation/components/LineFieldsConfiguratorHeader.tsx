@@ -1,4 +1,4 @@
-import { CustomFilledButton } from "@/features/shared/shared";
+import { CustomFilledButton, Can } from "@/features/shared/shared";
 import { captureTypeLabels, type CaptureType } from "@/features/capture-fields/capture-fields";
 import { EyeIcon, ListChecksIcon, PlusIcon } from "lucide-react";
 
@@ -32,7 +32,9 @@ export function LineFieldsConfiguratorHeader({ captureType, count, onPreview, on
                         <EyeIcon className="size-4" />
                         Vista previa
                     </button>
-                    <CustomFilledButton label="Agregar campos" type="button" icon={<PlusIcon className="size-4" />} onClick={onAdd} />
+                    <Can permission="lines.manage">
+                        <CustomFilledButton label="Agregar campos" type="button" icon={<PlusIcon className="size-4" />} onClick={onAdd} />
+                    </Can>
                 </div>
             )}
         </div>

@@ -1,5 +1,5 @@
 import { Calendar, ModalWeeklyPlanTasksByDate, weeklyPlanProvider } from '@/features/weekly-plans/weekly-plans';
-import { CustomFilledButton, handleSetQueryParam, Loading, Title } from '@/features/shared/shared';
+import { Can, CustomFilledButton, handleSetQueryParam, Loading, Title } from '@/features/shared/shared';
 import { DrawerWeeklyPlanTasks, ModalCreateWeeklyPlanTask, ModalPackingMaterialItemsByTask } from '@/features/weekly-plan-tasks/weekly-plan-tasks';
 import { MenuIcon, PlusIcon } from 'lucide-react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -26,20 +26,24 @@ export function CalendarWeeklyPlan() {
       <div className="flex justify-between items-center">
         <Title title="Calendario" subtitle="Calendario de planificación" />
         <div className="flex items-center gap-3">
-          <CustomFilledButton
-            label="Crear Tarea"
-            type="button"
-            icon={<PlusIcon />}
-            onClick={() => setShowCreateModal(true)}
-          />
+          <Can permission="weekly-plan-tasks.manage">
+              <CustomFilledButton
+                label="Crear Tarea"
+                type="button"
+                icon={<PlusIcon />}
+                onClick={() => setShowCreateModal(true)}
+              />
+          </Can>
 
-          <button
-            type="button"
-            onClick={() => setShowTasksDrawer(true)}
-            className="rounded-lg border border-line p-2 text-ink hover:bg-gray-100 transition"
-          >
-            <MenuIcon className="h-5 w-5" />
-          </button>
+          <Can permission="weekly-plan-tasks.manage">
+            <button
+              type="button"
+              onClick={() => setShowTasksDrawer(true)}
+              className="rounded-lg border border-line p-2 text-ink hover:bg-gray-100 transition"
+            >
+              <MenuIcon className="h-5 w-5" />
+            </button>
+          </Can>
         </div>
       </div>
 

@@ -26,8 +26,8 @@ export function PositionTableRow({ position, onShow, onEdit, onRemove }: Props) 
                 <ActionsMenu
                     items={[
                         { label: "Ver detalles", icon: <EyeIcon />, onClick: onShow },
-                        { label: "Editar", icon: <EditIcon />, onClick: onEdit },
-                        { label: "Eliminar", icon: <Trash2Icon />, onClick: onRemove, danger: true },
+                        { label: "Editar", permission: "positions.manage", icon: <EditIcon />, onClick: onEdit },
+                        { label: "Eliminar", permission: "positions.manage", icon: <Trash2Icon />, onClick: onRemove, danger: true },
                     ]}
                 />
             </td>
