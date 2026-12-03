@@ -30,7 +30,7 @@ export function LineCaptureFieldControl({ field, control }: Props) {
                 checked={Boolean(value)}
                 onChange={(event) => onChange(event.target.checked)}
                 onBlur={onBlur}
-                className="size-4 accent-ink"
+                className="size-4 accent-brand"
             />
             <span className="text-sm font-medium text-ink">{field.label}</span>
         </label>

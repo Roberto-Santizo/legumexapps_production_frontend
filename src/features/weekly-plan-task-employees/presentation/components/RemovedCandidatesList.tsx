@@ -24,7 +24,7 @@ export function RemovedCandidatesList({ rows, onRestore }: Props) {
                             <button
                                 type="button"
                                 onClick={() => onRestore(candidate.id)}
-                                className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-ink-muted transition-colors hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
+                                className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-ink-muted transition-colors hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
                             >
                                 <RotateCcwIcon className="size-3" aria-hidden="true" />
                                 Restaurar

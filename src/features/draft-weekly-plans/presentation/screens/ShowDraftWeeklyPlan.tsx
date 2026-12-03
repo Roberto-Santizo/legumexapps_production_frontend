@@ -116,7 +116,7 @@ export function ShowDraftWeeklyPlan() {
                                             className={`flex flex-col items-center gap-1 border-line py-3 ${index > 0 ? 'border-l' : ''} ${isToday ? 'bg-surface' : ''}`}
                                         >
                                             <span className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${isToday ? 'text-ink' : 'text-ink-subtle'}`}>{WEEK_DAYS[index]}</span>
-                                            <span className={`flex size-7 items-center justify-center rounded-full font-mono text-sm ${isToday ? 'bg-ink text-surface' : 'text-ink-muted'}`}>
+                                            <span className={`flex size-7 items-center justify-center rounded-full font-mono text-sm ${isToday ? 'bg-brand text-surface' : 'text-ink-muted'}`}>
                                                 {parseDateValue(date).getDate()}
                                             </span>
                                         </li>

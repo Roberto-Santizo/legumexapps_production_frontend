@@ -16,7 +16,7 @@ export function AssistantErrorBanner({ error, onRetry, onDismiss }: Props) {
             <button
                 type="button"
                 onClick={onRetry}
-                className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-line-strong px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-canvas focus-visible:ring-2 focus-visible:ring-ink/20 focus-visible:outline-none"
+                className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-line-strong px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-canvas focus-visible:ring-2 focus-visible:ring-brand/20 focus-visible:outline-none"
             >
                 <RotateCcw className="size-3.5" />
                 Reintentar
@@ -25,7 +25,7 @@ export function AssistantErrorBanner({ error, onRetry, onDismiss }: Props) {
                 type="button"
                 onClick={onDismiss}
                 aria-label="Descartar error"
-                className="shrink-0 cursor-pointer rounded-md p-1.5 text-ink-muted transition-colors hover:bg-canvas hover:text-ink focus-visible:ring-2 focus-visible:ring-ink/20 focus-visible:outline-none"
+                className="shrink-0 cursor-pointer rounded-md p-1.5 text-ink-muted transition-colors hover:bg-canvas hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/20 focus-visible:outline-none"
             >
                 <X className="size-4" />
             </button>

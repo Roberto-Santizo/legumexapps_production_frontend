@@ -24,7 +24,7 @@ export function DrawerTasksFilters({ lines, lineId, skuSearch, hasFilters, searc
                     <select
                         value={lineId}
                         onChange={(e) => onLineChange(e.target.value)}
-                        className={`w-full cursor-pointer appearance-none rounded-lg border border-line bg-canvas py-1.5 pl-9 pr-8 text-sm transition focus:border-ink focus:bg-surface focus:outline-none focus:ring-2 focus:ring-ink/10 ${lineId ? 'text-ink' : 'text-ink-subtle'}`}
+                        className={`w-full cursor-pointer appearance-none rounded-lg border border-line bg-canvas py-1.5 pl-9 pr-8 text-sm transition focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/10 ${lineId ? 'text-ink' : 'text-ink-subtle'}`}
                     >
                         <option value="">Todas las líneas</option>
                         {lines.map((line) => (
@@ -46,7 +46,7 @@ export function DrawerTasksFilters({ lines, lineId, skuSearch, hasFilters, searc
                         value={skuSearch}
                         onChange={(e) => onSkuSearchChange(e.target.value)}
                         placeholder="Buscar código de SKU"
-                        className="w-full rounded-lg border border-line bg-canvas py-1.5 pl-9 pr-3 text-sm text-ink transition placeholder:text-ink-subtle focus:border-ink focus:bg-surface focus:outline-none focus:ring-2 focus:ring-ink/10"
+                        className="w-full rounded-lg border border-line bg-canvas py-1.5 pl-9 pr-3 text-sm text-ink transition placeholder:text-ink-subtle focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/10"
                     />
                 </label>
             </div>
@@ -59,7 +59,7 @@ export function DrawerTasksFilters({ lines, lineId, skuSearch, hasFilters, searc
                     <button
                         type="button"
                         onClick={onClear}
-                        className="inline-flex cursor-pointer items-center gap-1 rounded text-ink-muted transition hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/20"
+                        className="inline-flex cursor-pointer items-center gap-1 rounded text-ink-muted transition hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/20"
                     >
                         <XIcon className="size-3.5" />
                         Limpiar filtros

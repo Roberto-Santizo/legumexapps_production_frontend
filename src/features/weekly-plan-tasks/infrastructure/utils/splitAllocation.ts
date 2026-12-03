@@ -9,7 +9,7 @@ export type SplitAllocation = {
     shares: number[];
 }
 
-export const portionSwatches = ["bg-ink", "bg-ink/65", "bg-ink/40", "bg-ink/25"];
+export const portionSwatches = ["bg-brand", "bg-brand/65", "bg-brand/40", "bg-brand/25"];
 
 export const boxesFormat = new Intl.NumberFormat("es-GT");
 

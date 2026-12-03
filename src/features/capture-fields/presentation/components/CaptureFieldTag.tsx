@@ -10,7 +10,7 @@ type Props = {
 const tones = {
     outline: 'border border-line-strong bg-surface text-ink',
     muted: 'border border-transparent bg-canvas text-ink-muted',
-    solid: 'border border-ink bg-ink text-white'
+    solid: 'border border-brand bg-brand text-white'
 };
 
 export function CaptureFieldTag({ children, tone = 'outline', icon, title }: Props) {

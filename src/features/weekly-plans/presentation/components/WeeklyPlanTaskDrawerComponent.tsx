@@ -37,7 +37,7 @@ function ProgressMetric({ label, produced, planned }: ProgressMetricProps) {
 
             <div className="h-1 w-full overflow-hidden rounded-full bg-line">
                 <div
-                    className="h-full rounded-full bg-ink transition-[width] duration-500 ease-out motion-reduce:transition-none"
+                    className="h-full rounded-full bg-brand transition-[width] duration-500 ease-out motion-reduce:transition-none"
                     style={{ width: `${percentage}%` }}
                 />
             </div>
@@ -51,11 +51,11 @@ export function WeeklyPlanTaskDrawerComponent({ task, toggleTaskSelection, selec
     return (
         <label
             key={task.id}
-            className={`group relative flex cursor-pointer gap-4 overflow-hidden rounded-xl border p-4 transition-colors duration-150 ${selected ? "border-ink bg-canvas/60" : "border-line bg-surface hover:border-line-strong"}`}
+            className={`group relative flex cursor-pointer gap-4 overflow-hidden rounded-xl border p-4 transition-colors duration-150 ${selected ? "border-brand bg-brand-soft/40" : "border-line bg-surface hover:border-line-strong"}`}
         >
             <span
                 aria-hidden
-                className={`absolute inset-y-0 left-0 w-1 transition-colors duration-150 ${selected ? "bg-ink" : "bg-transparent group-hover:bg-line-strong"}`}
+                className={`absolute inset-y-0 left-0 w-1 transition-colors duration-150 ${selected ? "bg-brand" : "bg-transparent group-hover:bg-line-strong"}`}
             />
 
             <input
@@ -67,7 +67,7 @@ export function WeeklyPlanTaskDrawerComponent({ task, toggleTaskSelection, selec
 
             <span
                 aria-hidden
-                className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border transition-colors duration-150 peer-focus-visible:ring-2 peer-focus-visible:ring-ink/20 peer-focus-visible:ring-offset-2 ${selected ? "border-ink bg-ink text-surface" : "border-line-strong bg-surface text-transparent group-hover:border-ink-subtle"}`}
+                className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border transition-colors duration-150 peer-focus-visible:ring-2 peer-focus-visible:ring-brand/20 peer-focus-visible:ring-offset-2 ${selected ? "border-brand bg-brand text-surface" : "border-line-strong bg-surface text-transparent group-hover:border-ink-subtle"}`}
             >
                 <CheckIcon className="size-3.5" strokeWidth={3} />
             </span>
@@ -91,7 +91,7 @@ export function WeeklyPlanTaskDrawerComponent({ task, toggleTaskSelection, selec
                             onClick={(e) => { e.preventDefault(); onSplitTask(task); }}
                             title="Dividir tarea"
                             aria-label="Dividir tarea"
-                            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-line bg-surface px-2 py-1 text-xs font-medium text-ink-muted transition-colors duration-150 hover:border-line-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20"
+                            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-line bg-surface px-2 py-1 text-xs font-medium text-ink-muted transition-colors duration-150 hover:border-line-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/20"
                         >
                             <SplitIcon className="size-3.5" />
                             Dividir

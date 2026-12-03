@@ -19,7 +19,7 @@ export function ConfirmSummaryBubble({ summary, blockReason, hasChanges, isPendi
         <Popover className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
             <PopoverButton
                 aria-label={`Resumen del personal: ${summary.finalCount} empleados, ${getSummaryStatusLabel(summary, ready)}`}
-                className="group flex h-12 cursor-pointer items-center gap-3 rounded-full bg-ink pl-4 pr-3 text-surface shadow-xl shadow-ink/20 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink data-open:translate-y-0 motion-reduce:transition-none"
+                className="group flex h-12 cursor-pointer items-center gap-3 rounded-full bg-brand pl-4 pr-3 text-surface shadow-xl shadow-brand/20 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand data-open:translate-y-0 motion-reduce:transition-none"
             >
                 <UsersIcon className="size-4 opacity-70" aria-hidden="true" />
                 <span className="font-mono text-base tabular-nums">{summary.finalCount}</span>
@@ -80,7 +80,7 @@ export function ConfirmSummaryBubble({ summary, blockReason, hasChanges, isPendi
                                     type="button"
                                     onClick={onReset}
                                     disabled={isPending}
-                                    className="cursor-pointer rounded-lg px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-ink disabled:cursor-not-allowed"
+                                    className="cursor-pointer rounded-lg px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed"
                                 >
                                     Descartar cambios
                                 </button>

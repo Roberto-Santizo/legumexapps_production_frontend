@@ -9,7 +9,7 @@ export function UserRoleTag({ role }: Props) {
     const admin = isAdminRole(role);
     const Icon = admin ? ShieldCheck : User;
     const tone = admin
-        ? 'bg-ink text-white ring-ink'
+        ? 'bg-brand text-white ring-brand'
         : 'bg-canvas text-ink-muted ring-line-strong';
 
     return (

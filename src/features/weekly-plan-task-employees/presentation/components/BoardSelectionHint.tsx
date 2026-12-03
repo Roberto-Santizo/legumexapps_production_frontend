@@ -22,7 +22,7 @@ export function BoardSelectionHint({ cards, isDragging, onCancel }: Props) {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -8, scale: 0.98 }}
                         transition={HINT_TRANSITION}
-                        className="flex items-center justify-between gap-3 rounded-lg bg-ink px-4 py-2.5 text-surface shadow-lg"
+                        className="flex items-center justify-between gap-3 rounded-lg bg-brand px-4 py-2.5 text-surface shadow-lg"
                     >
                         <p className="flex min-w-0 items-center gap-2 text-sm">
                             <MoveIcon className="size-4 shrink-0 opacity-70" aria-hidden="true" />

@@ -9,7 +9,7 @@ export function LoginBrandPanel({ today }: Props) {
     const days = getProductionWeekDays(today);
 
     return (
-        <aside className="relative flex flex-col justify-between gap-10 overflow-hidden bg-ink px-6 py-8 text-canvas sm:px-10 lg:py-12">
+        <aside className="relative flex flex-col justify-between gap-10 overflow-hidden bg-brand px-6 py-8 text-canvas sm:px-10 lg:py-12">
             <div className="flex items-center justify-between gap-4">
                 <p className="text-lg font-semibold tracking-tight">Legumex</p>
                 <span className="rounded-full border border-canvas/20 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-canvas/70">

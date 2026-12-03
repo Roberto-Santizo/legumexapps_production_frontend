@@ -22,7 +22,7 @@ export function ShowWeeklyPlanEmployee() {
 
                 <Link
                     to={`/empleados-planes-semanales/${data.id}/editar`}
-                    className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-medium text-ink transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-medium text-ink transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                     <EditIcon className="size-4 text-ink-muted" />
                     Editar

@@ -91,7 +91,7 @@ export function DraftWeeklyPlanTasksSidebar() {
                             value={search[field.name]}
                             onChange={e => setSearch(prev => ({ ...prev, [field.name]: e.target.value }))}
                             placeholder={field.placeholder}
-                            className="w-full rounded-lg border border-line bg-canvas py-1.5 pl-9 pr-3 text-sm text-ink transition placeholder:text-ink-subtle focus:border-ink focus:bg-surface focus:outline-none focus:ring-2 focus:ring-ink/10"
+                            className="w-full rounded-lg border border-line bg-canvas py-1.5 pl-9 pr-3 text-sm text-ink transition placeholder:text-ink-subtle focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/10"
                         />
                     </label>
                 ))}
@@ -104,7 +104,7 @@ export function DraftWeeklyPlanTasksSidebar() {
                         <button
                             type="button"
                             onClick={handleClearFilters}
-                            className="inline-flex items-center gap-1 rounded text-ink-muted transition hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/20 cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded text-ink-muted transition hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/20 cursor-pointer"
                         >
                             <XIcon className="size-3.5" />
                             Limpiar filtros

@@ -27,7 +27,7 @@ export function WeeklyPlanTaskLineGroup({ group, selectedTasksIds, toggleTaskSel
                 <button
                     type="button"
                     onClick={() => setGroupSelection(group.tasks, !groupSelected)}
-                    className="rounded-md px-1.5 py-0.5 text-xs font-medium text-ink-muted transition-colors duration-150 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20"
+                    className="rounded-md px-1.5 py-0.5 text-xs font-medium text-ink-muted transition-colors duration-150 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/20"
                 >
                     {groupSelected ? "Quitar línea" : "Seleccionar línea"}
                 </button>

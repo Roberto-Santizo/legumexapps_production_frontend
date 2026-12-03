@@ -24,7 +24,7 @@ export function AssistantEmptyState({ onPick, disabled = false }: Props) {
                                     type="button"
                                     disabled={disabled}
                                     onClick={() => onPick(question)}
-                                    className="cursor-pointer rounded-lg px-3 py-2 text-left text-sm text-ink transition-colors hover:bg-canvas focus-visible:ring-2 focus-visible:ring-ink/20 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="cursor-pointer rounded-lg px-3 py-2 text-left text-sm text-ink transition-colors hover:bg-canvas focus-visible:ring-2 focus-visible:ring-brand/20 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     {question}
                                 </button>

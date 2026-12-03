@@ -12,7 +12,7 @@ export function AssistantAudioPlayer({ url }: { url: string }) {
             <div className="flex items-center gap-3">
                 <AssistantAudioPlayButton playing={playing} loading={loading} onToggle={toggle} />
 
-                <div className="relative min-w-0 flex-1 rounded-md has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink/20">
+                <div className="relative min-w-0 flex-1 rounded-md has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/20">
                     <AssistantAudioWaveform seed={url} progress={progress} />
                     <input
                         type="range"
@@ -33,7 +33,7 @@ export function AssistantAudioPlayer({ url }: { url: string }) {
                     rel="noreferrer"
                     download
                     aria-label="Descargar resumen"
-                    className="shrink-0 rounded-md p-1.5 text-ink-muted transition-colors hover:bg-canvas hover:text-ink focus-visible:ring-2 focus-visible:ring-ink/20 focus-visible:outline-none"
+                    className="shrink-0 rounded-md p-1.5 text-ink-muted transition-colors hover:bg-canvas hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/20 focus-visible:outline-none"
                 >
                     <Download className="size-4" />
                 </a>

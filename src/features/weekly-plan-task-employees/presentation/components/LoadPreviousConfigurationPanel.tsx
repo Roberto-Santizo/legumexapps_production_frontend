@@ -27,7 +27,7 @@ export function LoadPreviousConfigurationPanel({ isPending, disabled, unavailabl
                     type="button"
                     onClick={onLoad}
                     disabled={isPending || disabled}
-                    className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {isPending
                         ? <Loader2Icon className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />

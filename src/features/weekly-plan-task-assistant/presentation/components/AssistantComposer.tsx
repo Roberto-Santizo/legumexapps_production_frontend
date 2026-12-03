@@ -35,7 +35,7 @@ export function AssistantComposer({ busy, onSend, onStop }: Props) {
 
     return (
         <form onSubmit={onSubmit} className="mx-auto w-full max-w-3xl px-6 pb-4">
-            <div className={`flex items-end gap-2 rounded-2xl border bg-surface p-2 pl-4 transition-colors focus-within:border-ink ${tooLong ? 'border-red-300' : 'border-line-strong'}`}>
+            <div className={`flex items-end gap-2 rounded-2xl border bg-surface p-2 pl-4 transition-colors focus-within:border-brand ${tooLong ? 'border-red-300' : 'border-line-strong'}`}>
                 <label htmlFor="assistant-message" className="sr-only">Pregunta para el asistente</label>
                 <textarea
                     id="assistant-message"
@@ -51,7 +51,7 @@ export function AssistantComposer({ busy, onSend, onStop }: Props) {
                         type="button"
                         onClick={onStop}
                         aria-label="Detener respuesta"
-                        className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-line-strong text-ink transition-colors hover:bg-canvas focus-visible:ring-2 focus-visible:ring-ink/20 focus-visible:outline-none"
+                        className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-line-strong text-ink transition-colors hover:bg-canvas focus-visible:ring-2 focus-visible:ring-brand/20 focus-visible:outline-none"
                     >
                         <Square className="size-3.5 fill-current" />
                     </button>
@@ -60,7 +60,7 @@ export function AssistantComposer({ busy, onSend, onStop }: Props) {
                         type="submit"
                         disabled={!canSend}
                         aria-label="Enviar pregunta"
-                        className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-ink text-surface transition-colors hover:bg-ink/90 focus-visible:ring-2 focus-visible:ring-ink/20 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-ink/30"
+                        className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-brand text-surface transition-colors hover:bg-brand-strong focus-visible:ring-2 focus-visible:ring-brand/20 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-brand/30"
                     >
                         <ArrowUp className="size-4" />
                     </button>

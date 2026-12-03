@@ -27,7 +27,7 @@ export function LineFieldsConfiguratorHeader({ captureType, count, onPreview, on
                     <button
                         type="button"
                         onClick={onPreview}
-                        className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-surface px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                        className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-surface px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                     >
                         <EyeIcon className="size-4" />
                         Vista previa

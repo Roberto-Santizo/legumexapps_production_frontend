@@ -12,8 +12,8 @@ type Props = {
 
 const TONE_CLASS: Record<ZoneTone, string> = {
     idle: 'border-line',
-    eligible: 'border-dashed border-ink/45',
-    over: 'border-ink bg-canvas/70 ring-4 ring-ink/5',
+    eligible: 'border-dashed border-brand/50',
+    over: 'border-brand bg-brand-soft/50 ring-4 ring-brand/10',
     blocked: 'border-line opacity-45',
 };
 

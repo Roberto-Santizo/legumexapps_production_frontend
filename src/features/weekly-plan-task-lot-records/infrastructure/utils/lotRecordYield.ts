@@ -18,14 +18,14 @@ export function getLotYieldSegments(appliedRawLbs: number | null, trimmedLbs: nu
 }
 
 export const LOT_YIELD_SEGMENT_BG: Record<LotYieldSegment['key'], string> = {
-    trimmed: 'bg-ink',
+    trimmed: 'bg-brand',
     overripe: 'bg-[#a3402f]',
     rejected: 'bg-[#a3402f]',
     waste: 'bg-transparent'
 };
 
 export const LOT_YIELD_SEGMENT_DOT: Record<LotYieldSegment['key'], string> = {
-    trimmed: 'bg-ink',
+    trimmed: 'bg-brand',
     overripe: 'bg-[#a3402f]',
     rejected: 'bg-[#a3402f]',
     waste: 'border border-line-strong bg-canvas'

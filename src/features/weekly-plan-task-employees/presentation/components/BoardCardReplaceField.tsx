@@ -30,7 +30,7 @@ export function BoardCardReplaceField({ name, options, isLoading, onPick, onCanc
                 <button
                     type="button"
                     onClick={onCancel}
-                    className="cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium text-ink-muted transition-colors hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
+                    className="cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium text-ink-muted transition-colors hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
                 >
                     Cancelar
                 </button>

@@ -41,7 +41,7 @@ export function BoardEmployeeCard({ card, selected, readonly, pending, actions, 
             initial={{ opacity: 0 }}
             animate={{ opacity: getCardOpacity(pending) }}
             transition={CARD_LAYOUT_TRANSITION}
-            className={`group overflow-hidden rounded-lg border bg-surface transition-[border-color,box-shadow] motion-reduce:transition-none ${selected || replacing ? 'border-ink shadow-md ring-2 ring-ink/10' : 'border-line hover:border-line-strong hover:shadow-sm'}`}
+            className={`group overflow-hidden rounded-lg border bg-surface transition-[border-color,box-shadow] motion-reduce:transition-none ${selected || replacing ? 'border-brand shadow-md ring-2 ring-brand/15' : 'border-line hover:border-line-strong hover:shadow-sm'}`}
         >
             <div className="flex items-center">
                 <div
@@ -54,10 +54,10 @@ export function BoardEmployeeCard({ card, selected, readonly, pending, actions, 
                     onDragEnd={interactive ? onDragEnd : undefined}
                     onClick={interactive ? onSelect : undefined}
                     onKeyDown={interactive ? handleKeyDown : undefined}
-                    className={`flex min-w-0 flex-1 select-none items-center gap-3 rounded-lg py-2 pl-1.5 pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${interactive ? 'cursor-grab active:cursor-grabbing' : ''}`}
+                    className={`flex min-w-0 flex-1 select-none items-center gap-3 rounded-lg py-2 pl-1.5 pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${interactive ? 'cursor-grab active:cursor-grabbing' : ''}`}
                 >
                     {interactive && selected && (
-                        <span className="flex size-4 shrink-0 items-center justify-center rounded bg-ink text-surface" aria-hidden="true">
+                        <span className="flex size-4 shrink-0 items-center justify-center rounded bg-brand text-surface" aria-hidden="true">
                             <CheckIcon className="size-3" strokeWidth={3} />
                         </span>
                     )}

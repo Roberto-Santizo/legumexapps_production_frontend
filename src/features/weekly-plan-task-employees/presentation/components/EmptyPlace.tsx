@@ -17,7 +17,7 @@ export function EmptyPlace({ onPlace, placeLabel = 'Colocar aquí' }: Props) {
             <button
                 type="button"
                 onClick={onPlace}
-                className={`${BASE_CLASS} cursor-pointer border-ink/50 font-medium text-ink transition-colors hover:border-ink hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink motion-reduce:transition-none`}
+                className={`${BASE_CLASS} cursor-pointer border-brand/50 font-medium text-ink transition-colors hover:border-brand hover:bg-brand-soft/50 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand motion-reduce:transition-none`}
             >
                 <CornerDownRightIcon className="size-3.5" aria-hidden="true" />
                 {placeLabel}

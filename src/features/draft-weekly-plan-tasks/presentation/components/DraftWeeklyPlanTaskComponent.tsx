@@ -19,7 +19,7 @@ export function DraftWeeklyPlanTaskComponent({ task, setTaskId, deleteTask }: Pr
                     {task.line_name ? (
                         <span className="inline-flex min-w-0 items-center gap-1.5 text-xs text-ink-muted">
                             {task.line_code && (
-                                <span className="shrink-0 rounded bg-ink px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-surface">{task.line_code}</span>
+                                <span className="shrink-0 rounded bg-brand px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-surface">{task.line_code}</span>
                             )}
                             <span className="truncate">{task.line_name}</span>
                         </span>

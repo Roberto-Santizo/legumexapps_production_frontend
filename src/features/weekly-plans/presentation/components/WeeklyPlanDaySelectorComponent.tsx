@@ -32,13 +32,13 @@ export function WeeklyPlanDaySelectorComponent({ dates, selectedDate, onSelectDa
                             onClick={() => onSelectDate(date)}
                             aria-pressed={isSelected}
                             aria-label={`${WEEK_DAY_LABELS[index]} ${day.getDate()}`}
-                            className="relative flex-1 px-4 py-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink/25"
+                            className="relative flex-1 px-4 py-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/25"
                         >
                             {isSelected && (
                                 <motion.span
                                     layoutId="weekly-plan-selected-day"
                                     aria-hidden="true"
-                                    className="absolute inset-0 bg-ink"
+                                    className="absolute inset-0 bg-brand"
                                     transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 38 }}
                                 />
                             )}
@@ -53,7 +53,7 @@ export function WeeklyPlanDaySelectorComponent({ dates, selectedDate, onSelectDa
 
                             <span
                                 aria-hidden="true"
-                                className={`relative mx-auto mt-2 block size-1 rounded-full ${isToday ? (isSelected ? 'bg-canvas' : 'bg-ink') : 'bg-transparent'}`}
+                                className={`relative mx-auto mt-2 block size-1 rounded-full ${isToday ? (isSelected ? 'bg-canvas' : 'bg-brand') : 'bg-transparent'}`}
                             />
                         </button>
                     );

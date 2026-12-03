@@ -21,7 +21,7 @@ export function AssistantConversationList({ conversations, activeId, isLoading, 
                 <button
                     type="button"
                     onClick={onNew}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-ink px-2.5 py-1.5 text-xs font-semibold text-surface transition-colors hover:bg-ink/90 focus-visible:ring-2 focus-visible:ring-ink/20 focus-visible:ring-offset-2 focus-visible:outline-none"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-brand px-2.5 py-1.5 text-xs font-semibold text-surface transition-colors hover:bg-brand-strong focus-visible:ring-2 focus-visible:ring-brand/20 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                     <Plus className="size-3.5" />
                     Nueva

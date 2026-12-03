@@ -43,7 +43,7 @@ export function ConfirmByPositionPanel({ taskId }: Props) {
                     type="button"
                     onClick={handleConfirm}
                     disabled={isPending || blockReason !== null}
-                    className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:bg-ink/40"
+                    className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:bg-brand/40"
                 >
                     {isPending
                         ? <Loader2Icon className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />

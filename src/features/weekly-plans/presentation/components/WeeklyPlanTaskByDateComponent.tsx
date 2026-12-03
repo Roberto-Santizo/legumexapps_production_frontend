@@ -83,7 +83,7 @@ export function WeeklyPlanTaskByDateComponent({ task, refetch }: Props) {
                     <button
                         type="button"
                         onClick={handleOnPackingMaterialAction}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/20"
                     >
                         <BoxIcon className="size-3.5" />
                         Entregar Material de Empaque

@@ -12,7 +12,7 @@ export function AssistantToolTrail({ activities }: Props) {
 
     if (pending) return (
         <p className="flex items-center gap-2 font-mono text-[11px] tracking-wide text-ink-muted" aria-live="polite">
-            <span className="size-1.5 animate-pulse rounded-full bg-ink motion-reduce:animate-none" />
+            <span className="size-1.5 animate-pulse rounded-full bg-brand motion-reduce:animate-none" />
             Consultando {pending.label.toLowerCase()}…
         </p>
     )

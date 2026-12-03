@@ -16,7 +16,7 @@ export function PoundsProgressMeter({ recorded, planned, label = 'Libras registr
             <div className="flex items-baseline justify-between gap-3">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-subtle">{label}</p>
                 {percent !== null && (
-                    <p className={`font-mono text-xs ${complete ? 'text-[#4d6b2f]' : 'text-ink-muted'}`}>{percent}%</p>
+                    <p className={`font-mono text-xs ${complete ? 'text-brand-strong' : 'text-ink-muted'}`}>{percent}%</p>
                 )}
             </div>
 
@@ -37,7 +37,7 @@ export function PoundsProgressMeter({ recorded, planned, label = 'Libras registr
                     aria-valuemax={100}
                 >
                     <div
-                        className={`h-full rounded-full transition-[width] duration-500 ease-out motion-reduce:transition-none ${complete ? 'bg-[#4d6b2f]' : 'bg-ink'}`}
+                        className={`h-full rounded-full transition-[width] duration-500 ease-out motion-reduce:transition-none ${complete ? 'bg-brand-strong' : 'bg-brand'}`}
                         style={{ width: `${progress * 100}%` }}
                     />
                 </div>

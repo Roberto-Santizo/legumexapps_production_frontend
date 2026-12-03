@@ -5,7 +5,7 @@ type Props = {
 }
 
 const segmentClasses: Record<PerformanceCoverageSegment, string> = {
-    filled: 'bg-ink',
+    filled: 'bg-brand',
     empty: 'bg-line-strong',
     excess: 'bg-amber-500'
 };
@@ -27,7 +27,7 @@ export function PerformanceCoverageMeter({ coverage }: Props) {
 
     return (
         <div role="img" aria-label={label} className="flex h-3 gap-[3px] overflow-hidden">
-            {widths.filled > 0 && <span className="rounded-[2px] bg-ink transition-[width] duration-300" style={{ width: `${widths.filled}%` }} />}
+            {widths.filled > 0 && <span className="rounded-[2px] bg-brand transition-[width] duration-300" style={{ width: `${widths.filled}%` }} />}
             {widths.empty > 0 && <span className="flex-1 rounded-[2px] bg-line-strong" />}
             {widths.excess > 0 && <span className="rounded-[2px] bg-amber-500 transition-[width] duration-300" style={{ width: `${widths.excess}%` }} />}
         </div>

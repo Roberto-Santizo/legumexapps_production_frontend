@@ -23,7 +23,7 @@ export function UserPermissionRow({ userPermission, onRemove, disabled }: Props)
                 onClick={() => onRemove(userPermission)}
                 disabled={disabled}
                 aria-label={`Quitar permiso ${userPermission.permission}`}
-                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:bg-red-50 hover:text-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:bg-red-50 hover:text-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
             >
                 <XIcon className="size-3.5" aria-hidden />
                 Quitar

@@ -34,7 +34,7 @@ export function CreateWeeklyPlanTask() {
                 <button
                     type="button"
                     onClick={() => navigate(-1)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md text-xs font-medium text-ink-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md text-xs font-medium text-ink-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/20"
                 >
                     <ArrowLeft className="size-3.5" />
                     Volver
@@ -50,7 +50,7 @@ export function CreateWeeklyPlanTask() {
                         <button
                             type="button"
                             onClick={() => navigate(-1)}
-                            className="cursor-pointer rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20"
+                            className="cursor-pointer rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/20"
                         >
                             Cancelar
                         </button>

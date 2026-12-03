@@ -28,7 +28,7 @@ export function WeeklyPlanTaskProgressMetric({ label, produced, planned }: Props
 
             <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-line">
                 <div
-                    className={`h-full rounded-full transition-[width] duration-500 ease-out ${isComplete ? 'bg-emerald-600' : 'bg-ink'}`}
+                    className={`h-full rounded-full transition-[width] duration-500 ease-out ${isComplete ? 'bg-brand-strong' : 'bg-brand'}`}
                     style={{ width: `${percentage}%` }}
                 />
             </div>

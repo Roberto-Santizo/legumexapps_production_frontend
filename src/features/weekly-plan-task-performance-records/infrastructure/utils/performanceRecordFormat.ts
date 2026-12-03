@@ -3,13 +3,13 @@ import type { DifferenceTone } from "@/features/weekly-plan-task-performance-rec
 
 export const DIFFERENCE_TONE_TEXT: Record<DifferenceTone, string> = {
     under: 'text-[#a3402f]',
-    over: 'text-[#4d6b2f]',
+    over: 'text-brand-strong',
     even: 'text-ink-muted'
 };
 
 export const DIFFERENCE_TONE_BAR: Record<DifferenceTone, string> = {
     under: 'bg-[#a3402f]',
-    over: 'bg-[#4d6b2f]',
+    over: 'bg-brand-strong',
     even: 'bg-ink-subtle'
 };
 

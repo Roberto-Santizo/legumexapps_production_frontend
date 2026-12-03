@@ -16,7 +16,7 @@ type Props = {
 }
 
 const CLASS_NAMES: ClassNamesConfig<EmployeeOption, false> = {
-    control: ({ isFocused }) => `min-h-10 rounded-lg border bg-surface px-3 text-sm shadow-sm transition-colors ${isFocused ? 'border-ink ring-2 ring-ink/10' : 'border-line hover:border-line-strong'}`,
+    control: ({ isFocused }) => `min-h-10 rounded-lg border bg-surface px-3 text-sm shadow-sm transition-colors ${isFocused ? 'border-brand ring-2 ring-brand/20' : 'border-line hover:border-line-strong'}`,
     placeholder: () => 'text-ink-subtle',
     singleValue: () => 'text-ink',
     input: () => 'text-ink',
@@ -27,7 +27,7 @@ const CLASS_NAMES: ClassNamesConfig<EmployeeOption, false> = {
     indicatorSeparator: () => 'my-2 w-px bg-line',
     menu: () => 'mt-1.5 overflow-hidden rounded-lg border border-line bg-surface shadow-lg',
     menuList: () => 'max-h-64 py-1',
-    option: ({ isFocused, isSelected }) => `cursor-pointer px-3 py-2 text-sm ${isFocused ? 'bg-canvas' : ''} ${isSelected ? 'text-ink' : 'text-ink-muted'}`,
+    option: ({ isFocused, isSelected }) => `cursor-pointer px-3 py-2 text-sm ${isFocused ? 'bg-brand-soft' : ''} ${isSelected ? 'text-ink' : 'text-ink-muted'}`,
     noOptionsMessage: () => 'px-3 py-3 text-sm text-ink-subtle',
     loadingMessage: () => 'px-3 py-3 text-sm text-ink-subtle',
 };

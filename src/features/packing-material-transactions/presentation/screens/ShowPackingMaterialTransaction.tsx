@@ -56,7 +56,7 @@ export function ShowPackingMaterialTransaction() {
                 <PDFDownloadLink
                     document={<PackingMaterialTransactionDocument transaction={data} items={items.data} />}
                     fileName={`boleta-${data.reference}.pdf`}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-ink/90 hover:shadow-md active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-ink/20 focus:ring-offset-2"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-strong hover:shadow-md active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-brand/20 focus:ring-offset-2"
                 >
                     {({ loading }) => (
                         <>

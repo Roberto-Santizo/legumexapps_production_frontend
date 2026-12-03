@@ -9,7 +9,7 @@ type Props = {
     onRemove?: () => void;
 }
 
-const ACTION_CLASS = 'shrink-0 cursor-pointer rounded-md p-1.5 text-ink-subtle transition hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-ink motion-reduce:transition-none';
+const ACTION_CLASS = 'shrink-0 cursor-pointer rounded-md p-1.5 text-ink-subtle transition hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-brand motion-reduce:transition-none';
 
 function CardAction({ label, onClick, active = false, children }: { label: string; onClick: () => void; active?: boolean; children: ReactNode }) {
     return (
