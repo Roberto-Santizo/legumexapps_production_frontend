@@ -19,6 +19,10 @@
         @apply bg-canvas text-ink antialiased;
     }
 
+    ::selection {
+        @apply bg-brand/25 text-ink;
+    }
+
     * {
         scrollbar-width: none;
         -ms-overflow-style: none;
@@ -30,7 +34,7 @@
 }
 
 .text_form_field {
-    @apply w-full outline-none px-3 py-2 rounded-lg border border-line bg-surface text-ink placeholder-ink-subtle shadow-sm transition-all duration-150 ease-in-out focus:ring-2 focus:ring-ink/10 focus:border-ink hover:border-line-strong;
+    @apply w-full outline-none px-3 py-2 rounded-lg border border-line bg-surface text-ink placeholder-ink-subtle shadow-sm transition-all duration-150 ease-in-out focus:ring-2 focus:ring-brand/20 focus:border-brand hover:border-line-strong;
 }
 
 .text_form_field_error {
@@ -42,7 +46,7 @@
 }
 
 .form {
-    @apply flex flex-col justify-center space-y-6 rounded-2xl border border-line bg-surface p-6 shadow-none;
+    @apply flex flex-col justify-center space-y-6 rounded-xl border border-line bg-surface p-6 shadow-[0_2px_12px_rgba(35,60,56,0.06)];
 }
 
 .title {
@@ -54,7 +58,7 @@
 }
 
 .table-wrapper {
-    @apply overflow-auto rounded-xl bg-surface shadow-none border border-line;
+    @apply overflow-auto rounded-xl bg-surface border border-line shadow-[0_2px_12px_rgba(35,60,56,0.06)];
 }
 
 .table {
@@ -62,11 +66,11 @@
 }
 
 .thead {
-    @apply bg-canvas;
+    @apply bg-brand-soft/60 border-b border-brand/15;
 }
 
 .thead-th {
-    @apply px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-ink-subtle;
+    @apply px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-brand-ink;
 }
 
 .tbody {
@@ -74,7 +78,7 @@
 }
 
 .tbody-tr {
-    @apply hover:bg-canvas transition-colors;
+    @apply hover:bg-brand-soft/40 transition-colors;
 }
 
 .tbody-td {
@@ -82,7 +86,7 @@
 }
 
 .input-filter {
-    @apply w-80 rounded-xl border border-line bg-canvas py-2 pl-10 pr-4 text-sm transition-all placeholder:text-ink-subtle focus:border-ink focus:bg-surface focus:outline-none focus:ring-2 focus:ring-ink/10;
+    @apply w-80 rounded-xl border border-line bg-canvas py-2 pl-10 pr-4 text-sm transition-all placeholder:text-ink-subtle focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/20;
 }
 
 @keyframes loading-sweep {
@@ -96,13 +100,13 @@
 }
 
 .loading-sweep {
-    @apply absolute inset-y-0 left-0 block w-1/4 rounded-full bg-ink;
+    @apply absolute inset-y-0 left-0 block w-1/4 rounded-full bg-brand;
     animation: loading-sweep 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .loading-sweep {
-        @apply w-full bg-ink/25;
+        @apply w-full bg-brand/30;
         animation: none;
     }
 }
