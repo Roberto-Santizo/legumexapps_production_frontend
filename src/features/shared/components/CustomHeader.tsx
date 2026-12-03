@@ -27,11 +27,11 @@ export function CustomHeader({ onToggleSidebar }: Props) {
     }
 
     return (
-        <header className="flex h-12 shrink-0 items-center gap-2 border-b border-line px-3">
+        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-line bg-surface px-4">
             <button
                 type="button"
                 onClick={onToggleSidebar}
-                className="flex shrink-0 items-center justify-center rounded-md p-1.5 text-ink-muted transition-colors hover:bg-canvas hover:text-ink"
+                className="flex shrink-0 items-center justify-center rounded-md p-1.5 text-ink-muted transition-colors hover:bg-brand-soft hover:text-brand-ink"
             >
                 <PanelLeft className="size-4" />
             </button>
@@ -40,7 +40,7 @@ export function CustomHeader({ onToggleSidebar }: Props) {
                 {crumbs.map((crumb, index) => (
                     <span key={crumb} className="flex items-center gap-1.5">
                         {index > 0 && <span className="text-ink-subtle">/</span>}
-                        <span className={index === crumbs.length - 1 ? "text-ink" : "text-ink-subtle"}>
+                        <span className={index === crumbs.length - 1 ? "font-medium text-ink" : "text-ink-subtle"}>
                             {crumb}
                         </span>
                     </span>
@@ -50,14 +50,14 @@ export function CustomHeader({ onToggleSidebar }: Props) {
             <div className="ml-auto flex shrink-0 items-center gap-1">
                 <button
                     type="button"
-                    className="flex items-center justify-center rounded-md p-1.5 text-ink-muted transition-colors hover:bg-canvas hover:text-ink"
+                    className="flex items-center justify-center rounded-md p-1.5 text-ink-muted transition-colors hover:bg-brand-soft hover:text-brand-ink"
                 >
                     <Bell className="size-4" />
                 </button>
 
                 {user && (
                     <Menu as="div" className="relative">
-                        <Menu.Button className="flex size-7 items-center justify-center rounded-full bg-ink text-[11px] font-semibold text-surface">
+                        <Menu.Button className="flex size-8 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white ring-2 ring-brand-soft transition-colors hover:bg-brand-strong">
                             {user.name[0]}
                         </Menu.Button>
 
@@ -87,7 +87,7 @@ export function CustomHeader({ onToggleSidebar }: Props) {
                                         <button
                                             type="button"
                                             onClick={onLogout}
-                                            className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-[13px] text-ink transition-colors ${active ? "bg-canvas" : ""
+                                            className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-[13px] text-ink transition-colors ${active ? "bg-brand-soft text-brand-ink" : ""
                                                 }`}
                                         >
                                             <LogOut className="size-4 text-ink-muted" />

@@ -12,9 +12,9 @@ export function CustomNavLink({ text, icon, to }: Props) {
             <NavLink
                 to={to}
                 className={({ isActive }) =>
-                    `group flex items-center gap-2.5 rounded-lg border px-3 py-2 text-[13px] font-medium transition-colors [&>svg]:size-4 ${isActive
-                        ? "border-line bg-surface text-ink shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-                        : "border-transparent text-ink-muted hover:bg-black/[0.04] hover:text-ink"
+                    `group flex items-center gap-2.5 rounded-md px-3 py-2 text-[13px] font-medium transition-colors [&>svg]:size-4 ${isActive
+                        ? "bg-brand-soft text-brand-ink [&_svg]:text-brand"
+                        : "text-ink-muted hover:bg-canvas hover:text-ink [&_svg]:text-ink-subtle hover:[&_svg]:text-brand"
                     }`
                 }
             >
