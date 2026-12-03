@@ -5,6 +5,7 @@ export const PerformanceSchema = z.object({
     id: z.number(),
     sku: z.string(),
     sku_id: z.number(),
+    product: z.string(),
     line: z.string(),
     line_id: z.number(),
     lbs_performance: z.number(),

@@ -9,3 +9,4 @@ export * from './LinePerformancesEmptyState';
 export * from './LinePerformances';
 export * from './PerformanceSectionTabs';
 export * from './PerformanceHeader';
+export * from './PerformanceSelectFormField';

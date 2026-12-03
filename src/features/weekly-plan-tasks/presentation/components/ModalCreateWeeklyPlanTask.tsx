@@ -40,8 +40,13 @@ export function ModalCreateWeeklyPlanTask({ modal, closeModal, refetch }: Props)
         mutate(payload);
     }
 
+    const onClose = () => {
+        reset();
+        closeModal();
+    }
+
     return (
-        <Modal modal={modal} closeModal={closeModal} title="Crear Tarea de Plan Semanal">
+        <Modal modal={modal} closeModal={onClose} title="Crear Tarea de Plan Semanal">
             <CustomForm onSubmit={handleSubmit(onSubmit)}>
                 <p className="mt-2 flex items-start gap-2 text-sm text-red-600">
                     * La creación de una tarea fuera de la planificación enviará una notificación general.
