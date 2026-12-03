@@ -22,6 +22,16 @@ export function SkuRawMaterialFormComponent({ register, errors, control }: Props
 
     if (rawMaterialsData || !canListRawMaterials) return (
         <>
+            <SelectFormField<SkuRawMaterialForm>
+                name="raw_material_id"
+                label="Materia Prima"
+                control={control}
+                validation={{ required: 'El campo es requerido' }}
+                options={rawMaterialOptions(rawMaterialsData?.data ?? [])}
+                requiredPermission="raw-materials.view"
+                errorMessage={errors.raw_material_id?.message}
+            />
+
             <TextFormField<SkuRawMaterialForm>
                 name="percentage"
                 label="Porcentaje"
@@ -35,16 +45,6 @@ export function SkuRawMaterialFormComponent({ register, errors, control }: Props
                     max: { value: 1, message: 'El porcentaje máximo es 1' }
                 }}
                 errorMessage={errors.percentage?.message}
-            />
-
-            <SelectFormField<SkuRawMaterialForm>
-                name="raw_material_id"
-                label="Materia Prima"
-                control={control}
-                validation={{ required: 'El campo es requerido' }}
-                options={rawMaterialOptions(rawMaterialsData?.data ?? [])}
-                requiredPermission="raw-materials.view"
-                errorMessage={errors.raw_material_id?.message}
             />
         </>
     )

@@ -1,6 +1,5 @@
-import { Drawer, usePermissions } from "@/features/shared/shared";
-import { DrawerTasksEmptyState, DrawerTasksFilters, DrawerTasksLoadingState, groupTasksByLine, ModalAssignOperationDate, ModalSplitWeeklyPlanTask, sumSelectedTaskHours, useDrawerTaskFilters, useTaskSelection, weeklyPlanTaskProvider, WeeklyPlanTaskLineGroup, WeeklyPlanTasksSelectionBar, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
-import { linesRepositoryProvider } from "@/features/lines/lines";
+import { Drawer } from "@/features/shared/shared";
+import { DrawerTasksEmptyState, DrawerTasksLoadingState, groupTasksByLine, ModalAssignOperationDate, ModalSplitWeeklyPlanTask, sumSelectedTaskHours, TasksSearchableFilters, useSearchableTaskFilters, useTaskSelection, weeklyPlanTaskProvider, WeeklyPlanTaskLineGroup, WeeklyPlanTasksSelectionBar, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { useParams } from "react-router-dom";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -16,15 +15,7 @@ export function DrawerWeeklyPlanTasks({ open, closeDrawer }: Props) {
     const [assignOperationDateModal, setAssignOperationDateModal] = useState(false);
     const [taskToSplit, setTaskToSplit] = useState<WeeklyPlanTask | null>(null);
     const { selectedTasksIds, toggleTaskSelection, setGroupSelection, clearSelection } = useTaskSelection();
-    const { filters, skuSearch, setSkuSearch, hasFilters, handleLineChange, handleClearFilters } = useDrawerTaskFilters(clearSelection);
-
-    const { hasPermission } = usePermissions();
-
-    const { data: lines } = useQuery({
-        queryKey: ['getLinesDrawerWeeklyPlanTasks'],
-        queryFn: () => linesRepositoryProvider.getLines('', ''),
-        enabled: open && hasPermission('lines.view')
-    });
+    const { filters, selectedLine, selectedSku, hasFilters, handleLineChange, handleSkuChange, handleClearFilters } = useSearchableTaskFilters(clearSelection);
 
     const { data, isLoading, isFetching, refetch } = useQuery({
         queryKey: ['getWeeklyPlanTasksDrawer', id, filters],
@@ -49,17 +40,16 @@ export function DrawerWeeklyPlanTasks({ open, closeDrawer }: Props) {
                 drawer={open}
                 closeDrawer={closeDrawer}
                 title="Tareas sin programar"
-                width="sm:max-w-2xl"
+                width="w-xl"
             >
                 <div className="flex min-h-full flex-col">
-                    <DrawerTasksFilters
-                        lines={lines?.data ?? []}
-                        lineId={filters.lineId}
-                        skuSearch={skuSearch}
+                    <TasksSearchableFilters
+                        selectedLine={selectedLine}
+                        selectedSku={selectedSku}
                         hasFilters={hasFilters}
                         searching={isFetching && !isLoading}
                         onLineChange={handleLineChange}
-                        onSkuSearchChange={setSkuSearch}
+                        onSkuChange={handleSkuChange}
                         onClear={handleClearFilters}
                     />
 

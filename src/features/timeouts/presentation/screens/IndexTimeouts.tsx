@@ -1,5 +1,5 @@
 import { FiltersButton, FiltersDrawer, BulkUploadModal, type BulkUploadColumn, ActionsMenu, CustomFilledButton, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination, Can } from "@/features/shared/shared";
-import { EditIcon, EyeIcon, PlusIcon, UploadIcon } from "lucide-react";
+import { EditIcon, PlusIcon } from "lucide-react";
 import { timeoutProvider, useTimeoutFilters, timeoutFilterFields } from "@/features/timeouts/timeouts";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -31,14 +31,6 @@ export function IndexTimeouts() {
                 <Title title="Tiempos Muertos" subtitle="Listado de tiempos muertos registrados" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
-                    <Can permission="timeouts.manage">
-                        <CustomFilledButton
-                            label="Carga Masiva"
-                            type="button"
-                            icon={<UploadIcon />}
-                            onClick={() => setBulkUpload(true)}
-                        />
-                    </Can>
                     <Can permission="timeouts.manage">
                         <CustomFilledButton
                             label="Crear Tiempo Muerto"
@@ -83,7 +75,6 @@ export function IndexTimeouts() {
                                 <Td className="flex gap-3">
                                     <ActionsMenu
                                         items={[
-                                            { label: "Ver Detalles", icon: <EyeIcon />, onClick: () => navigate(`/tiempos-muertos/${item.id}`) },
                                             { label: "Editar", permission: "timeouts.manage", icon: <EditIcon />, onClick: () => navigate(`/tiempos-muertos/${item.id}/editar`) },
                                         ]}
                                     />

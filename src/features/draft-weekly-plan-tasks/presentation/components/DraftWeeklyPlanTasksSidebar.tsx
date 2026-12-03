@@ -1,16 +1,9 @@
 import { CustomFilledButton, useNotification, Can } from "@/features/shared/shared";
-import { AnimatePresence } from "framer-motion";
-import { ClipboardList, MapPinIcon, PackageIcon, PlusIcon, WorkflowIcon, XIcon } from "lucide-react";
-import { DraftWeeklyPlanTaskComponent, defaultDraftWeeklyPlanTaskFilters, draftWeeklyPlanTaskProvider, ModalCreateDraftWeeklyPlanTask, ModalUpdateDraftWeeklyPlanTask, useDraftWeeklyPlanTaskFilters, type DraftWeeklyPlanTaskFilters } from "@/features/draft-weekly-plan-tasks/draft-weekly-plan-tasks";
+import { ClipboardList, PlusIcon } from "lucide-react";
+import { DraftWeeklyPlanTaskComponent, DraftWeeklyPlanTasksFilters, draftTaskCountLabel, draftWeeklyPlanTaskProvider, ModalCreateDraftWeeklyPlanTask, ModalUpdateDraftWeeklyPlanTask, useDraftTaskSearchableFilters } from "@/features/draft-weekly-plan-tasks/draft-weekly-plan-tasks";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams } from "react-router-dom";
-import { useEffect, useState, type ReactNode } from "react";
-
-const filterFields: { name: keyof DraftWeeklyPlanTaskFilters; label: string; placeholder: string; icon: ReactNode }[] = [
-    { name: 'line', label: 'Línea', placeholder: 'Buscar línea', icon: <WorkflowIcon className="size-4" /> },
-    { name: 'sku', label: 'SKU', placeholder: 'Buscar SKU', icon: <PackageIcon className="size-4" /> },
-    { name: 'destination', label: 'Destino', placeholder: 'Buscar destino', icon: <MapPinIcon className="size-4" /> },
-];
+import { useState } from "react";
 
 export function DraftWeeklyPlanTasksSidebar() {
     const { id } = useParams();
@@ -18,25 +11,7 @@ export function DraftWeeklyPlanTasksSidebar() {
     const [taskId, setTaskId] = useState('');
     const [createModal, setCreateModal] = useState(false);
     const queryClient = useQueryClient();
-    const { filters, setFilters, clearFilters } = useDraftWeeklyPlanTaskFilters();
-    const [search, setSearch] = useState<DraftWeeklyPlanTaskFilters>(defaultDraftWeeklyPlanTaskFilters);
-
-    useEffect(() => {
-        const timeout = setTimeout(() => setFilters({
-            line: search.line.trim(),
-            sku: search.sku.trim(),
-            destination: search.destination.trim()
-        }), 400);
-
-        return () => clearTimeout(timeout);
-    }, [search, setFilters]);
-
-    const hasFilters = Object.values(search).some(value => value !== '');
-
-    const handleClearFilters = () => {
-        setSearch(defaultDraftWeeklyPlanTaskFilters);
-        clearFilters();
-    }
+    const { filters, selectedLine, selectedSku, destinationSearch, setDestinationSearch, hasFilters, handleLineChange, handleSkuChange, handleClearFilters } = useDraftTaskSearchableFilters();
 
     const { data, isLoading, isFetching, refetch } = useQuery({
         queryKey: ['getDraftWeeklyPlanTasksSidebar', id, filters],
@@ -81,37 +56,17 @@ export function DraftWeeklyPlanTasksSidebar() {
                 </Can>
             </div>
 
-            <div className="space-y-2 border-b border-line pb-3">
-                {filterFields.map(field => (
-                    <label key={field.name} className="relative block">
-                        <span className="sr-only">{field.label}</span>
-                        <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-ink-subtle">{field.icon}</span>
-                        <input
-                            type="search"
-                            value={search[field.name]}
-                            onChange={e => setSearch(prev => ({ ...prev, [field.name]: e.target.value }))}
-                            placeholder={field.placeholder}
-                            className="w-full rounded-lg border border-line bg-canvas py-1.5 pl-9 pr-3 text-sm text-ink transition placeholder:text-ink-subtle focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/10"
-                        />
-                    </label>
-                ))}
-
-                <div className="flex h-5 items-center justify-between text-xs text-ink-subtle">
-                    <span className="tabular-nums">
-                        {isFetching ? 'Buscando…' : data ? `${data.data.length} ${data.data.length === 1 ? 'tarea' : 'tareas'}` : ''}
-                    </span>
-                    {hasFilters && (
-                        <button
-                            type="button"
-                            onClick={handleClearFilters}
-                            className="inline-flex items-center gap-1 rounded text-ink-muted transition hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/20 cursor-pointer"
-                        >
-                            <XIcon className="size-3.5" />
-                            Limpiar filtros
-                        </button>
-                    )}
-                </div>
-            </div>
+            <DraftWeeklyPlanTasksFilters
+                selectedLine={selectedLine}
+                selectedSku={selectedSku}
+                destinationSearch={destinationSearch}
+                hasFilters={hasFilters}
+                statusLabel={isFetching ? 'Buscando…' : data ? draftTaskCountLabel(data.data.length) : ''}
+                onLineChange={handleLineChange}
+                onSkuChange={handleSkuChange}
+                onDestinationSearchChange={setDestinationSearch}
+                onClear={handleClearFilters}
+            />
 
             <div className="space-y-3 overflow-y-auto">
                 {isLoading && (
@@ -127,11 +82,9 @@ export function DraftWeeklyPlanTasksSidebar() {
                     </div>
                 )}
 
-                <AnimatePresence>
                     {data?.data.map(task => (
                         <DraftWeeklyPlanTaskComponent key={task.id} task={task} deleteTask={handleDeleteTask} setTaskId={setTaskId}/>
                     ))}
-                </AnimatePresence>
             </div>
 
             <ModalCreateDraftWeeklyPlanTask

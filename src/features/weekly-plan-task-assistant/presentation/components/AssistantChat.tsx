@@ -13,7 +13,7 @@ export function AssistantChat({ session, onConversationId, onFinish }: Props) {
     const send = (text: string) => sendMessage({ text });
 
     return (
-        <section className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <section className="flex min-h-0 min-w-0 flex-1 flex-col bg-surface">
             <div className="min-h-0 flex-1 overflow-y-auto">
                 {messages.length === 0
                     ? <AssistantEmptyState onPick={send} disabled={busy} />
@@ -22,7 +22,9 @@ export function AssistantChat({ session, onConversationId, onFinish }: Props) {
 
             {error && <AssistantErrorBanner error={error} onRetry={() => regenerate()} onDismiss={clearError} />}
 
-            <AssistantComposer busy={busy} onSend={send} onStop={stop} />
+            <div className="border-t border-line bg-canvas/60 pt-4">
+                <AssistantComposer busy={busy} onSend={send} onStop={stop} />
+            </div>
         </section>
     )
 }

@@ -1,5 +1,7 @@
 import type { Option } from "@/features/shared/shared";
-import type { Line } from "@/features/lines/lines";
+import { defaultLineFilters, linesRepositoryProvider, type Line } from "@/features/lines/lines";
+
+const LINE_SEARCH_LIMIT = '20';
 
 export const linesOptions = (skus: Line[]): Option[] => {
     const options: Option[] = skus.map((line) => {
@@ -10,6 +12,18 @@ export const linesOptions = (skus: Line[]): Option[] => {
     })
 
     return options;
+}
+
+export const searchLineOptions = async (name: string): Promise<Option[]> => {
+    const { data } = await linesRepositoryProvider.getLines(LINE_SEARCH_LIMIT, '1', undefined, { ...defaultLineFilters, name });
+
+    return linesOptions(data);
+}
+
+export const searchLineNameOptions = async (name: string): Promise<Option[]> => {
+    const { data } = await linesRepositoryProvider.getLines(LINE_SEARCH_LIMIT, '1', undefined, { ...defaultLineFilters, name });
+
+    return data.map((line) => ({ value: line.name, label: line.name }));
 }
 
 export * from './lineSectionTabs';

@@ -1,5 +1,5 @@
 import { FiltersButton, FiltersDrawer, BulkUploadModal, type BulkUploadColumn, ActionsMenu, CustomFilledButton, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination, Can } from "@/features/shared/shared";
-import { EditIcon, EyeIcon, PlusIcon, UploadIcon } from "lucide-react";
+import { EditIcon, EyeIcon, PlusIcon } from "lucide-react";
 import { rawMaterialProvider, useRawMaterialFilters, rawMaterialFilterFields } from "@/features/raw-materials/raw-materials";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -32,14 +32,6 @@ export function IndexRawMaterials() {
                 <Title title="Materias Primas" subtitle="Listado de materias primas registradas" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
-                    <Can permission="raw-materials.manage">
-                        <CustomFilledButton
-                            label="Carga Masiva"
-                            type="button"
-                            icon={<UploadIcon />}
-                            onClick={() => setBulkUpload(true)}
-                        />
-                    </Can>
                     <Can permission="raw-materials.manage">
                         <CustomFilledButton
                             label="Crear Item"

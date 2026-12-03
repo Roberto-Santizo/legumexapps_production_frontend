@@ -58,7 +58,7 @@
 }
 
 .table-wrapper {
-    @apply overflow-auto rounded-xl bg-surface border border-line shadow-[0_2px_12px_rgba(35,60,56,0.06)];
+    @apply overflow-auto rounded-[10px] bg-surface border border-line;
 }
 
 .table {
@@ -66,11 +66,11 @@
 }
 
 .thead {
-    @apply bg-brand-soft/60 border-b border-brand/15;
+    @apply bg-canvas border-b border-line;
 }
 
 .thead-th {
-    @apply px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-brand-ink;
+    @apply sticky top-0 bg-canvas px-5 py-2.5 text-left text-[10.5px] font-semibold uppercase tracking-[0.07em] whitespace-nowrap text-ink-subtle;
 }
 
 .tbody {
@@ -78,11 +78,11 @@
 }
 
 .tbody-tr {
-    @apply hover:bg-brand-soft/40 transition-colors;
+    @apply hover:bg-brand-soft/50 transition-colors duration-[120ms] ease-out;
 }
 
 .tbody-td {
-    @apply px-6 py-4 text-ink;
+    @apply px-5 py-[13px] text-[13.5px] text-ink;
 }
 
 .input-filter {

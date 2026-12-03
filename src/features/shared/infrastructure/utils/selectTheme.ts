@@ -1,4 +1,14 @@
-import type { Theme } from "react-select";
+import type { GroupBase, StylesConfig, Theme } from "react-select";
+import type { Option } from "@/features/shared/shared";
+
+export const compactSelectStyles: StylesConfig<Option, false, GroupBase<Option>> = {
+    control: (base) => ({ ...base, minHeight: 34, fontSize: 14 }),
+    valueContainer: (base) => ({ ...base, paddingTop: 0, paddingBottom: 0 }),
+    dropdownIndicator: (base) => ({ ...base, padding: 6 }),
+    clearIndicator: (base) => ({ ...base, padding: 6 }),
+    menu: (base) => ({ ...base, fontSize: 14, zIndex: 30 }),
+    menuPortal: (base) => ({ ...base, zIndex: 60 })
+};
 
 export const brandSelectTheme = (theme: Theme): Theme => ({
     ...theme,

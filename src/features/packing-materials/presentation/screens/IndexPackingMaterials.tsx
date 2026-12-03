@@ -1,5 +1,5 @@
 import { FiltersButton, FiltersDrawer, BulkUploadModal, type BulkUploadColumn, ActionsMenu, CustomFilledButton, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination, Can } from "@/features/shared/shared";
-import { EditIcon, EyeIcon, PlusIcon, UploadIcon } from "lucide-react";
+import { EditIcon, EyeIcon, PlusIcon } from "lucide-react";
 import { packingMaterialProvider, usePackingMaterialFilters, packingMaterialFilterFields } from "@/features/packing-materials/packing-materials";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -33,14 +33,6 @@ export function IndexPackingMaterials() {
                 <Title title="Materiales de Empaque" subtitle="Listado de materiales de empaque registrados" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
-                    <Can permission="packing-materials.manage">
-                        <CustomFilledButton
-                            label="Carga Masiva"
-                            type="button"
-                            icon={<UploadIcon />}
-                            onClick={() => setBulkUpload(true)}
-                        />
-                    </Can>
                     <Can permission="packing-materials.manage">
                         <CustomFilledButton
                             label="Crear Item"

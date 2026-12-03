@@ -25,13 +25,6 @@ export function IndexPackingMaterialTransactions() {
                 <Title title="Transacciones de Material de Empaque" subtitle="Listado de transacciones de material de empaque registradas" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
-                    <Can permission="packing-material-transactions.manage">
-                        <CustomFilledButton
-                            label="Crear Transacción"
-                            type="button"
-                            icon={<PlusIcon />}
-                        />
-                    </Can>
                 </div>
             </div>
 
