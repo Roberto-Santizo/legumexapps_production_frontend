@@ -24,7 +24,7 @@ Path alias: `@/*` → `./src/*` (configured in both `vite.config.ts` and `tsconf
 
 ### Styling
 
-Tailwind v4 CSS-first: design tokens live in `@theme` in `src/index.css` — `canvas` / `surface` / `line` / `line-strong` / `ink` / `ink-muted` / `ink-subtle` (warm neutral palette, no color accents). Same file defines the reusable component classes used across screens: `.text_form_field(_error)`, `.form`, `.title` / `.title-2` / `.main_title`, `.table-wrapper` / `.table` / `.thead` / `.thead-th` / `.tbody` / `.tbody-tr` / `.tbody-td`, `.input-filter`, `.loading-sweep`. Prefer these tokens/classes over ad-hoc hex colors.
+Tailwind v4 CSS-first: design tokens live in `@theme` in `src/index.css` — `canvas` / `surface` / `line` / `line-strong` / `ink` / `ink-muted` / `ink-subtle` (cool neutrals) plus the teal accent `brand` / `brand-strong` (hover) / `brand-soft` (active/selected tint) / `brand-ink` (text on `brand-soft`). `ink` is for text; fills, primary buttons, focus rings/outlines, selected states and meters use `brand`. react-select fields take `theme={brandSelectTheme}` (`shared/infrastructure/utils/selectTheme.ts`). Same file defines the reusable component classes used across screens: `.text_form_field(_error)`, `.form`, `.title` / `.title-2` / `.main_title`, `.table-wrapper` / `.table` / `.thead` / `.thead-th` / `.tbody` / `.tbody-tr` / `.tbody-td`, `.input-filter`, `.loading-sweep`. Prefer these tokens/classes over ad-hoc hex colors.
 
 ## Architecture
 
