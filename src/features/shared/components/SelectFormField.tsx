@@ -1,6 +1,6 @@
 import { Controller, type Control, type FieldValues, type Path, type RegisterOptions } from "react-hook-form";
 import Select from "react-select";
-import type { Option, PermissionRequirement } from "@/features/shared/shared";
+import { brandSelectTheme, type Option, type PermissionRequirement } from "@/features/shared/shared";
 import { usePermissions } from "@/features/shared/hooks/usePermission";
 import { PermissionNotice } from "./PermissionNotice";
 
@@ -31,7 +31,7 @@ export function SelectFormField<T extends FieldValues>({
 
     return (
         <div className="flex flex-col gap-2">
-            <label className="text-sm font-medium text-gray-700">
+            <label className="text-sm font-medium text-ink">
                 {label}
             </label>
 
@@ -48,6 +48,7 @@ export function SelectFormField<T extends FieldValues>({
                         placeholder="Seleccione un opción"
                         noOptionsMessage={() => 'Sin opciones'}
                         classNamePrefix="react-select "
+                        theme={brandSelectTheme}
                         value={visibleOptions.find((opt) => opt.value === field.value) || null}
                         onChange={(selected) => field.onChange(selected?.value)}
 

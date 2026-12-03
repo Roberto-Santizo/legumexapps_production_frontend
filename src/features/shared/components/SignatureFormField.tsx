@@ -21,7 +21,7 @@ export function SignatureFormField<T extends FieldValues>({
   control,
   label,
   fileName = "firma.png",
-  strokeColor = "#1a1a19",
+  strokeColor = "#2f3b3a",
   lineWidth = 2.2,
   disabled = false,
   validation,
@@ -113,7 +113,7 @@ export function SignatureFormField<T extends FieldValues>({
 
       <div
         className={`relative h-44 overflow-hidden rounded-2xl border bg-surface transition-colors ${
-          error ? "border-red-300" : "border-line hover:border-line-strong focus-within:border-ink"
+          error ? "border-red-300" : "border-line hover:border-line-strong focus-within:border-brand"
         } ${disabled ? "opacity-60" : ""}`}
       >
         <canvas
@@ -147,7 +147,7 @@ export function SignatureFormField<T extends FieldValues>({
           <button
             type="button"
             onClick={handleClear}
-            className="absolute right-3 top-3 flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
+            className="absolute right-3 top-3 flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
           >
             <Eraser className="h-3.5 w-3.5" />
             Borrar firma

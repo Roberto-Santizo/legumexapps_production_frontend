@@ -85,7 +85,7 @@ export function BulkUploadModal({ modal, closeModal, title, templateName, column
                         <button
                             type="button"
                             onClick={() => downloadExcelTemplate(templateName, columns.map(column => column.header))}
-                            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-canvas cursor-pointer focus:outline-none focus:ring-2 focus:ring-ink/10"
+                            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-canvas cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand/10"
                         >
                             <DownloadIcon className="size-3.5" />
                             Descargar plantilla

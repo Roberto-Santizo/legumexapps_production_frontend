@@ -25,7 +25,7 @@ export function ActionsMenu({ items }: Props) {
         <Menu as="div" className="relative inline-block text-left">
             <MenuButton
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center justify-center rounded-lg p-2 text-ink-muted transition-colors duration-150 hover:bg-canvas hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink/10"
+                className="inline-flex items-center justify-center rounded-lg p-2 text-ink-muted transition-colors duration-150 hover:bg-canvas hover:text-ink focus:outline-none focus:ring-2 focus:ring-brand/10"
             >
                 <EllipsisVertical size={18} />
             </MenuButton>

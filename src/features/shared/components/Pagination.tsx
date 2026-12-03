@@ -35,7 +35,7 @@ export function Pagination({ page, rowsPerPage, count, setSearchParams }: Pagina
             onPageChange={handleChangePage}
             rowsPerPage={rowsPerPage}
             onRowsPerPageChange={handleChangeRowsPerPage}
-            className="shadow mt-5"
+            className="mt-5 rounded-xl border border-line bg-surface shadow-[0_2px_12px_rgba(35,60,56,0.06)]"
         />
     )
 }
