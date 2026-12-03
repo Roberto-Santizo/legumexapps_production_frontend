@@ -5,6 +5,7 @@ export * from './CustomFilledButton';
 export * from './CustomHeader';
 export * from './CustomSideBar';
 export * from './SidebarUserCard';
+export * from './SidebarBrand';
 export * from './CustomNavLink';
 export * from './Table';
 export * from './Thead';
