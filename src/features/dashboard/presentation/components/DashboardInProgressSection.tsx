@@ -1,4 +1,4 @@
-import { DashboardPanel, DashboardTable, InProgressSummary, InProgressTaskRow, LiveBadge, useDashboardInProgressTasks, type DashboardTableHeader } from "@/features/dashboard/dashboard";
+import { DashboardPanel, DashboardTable, InProgressTaskRow, LiveBadge, useDashboardInProgressTasks, type DashboardTableHeader } from "@/features/dashboard/dashboard";
 
 const HEADERS: DashboardTableHeader[] = [
     { label: 'Línea' },

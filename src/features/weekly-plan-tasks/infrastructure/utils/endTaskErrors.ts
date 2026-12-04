@@ -1,7 +1,7 @@
 import type { AxiosError } from "axios";
 import { WeeklyPlanTaskValidationError, type WeeklyPlanTaskEndForm, type WeeklyPlanTaskErrorResponse } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 
-const END_TASK_FIELDS: (keyof WeeklyPlanTaskEndForm)[] = ['produced_boxes', 'weighed_pounds', 'waste_pounds'];
+const END_TASK_FIELDS: (keyof WeeklyPlanTaskEndForm)[] = ['waste_pounds'];
 
 export function toEndTaskError(error: AxiosError<WeeklyPlanTaskErrorResponse>): Error {
     const data = error.response?.data;
