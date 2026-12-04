@@ -32,7 +32,7 @@ export function LineFieldFormComponent({ field, register, errors }: Props) {
                 </p>
             ) : (
                 <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line px-3 py-2.5 transition-colors hover:border-line-strong">
-                    <input type="checkbox" {...register('is_required')} className="mt-0.5 size-4 accent-ink" />
+                    <input type="checkbox" {...register('is_required')} className="mt-0.5 size-4 accent-brand" />
                     <span>
                         <span className="block text-sm font-medium text-ink">Obligatorio</span>
                         <span className="block text-xs text-ink-muted">No se podrá enviar el registro sin este dato.</span>

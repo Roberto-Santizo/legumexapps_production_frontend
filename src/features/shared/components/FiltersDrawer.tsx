@@ -30,7 +30,7 @@ export function FiltersButton<T extends Record<string, string>>({ filters, onCli
         <button
             type="button"
             onClick={onClick}
-            className="relative inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-ink/90 hover:shadow-md active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-ink/20 focus:ring-offset-2 cursor-pointer"
+            className="relative inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-strong hover:shadow-md active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-brand/20 focus:ring-offset-2 cursor-pointer"
         >
             <FilterIcon className="h-4 w-4" />
             <span>{label}</span>
@@ -82,7 +82,7 @@ export function FiltersDrawer<T extends Record<string, string>>({ open, close, f
                                         type="button"
                                         onClick={() => onRemoveFilter(field.name)}
                                         aria-label={`Quitar filtro ${field.label}`}
-                                        className="group inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas py-1 pl-3 pr-2 text-xs text-ink transition hover:border-line-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/20 cursor-pointer"
+                                        className="group inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas py-1 pl-3 pr-2 text-xs text-ink transition hover:border-line-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/20 cursor-pointer"
                                     >
                                         <span className="text-ink-muted">{field.label}:</span>
                                         <span className="font-semibold">{fieldValueLabel(field, filters[field.name])}</span>
@@ -121,7 +121,7 @@ export function FiltersDrawer<T extends Record<string, string>>({ open, close, f
                     <button
                         type="button"
                         onClick={onClear}
-                        className="rounded-lg border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition hover:border-line-strong hover:bg-canvas focus:outline-none focus:ring-2 focus:ring-ink/20 focus:ring-offset-2 cursor-pointer"
+                        className="rounded-lg border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition hover:border-line-strong hover:bg-canvas focus:outline-none focus:ring-2 focus:ring-brand/20 focus:ring-offset-2 cursor-pointer"
                     >
                         Limpiar filtros
                     </button>

@@ -51,7 +51,7 @@ export const buildPerformanceCoverage = (created: number, available: number): Pe
 
 export const staffingTone = ({ available, missing, excess, created }: PerformanceCoverage): string => {
     if (excess > 0 || (available === 0 && created > 0)) return 'bg-amber-500';
-    if (available > 0 && missing === 0) return 'bg-ink';
+    if (available > 0 && missing === 0) return 'bg-brand';
     return 'bg-line-strong';
 }
 

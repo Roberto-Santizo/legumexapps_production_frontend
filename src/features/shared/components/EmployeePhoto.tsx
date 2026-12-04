@@ -41,7 +41,7 @@ export function EmployeePhoto({ code, name, className = '', zoomable = false, de
                 type="button"
                 onClick={() => setOpen(true)}
                 aria-label={`Ampliar foto de ${name}`}
-                className={`relative cursor-zoom-in overflow-hidden bg-canvas transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${className}`}
+                className={`relative cursor-zoom-in overflow-hidden bg-canvas transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${className}`}
             >
                 {content}
             </button>

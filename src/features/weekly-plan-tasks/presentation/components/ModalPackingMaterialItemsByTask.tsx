@@ -1,9 +1,9 @@
-import { CustomFilledButton, CustomForm, getQueryParam, handleDeleteQueryParam, Modal, queryParamExists, SignatureFormField, TextAreaFormField, TextFormField, useNotification } from "@/features/shared/shared";
+import { getQueryParam, handleDeleteQueryParam, Modal, queryParamExists, SignatureFormField, TextAreaFormField, TextFormField, useNotification } from "@/features/shared/shared";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { useEffect } from "react";
-import { PackingMaterialItemByTaskComponent, weeklyPlanTaskProvider, type PackingMaterialItemsByTaskDeliveryForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { DeliveryStepSection, DeliverySubmitBar, PackingMaterialItemByTaskComponent, weeklyPlanTaskProvider, type PackingMaterialItemsByTaskDeliveryForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { packingMaterialTransactionProvider, type PackingMaterialTransactionCreateForm } from "@/features/packing-material-transactions/packing-material-transactions";
 
 const signatures = [
@@ -93,12 +93,8 @@ export function ModalPackingMaterialItemsByTask() {
 
     if (data) return (
         <Modal closeModal={() => closeModal()} modal={show} title="Entrega Material de Empaque" width="sm:max-w-4xl">
-            <CustomForm onSubmit={handleSubmit(onSubmit)} className="border-none p-0 shadow-none">
-                <section className="flex flex-col gap-4">
-                    <h3 className="border-b border-gray-200 pb-2 text-sm font-semibold text-gray-900">
-                        Datos de la Entrega
-                    </h3>
-
+            <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
+                <DeliveryStepSection step={1} title="Datos de la entrega" hint="Referencia de la requisición y quién recibe el material.">
                     <div className="grid gap-4 sm:grid-cols-2">
                         <TextFormField<PackingMaterialItemsByTaskDeliveryForm>
                             label="Referencia"
@@ -122,7 +118,7 @@ export function ModalPackingMaterialItemsByTask() {
 
                         <div className="sm:col-span-2">
                             <TextAreaFormField<PackingMaterialItemsByTaskDeliveryForm>
-                                label="Observaciones"
+                                label="Observaciones (opcional)"
                                 name="observations"
                                 placeholder="Entrega parcial, material dañado, etc."
                                 register={register}
@@ -131,22 +127,23 @@ export function ModalPackingMaterialItemsByTask() {
                             />
                         </div>
                     </div>
-                </section>
+                </DeliveryStepSection>
 
-                <section className="flex flex-col gap-4">
-                    <div className="flex items-center justify-between border-b border-gray-200 pb-2">
-                        <h3 className="text-sm font-semibold text-gray-900">
-                            Materiales a Entregar
-                        </h3>
-
-                        <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700">
-                            {data.length} materiales
+                <DeliveryStepSection
+                    step={2}
+                    title="Materiales a entregar"
+                    hint="Revisa cantidad, lote y destino de cada material."
+                    aside={
+                        <span className="shrink-0 rounded-full bg-canvas px-2.5 py-0.5 font-mono text-[11.5px] tabular-nums text-ink-muted">
+                            {data.length} {data.length === 1 ? "material" : "materiales"}
                         </span>
-                    </div>
-
+                    }
+                >
                     <div className="space-y-3">
                         {data.length === 0 && (
-                            <p className="text-center font-light">La tarea no tiene materiales de empaque asignados</p>
+                            <p className="rounded-lg border border-dashed border-line bg-surface py-6 text-center text-[13px] text-ink-muted">
+                                La tarea no tiene materiales de empaque asignados
+                            </p>
                         )}
 
                         {data.map((item, index) => (
@@ -159,13 +156,9 @@ export function ModalPackingMaterialItemsByTask() {
                             />
                         ))}
                     </div>
-                </section>
+                </DeliveryStepSection>
 
-                <section className="flex flex-col gap-4">
-                    <h3 className="border-b border-gray-200 pb-2 text-sm font-semibold text-gray-900">
-                        Firmas
-                    </h3>
-
+                <DeliveryStepSection step={3} title="Firmas" hint="Bodega y responsable firman para confirmar la entrega.">
                     <div className="grid gap-4 sm:grid-cols-2">
                         {signatures.map(signature => (
                             <SignatureFormField<PackingMaterialItemsByTaskDeliveryForm>
@@ -179,15 +172,10 @@ export function ModalPackingMaterialItemsByTask() {
                             />
                         ))}
                     </div>
-                </section>
+                </DeliveryStepSection>
 
-                <CustomFilledButton
-                    type="submit"
-                    label="Registrar Entrega"
-                    disabled={isPending || data.length === 0}
-                    fullWitdh
-                />
-            </CustomForm>
+                <DeliverySubmitBar isPending={isPending} disabled={isPending || data.length === 0} />
+            </form>
         </Modal>
     )
 }

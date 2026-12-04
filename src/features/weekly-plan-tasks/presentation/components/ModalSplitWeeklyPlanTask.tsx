@@ -96,7 +96,7 @@ export function ModalSplitWeeklyPlanTask({ modal, closeModal, task, callback }: 
                     <button
                         type="button"
                         onClick={() => append(emptyPortion)}
-                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-line-strong py-2.5 text-sm font-medium text-ink-muted transition-colors duration-150 hover:border-ink/40 hover:bg-canvas hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20"
+                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-line-strong py-2.5 text-sm font-medium text-ink-muted transition-colors duration-150 hover:border-brand/50 hover:bg-brand-soft/40 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/20"
                     >
                         <PlusIcon className="size-4" />
                         Agregar porción

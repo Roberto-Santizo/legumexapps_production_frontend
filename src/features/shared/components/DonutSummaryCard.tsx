@@ -1,6 +1,6 @@
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 
-const COLORS = ["#22c55e", "#e5e7eb"];
+const COLORS = ["#23a385", "#e3e8e8"];
 
 interface DonutSummaryCardProps {
     title: string;

@@ -1,5 +1,5 @@
 import { FiltersButton, FiltersDrawer, BulkUploadModal, type BulkUploadColumn, ActionsMenu, CustomFilledButton, ErrorComponent, LoadingData, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination, Can } from "@/features/shared/shared";
-import { EditIcon, EyeIcon, PlusIcon, SlidersHorizontalIcon, UploadIcon } from "lucide-react";
+import { EditIcon, EyeIcon, PlusIcon, SlidersHorizontalIcon } from "lucide-react";
 import { linesRepositoryProvider, useLineFilters, lineFilterFields, lineWildcardLabel, lineSupervisorLabel, lineShiftLabel, lineConfigurationsPath } from "@/features/lines/lines";
 import { captureTypeLabels } from "@/features/capture-fields/capture-fields";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -36,14 +36,6 @@ export function IndexLines() {
                 <Title title="Líneas" subtitle="Listado de líneas registradas" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
-                    <Can permission="lines.manage">
-                        <CustomFilledButton
-                            label="Carga Masiva"
-                            type="button"
-                            icon={<UploadIcon />}
-                            onClick={() => setBulkUpload(true)}
-                        />
-                    </Can>
                     <Can permission="lines.manage">
                         <CustomFilledButton
                             label="Crear Línea"

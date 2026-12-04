@@ -2,7 +2,7 @@ import { useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Controller, type Control, type FieldValues, type Path, type RegisterOptions } from "react-hook-form";
 import Select from "react-select";
-import { useDebouncedValue, type Option, type PermissionRequirement } from "@/features/shared/shared";
+import { brandSelectTheme, useDebouncedValue, type Option, type PermissionRequirement } from "@/features/shared/shared";
 import { usePermissions } from "@/features/shared/hooks/usePermission";
 import { PermissionNotice } from "./PermissionNotice";
 
@@ -51,7 +51,7 @@ export function AsyncSelectFormField<T extends FieldValues>({
 
     return (
         <div className="flex flex-col gap-2">
-            <label htmlFor={name} className="text-sm font-medium text-gray-700">
+            <label htmlFor={name} className="text-sm font-medium text-ink">
                 {label}
             </label>
 
@@ -80,6 +80,7 @@ export function AsyncSelectFormField<T extends FieldValues>({
                         noOptionsMessage={() => isError ? 'No se pudo completar la búsqueda. Intenta de nuevo.' : noOptionsMessage}
                         loadingMessage={() => 'Buscando…'}
                         classNamePrefix="react-select "
+                        theme={brandSelectTheme}
                     />
                 )}
             />

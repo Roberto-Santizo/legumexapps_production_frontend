@@ -13,7 +13,7 @@ export function AssistantAudioWaveform({ seed, progress = 0, generating = false 
         <div className="flex h-8 w-full items-center justify-between gap-px" aria-hidden="true">
             {bars.map((height, index) => {
                 const played = !generating && (index + 1) / bars.length <= progress;
-                const tone = generating ? 'bg-ink-subtle animate-pulse motion-reduce:animate-none' : played ? 'bg-ink' : 'bg-line-strong';
+                const tone = generating ? 'bg-ink-subtle animate-pulse motion-reduce:animate-none' : played ? 'bg-brand' : 'bg-line-strong';
 
                 return (
                     <span

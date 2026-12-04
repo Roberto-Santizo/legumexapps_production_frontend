@@ -28,7 +28,7 @@ export function UnassignedPool({ cards, board, title, description, allowUnassign
             <header className="border-b border-line px-3.5 py-3">
                 <div className="flex items-center justify-between gap-3">
                     <h4 className="text-sm font-semibold text-ink">{title}</h4>
-                    <span className={`rounded-full px-2 py-0.5 font-mono text-[11px] tabular-nums ${count > 0 ? 'bg-ink text-surface' : 'bg-line text-ink-muted'}`}>{count}</span>
+                    <span className={`rounded-full px-2 py-0.5 font-mono text-[11px] tabular-nums ${count > 0 ? 'bg-brand text-surface' : 'bg-line text-ink-muted'}`}>{count}</span>
                 </div>
                 <p className="mt-1 text-xs text-ink-muted">{description}</p>
             </header>

@@ -1,5 +1,5 @@
 import { FiltersButton, FiltersDrawer, BulkUploadModal, type BulkUploadColumn, ActionsMenu, CustomFilledButton, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination, Can } from "@/features/shared/shared";
-import { EditIcon, EyeIcon, PlusIcon, UploadIcon } from "lucide-react";
+import { EditIcon, EyeIcon, PlusIcon } from "lucide-react";
 import { skuProvider, useSkuFilters, skuFilterFields } from "@/features/skus/skus";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useState } from "react";
@@ -35,14 +35,6 @@ export function IndexSkus() {
                 <Title title="SKUs" subtitle="Listado de SKUs registrados" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
-                    <Can permission="skus.manage">
-                        <CustomFilledButton
-                            label="Carga Masiva"
-                            type="button"
-                            icon={<UploadIcon />}
-                            onClick={() => setBulkUpload(true)}
-                        />
-                    </Can>
                     <Can permission="skus.manage">
                         <CustomFilledButton
                             label="Crear SKU"

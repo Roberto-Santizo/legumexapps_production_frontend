@@ -12,7 +12,7 @@ import { CreatePerformance, IndexPerformances, ShowPerformance, UpdatePerformanc
 import { CreateRawMaterial, IndexRawMaterials, ShowRawMaterial, UpdateRawMaterial } from "@/features/raw-materials/raw-materials";
 import { CreateSku, IndexSkus, ShowSku, UpdateSku } from "@/features/skus/skus";
 import { CreateTimeout, IndexTimeouts, ShowTimeout, UpdateTimeout } from "@/features/timeouts/timeouts";
-import { Dashboard } from "@/features/dashboard/Dashboard";
+import { Dashboard } from "@/features/dashboard/dashboard";
 import { IndexPackingMaterialTransactions, ShowPackingMaterialTransaction, UpdatePackingMaterialTransaction } from "@/features/packing-material-transactions/packing-material-transactions";
 import { Login } from "@/features/auth/auth";
 import { NotFound, ProtectedLayout, PublicLayout, RequirePermission } from "@/features/shared/shared";

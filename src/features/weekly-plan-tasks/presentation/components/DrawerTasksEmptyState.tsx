@@ -18,7 +18,7 @@ export function DrawerTasksEmptyState({ filtered, onClear }: Props) {
             <button
                 type="button"
                 onClick={onClear}
-                className="rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors duration-150 hover:border-line-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20"
+                className="rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors duration-150 hover:border-line-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/20"
             >
                 Limpiar filtros
             </button>

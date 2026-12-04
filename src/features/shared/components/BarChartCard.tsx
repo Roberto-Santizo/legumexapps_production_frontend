@@ -3,7 +3,7 @@ import { CustomFilledButton, exportToExcel, type BarChartDatum, type ExportExcel
 import { Download } from "lucide-react";
 import type { TooltipContentProps } from "recharts";
 
-const BAR_COLOR = "#2a78d6";
+const BAR_COLOR = "#23a385";
 
 const DEFAULT_EXCEL_COLUMNS: ExportExcelOptions<BarChartDatum>["columns"] = [
     { header: "Categoría", key: "label" },
@@ -52,7 +52,7 @@ export function BarChartCard({ title, data, excelColumns = DEFAULT_EXCEL_COLUMNS
                         {title}
                     </h3>
 
-                    <div className="mt-2 h-1 w-12 rounded-full bg-primary/80" />
+                    <div className="mt-2 h-1 w-12 rounded-full bg-brand" />
                 </div>
 
                 <CustomFilledButton

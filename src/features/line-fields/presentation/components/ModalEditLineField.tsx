@@ -51,7 +51,7 @@ export function ModalEditLineField({ lineCode, fields }: Props) {
                                 type="button"
                                 disabled={isUpdating}
                                 onClick={() => updateField(field.id, { label: null })}
-                                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-ink disabled:opacity-40"
+                                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-40"
                             >
                                 <RotateCcwIcon className="size-3.5" />
                                 Restablecer etiqueta

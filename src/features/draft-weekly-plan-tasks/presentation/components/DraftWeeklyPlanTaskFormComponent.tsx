@@ -57,8 +57,8 @@ export function DraftWeeklyPlanTaskFormComponent({ register, errors, control, se
             <FormSection title="Producto" description="La línea depende del SKU">
                 <div className="space-y-4">
                     <div className="relative pl-5">
-                        <span aria-hidden className={`absolute left-[3.5px] top-3.5 -bottom-5.5 w-px transition-colors duration-200 ${skuId ? 'bg-ink' : 'bg-line-strong'}`} />
-                        <span aria-hidden className="absolute left-0 top-1.5 size-2 rounded-full bg-ink" />
+                        <span aria-hidden className={`absolute left-[3.5px] top-3.5 -bottom-5.5 w-px transition-colors duration-200 ${skuId ? 'bg-brand' : 'bg-line-strong'}`} />
+                        <span aria-hidden className="absolute left-0 top-1.5 size-2 rounded-full bg-brand" />
                         <SkuSelectFormField<DraftWeeklyPlanTaskForm>
                             name="sku_id"
                             control={control}
@@ -71,7 +71,7 @@ export function DraftWeeklyPlanTaskFormComponent({ register, errors, control, se
                     <div className={`relative pl-5 transition-opacity duration-200 ${skuId ? 'opacity-100' : 'opacity-60'}`}>
                         <span
                             aria-hidden
-                            className={`absolute left-0 top-1.5 size-2 rounded-full border transition-colors duration-200 ${skuId ? 'border-ink bg-ink' : 'border-line-strong bg-surface'}`}
+                            className={`absolute left-0 top-1.5 size-2 rounded-full border transition-colors duration-200 ${skuId ? 'border-brand bg-brand' : 'border-line-strong bg-surface'}`}
                         />
                         <SelectFormField<DraftWeeklyPlanTaskForm>
                             name="line_id"

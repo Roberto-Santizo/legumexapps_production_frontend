@@ -44,7 +44,7 @@ export function CaptureFieldOptionInput({ control, index, canRemove, onRemove }:
                 onClick={onRemove}
                 disabled={!canRemove}
                 aria-label={`Quitar opción ${index + 1}`}
-                className="mt-1.5 rounded-md p-1.5 text-ink-subtle transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-ink disabled:pointer-events-none disabled:opacity-30"
+                className="mt-1.5 rounded-md p-1.5 text-ink-subtle transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-brand disabled:pointer-events-none disabled:opacity-30"
             >
                 <XIcon className="size-4" />
             </button>

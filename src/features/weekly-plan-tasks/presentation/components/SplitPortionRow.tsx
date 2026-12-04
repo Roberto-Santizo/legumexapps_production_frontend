@@ -58,7 +58,7 @@ export function SplitPortionRow({ index, register, errors, canRemove, onRemove }
                 disabled={!canRemove}
                 aria-label={`Quitar porción ${index + 1}`}
                 title={canRemove ? "Quitar porción" : "Se necesitan al menos 2 porciones"}
-                className="col-start-3 row-start-1 flex size-9 items-center justify-center rounded-lg text-ink-subtle transition-colors duration-150 hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-ink-subtle sm:col-start-4 sm:mt-6"
+                className="col-start-3 row-start-1 flex size-9 items-center justify-center rounded-lg text-ink-subtle transition-colors duration-150 hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/20 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-ink-subtle sm:col-start-4 sm:mt-6"
             >
                 <Trash2Icon className="size-4" />
             </button>

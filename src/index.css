@@ -1,18 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-    --color-canvas: #f4f3f0;
+    --color-canvas: #eef1f1;
     --color-surface: #ffffff;
-    --color-line: #e7e5e0;
-    --color-line-strong: #dcd9d3;
-    --color-ink: #1a1a19;
-    --color-ink-muted: #6b6862;
-    --color-ink-subtle: #9a968e;
+    --color-line: #e3e8e8;
+    --color-line-strong: #d0d8d8;
+    --color-ink: #2f3b3a;
+    --color-ink-muted: #5f6c6b;
+    --color-ink-subtle: #95a1a0;
+    --color-brand: #23a385;
+    --color-brand-strong: #1b8569;
+    --color-brand-soft: #e3f5ef;
+    --color-brand-ink: #11604d;
 }
 
 @layer base {
     body {
         @apply bg-canvas text-ink antialiased;
+    }
+
+    ::selection {
+        @apply bg-brand/25 text-ink;
     }
 
     * {
@@ -26,7 +34,7 @@
 }
 
 .text_form_field {
-    @apply w-full outline-none px-3 py-2 rounded-lg border border-line bg-surface text-ink placeholder-ink-subtle shadow-sm transition-all duration-150 ease-in-out focus:ring-2 focus:ring-ink/10 focus:border-ink hover:border-line-strong;
+    @apply w-full outline-none px-3 py-2 rounded-lg border border-line bg-surface text-ink placeholder-ink-subtle shadow-sm transition-all duration-150 ease-in-out focus:ring-2 focus:ring-brand/20 focus:border-brand hover:border-line-strong;
 }
 
 .text_form_field_error {
@@ -38,7 +46,7 @@
 }
 
 .form {
-    @apply flex flex-col justify-center space-y-6 rounded-2xl border border-line bg-surface p-6 shadow-none;
+    @apply flex flex-col justify-center space-y-6 rounded-xl border border-line bg-surface p-6 shadow-[0_2px_12px_rgba(35,60,56,0.06)];
 }
 
 .title {
@@ -50,7 +58,7 @@
 }
 
 .table-wrapper {
-    @apply overflow-auto rounded-xl bg-surface shadow-none border border-line;
+    @apply overflow-auto rounded-[10px] bg-surface border border-line;
 }
 
 .table {
@@ -58,11 +66,11 @@
 }
 
 .thead {
-    @apply bg-canvas;
+    @apply bg-canvas border-b border-line;
 }
 
 .thead-th {
-    @apply px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-ink-subtle;
+    @apply sticky top-0 bg-canvas px-5 py-2.5 text-left text-[10.5px] font-semibold uppercase tracking-[0.07em] whitespace-nowrap text-ink-subtle;
 }
 
 .tbody {
@@ -70,15 +78,20 @@
 }
 
 .tbody-tr {
-    @apply hover:bg-canvas transition-colors;
+    @apply hover:bg-brand-soft/50 transition-colors duration-[120ms] ease-out;
 }
 
 .tbody-td {
-    @apply px-6 py-4 text-ink;
+    @apply px-5 py-[13px] text-[13.5px] text-ink;
 }
 
 .input-filter {
-    @apply w-80 rounded-xl border border-line bg-canvas py-2 pl-10 pr-4 text-sm transition-all placeholder:text-ink-subtle focus:border-ink focus:bg-surface focus:outline-none focus:ring-2 focus:ring-ink/10;
+    @apply w-80 rounded-xl border border-line bg-canvas py-2 pl-10 pr-4 text-sm transition-all placeholder:text-ink-subtle focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/20;
+}
+
+.sidebar-brand-rows {
+    background-image: repeating-linear-gradient(118deg, rgb(255 255 255 / 0.08) 0 1px, transparent 1px 9px);
+    mask-image: linear-gradient(to right, transparent 35%, black 100%);
 }
 
 @keyframes loading-sweep {
@@ -92,13 +105,13 @@
 }
 
 .loading-sweep {
-    @apply absolute inset-y-0 left-0 block w-1/4 rounded-full bg-ink;
+    @apply absolute inset-y-0 left-0 block w-1/4 rounded-full bg-brand;
     animation: loading-sweep 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .loading-sweep {
-        @apply w-full bg-ink/25;
+        @apply w-full bg-brand/30;
         animation: none;
     }
 }

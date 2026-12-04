@@ -17,3 +17,4 @@ export * from './AssistantChat';
 export * from './AssistantChatLoader';
 export * from './AssistantConversationItem';
 export * from './AssistantConversationList';
+export * from './AssistantExampleGroupRow';

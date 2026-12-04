@@ -21,7 +21,7 @@ export function PoolSearchField({ value, onChange, total, matches }: Props) {
                     onChange={(event) => onChange(event.target.value)}
                     placeholder="Buscar por nombre, código o posición"
                     aria-label="Buscar empleado por asignar"
-                    className="h-10 w-full rounded-lg border border-line bg-surface pl-9 pr-9 text-sm text-ink shadow-sm transition-colors placeholder:text-ink-subtle hover:border-line-strong focus-visible:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/10 [&::-webkit-search-cancel-button]:hidden"
+                    className="h-10 w-full rounded-lg border border-line bg-surface pl-9 pr-9 text-sm text-ink shadow-sm transition-colors placeholder:text-ink-subtle hover:border-line-strong focus-visible:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/10 [&::-webkit-search-cancel-button]:hidden"
                 />
 
                 {filtering && (
@@ -29,7 +29,7 @@ export function PoolSearchField({ value, onChange, total, matches }: Props) {
                         type="button"
                         onClick={() => onChange('')}
                         aria-label="Limpiar búsqueda"
-                        className="absolute right-1.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-md p-1.5 text-ink-subtle transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
+                        className="absolute right-1.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-md p-1.5 text-ink-subtle transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
                     >
                         <XIcon className="size-3.5" />
                     </button>

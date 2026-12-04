@@ -7,7 +7,7 @@ export function TimelineStep({ label, date }: StepProps) {
     return (
         <div className="flex flex-1 items-start gap-3 p-5">
             <span
-                className={`mt-1 size-2.5 shrink-0 rounded-full ring-4 ring-surface ${date ? 'bg-ink' : 'border border-line-strong bg-surface'}`}
+                className={`mt-1 size-2.5 shrink-0 rounded-full ring-4 ring-surface ${date ? 'bg-brand' : 'border border-line-strong bg-surface'}`}
                 aria-hidden="true"
             />
 

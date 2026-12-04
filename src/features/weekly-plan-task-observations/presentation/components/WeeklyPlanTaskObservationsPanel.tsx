@@ -25,7 +25,7 @@ const getInitials = (name: string) => name
 
 function ObservationRow({ observation }: { observation: WeeklyPlanTaskObservation }) {
     return (
-        <article className="flex gap-4 border-l-[3px] border-transparent px-5 py-4 transition-colors hover:border-ink hover:bg-canvas/60 motion-reduce:transition-none">
+        <article className="flex gap-4 border-l-[3px] border-transparent px-5 py-4 transition-colors hover:border-brand hover:bg-canvas/60 motion-reduce:transition-none">
             <span
                 className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-md border border-line bg-canvas font-mono text-[11px] uppercase tracking-wide text-ink-muted"
                 aria-hidden="true"

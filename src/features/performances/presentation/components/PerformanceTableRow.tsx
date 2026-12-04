@@ -18,7 +18,7 @@ export function PerformanceTableRow({ performance, hideLine = false, onShow, onE
     return (
         <Tr>
             <Td>
-                <button type="button" onClick={onShow} className="cursor-pointer rounded-md font-mono text-ink hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                <button type="button" onClick={onShow} className="cursor-pointer rounded-md font-mono text-ink hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
                     {performance.sku}
                 </button>
             </Td>

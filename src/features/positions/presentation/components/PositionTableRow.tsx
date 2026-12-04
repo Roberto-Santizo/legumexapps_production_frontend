@@ -15,7 +15,7 @@ export function PositionTableRow({ position, onShow, onEdit, onRemove }: Props) 
     return (
         <tr className="transition-colors hover:bg-canvas/60">
             <td className={cell}>
-                <button type="button" onClick={onShow} className="cursor-pointer rounded-md font-mono text-ink hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                <button type="button" onClick={onShow} className="cursor-pointer rounded-md font-mono text-ink hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
                     {position.code}
                 </button>
             </td>

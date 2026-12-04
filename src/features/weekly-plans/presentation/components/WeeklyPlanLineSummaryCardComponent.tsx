@@ -28,7 +28,7 @@ export function WeeklyPlanLineSummaryCardComponent({ summary, dayTotal, onClick 
             </div>
 
             <div className="mt-5 h-0.75 w-full overflow-hidden rounded-full bg-line" aria-hidden="true">
-                <div className="h-full rounded-full bg-ink" style={{ width: `${share}%` }} />
+                <div className="h-full rounded-full bg-brand" style={{ width: `${share}%` }} />
             </div>
 
             <p className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-subtle">

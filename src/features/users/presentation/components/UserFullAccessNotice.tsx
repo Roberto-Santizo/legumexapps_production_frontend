@@ -9,7 +9,7 @@ export function UserFullAccessNotice() {
             </header>
 
             <div className="flex items-start gap-4 px-5 py-6">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-ink text-white">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand text-white">
                     <ShieldCheck className="size-5" aria-hidden />
                 </span>
 

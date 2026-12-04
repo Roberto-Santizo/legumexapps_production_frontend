@@ -10,7 +10,7 @@ export function UserIdentityCard({ user }: Props) {
         <aside className="rounded-2xl border border-line bg-surface p-5 lg:sticky lg:top-6">
             <div className="flex items-center gap-4">
                 <span
-                    className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-ink font-mono text-lg font-semibold tracking-wider text-white"
+                    className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-brand font-mono text-lg font-semibold tracking-wider text-white"
                     aria-hidden
                 >
                     {getUserInitials(user.name)}

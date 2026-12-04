@@ -16,7 +16,7 @@ export function CustomFilledButton({ label, type, onClick, icon, disabled = fals
                 ${fullWitdh ? "w-full" : ""}
                 ${hasIcon ? "inline-flex items-center justify-center gap-2" : ""}
                 rounded-lg
-                bg-ink
+                bg-brand
                 px-4
                 py-2
                 text-sm
@@ -25,15 +25,15 @@ export function CustomFilledButton({ label, type, onClick, icon, disabled = fals
                 shadow-sm
                 transition-all
                 duration-200
-                hover:bg-ink/90
+                hover:bg-brand-strong
                 hover:shadow-md
                 active:scale-[0.98]
                 disabled:cursor-not-allowed
-                disabled:bg-ink/40
+                disabled:bg-brand/40
                 disabled:shadow-none
                 focus:outline-none
                 focus:ring-2
-                focus:ring-ink/20
+                focus:ring-brand/20
                 focus:ring-offset-2
                 cursor-pointer
                 ${className}

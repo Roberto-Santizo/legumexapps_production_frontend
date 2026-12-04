@@ -1,4 +1,4 @@
-const CREW_SHADES = ['bg-ink', 'bg-ink-muted', 'bg-ink-subtle'];
+const CREW_SHADES = ['bg-brand', 'bg-ink-muted', 'bg-ink-subtle'];
 
 export const crewShade = (index: number): string => CREW_SHADES[index % CREW_SHADES.length];
 

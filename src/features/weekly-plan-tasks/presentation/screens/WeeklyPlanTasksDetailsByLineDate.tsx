@@ -30,7 +30,7 @@ export function WeeklyPlanTasksDetailsByLineDate() {
             <button
                 type="button"
                 onClick={() => navigate(-1)}
-                className="inline-flex items-center gap-2 rounded-lg py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-subtle transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/20 motion-reduce:transition-none"
+                className="inline-flex items-center gap-2 rounded-lg py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-subtle transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/20 motion-reduce:transition-none"
             >
                 <ArrowLeftIcon size={14} />
                 Volver al plan

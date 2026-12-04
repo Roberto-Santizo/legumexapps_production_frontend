@@ -13,7 +13,7 @@ const ICONS: Record<ToastVariant, ElementType> = {
 };
 
 const ICON_STYLES: Record<ToastVariant, string> = {
-    success: "text-emerald-600",
+    success: "text-brand",
     error: "text-red-600",
     warning: "text-amber-600",
     info: "text-ink",
@@ -67,7 +67,7 @@ function ToastCard({ toast }: { toast: ToastItem }) {
                                 toast.action?.onClick();
                                 toastStore.dismiss(toast.id);
                             }}
-                            className="mt-2 cursor-pointer rounded-md bg-ink px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-ink/90"
+                            className="mt-2 cursor-pointer rounded-md bg-brand px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-strong"
                         >
                             {toast.action.label}
                         </button>

@@ -12,7 +12,7 @@ export function SlotMeter({ slot, className = '' }: Props) {
         <div className={`flex items-center gap-2.5 ${className}`}>
             <div className="h-1 w-28 shrink-0 overflow-hidden rounded-full bg-line" aria-hidden="true">
                 <span
-                    className={`block h-full rounded-full transition-[width] duration-300 ease-out motion-reduce:transition-none ${over ? 'bg-red-600' : 'bg-ink'}`}
+                    className={`block h-full rounded-full transition-[width] duration-300 ease-out motion-reduce:transition-none ${over ? 'bg-red-600' : 'bg-brand'}`}
                     style={{ width: `${getSlotFillPercent(slot)}%` }}
                 />
             </div>

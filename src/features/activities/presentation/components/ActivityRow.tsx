@@ -19,10 +19,10 @@ export function ActivityRow({ activity, onShow, onEdit, onDelete }: Props) {
     return (
         <Tr>
             <Td>
-                <p className="text-sm font-medium tracking-wide text-ink">{activity.name}</p>
+                <p>{activity.name}</p>
             </Td>
             <Td>
-                <span className="font-mono text-xs text-ink-muted">{activity.unit}</span>
+                <span>{activity.unit}</span>
             </Td>
             <Td>
                 <ActionsMenu items={items} />

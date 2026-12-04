@@ -1,32 +1,21 @@
-import { getQueryParam, handleDeleteQueryParam, Modal, queryParamExists, usePermissions } from "@/features/shared/shared";
-import { DrawerTasksEmptyState, DrawerTasksFilters, DrawerTasksLoadingState, useDrawerTaskFilters, weeklyPlanTaskProvider } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
-import { linesRepositoryProvider } from "@/features/lines/lines";
+import { getQueryParam, handleDeleteQueryParam, Modal, queryParamExists } from "@/features/shared/shared";
+import { DrawerTasksEmptyState, DrawerTasksLoadingState, TasksSearchableFilters, useSearchableTaskFilters, weeklyPlanTaskProvider } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "react-router-dom";
 import { WeeklyPlanTaskByDateComponent } from "@/features/weekly-plans/weekly-plans";
 import { ModalCreateWeeklyPlanTaskObservation } from "@/features/weekly-plan-task-observations/weekly-plan-task-observations";
-
-const noop = () => {};
 
 export function ModalWeeklyPlanTasksByDate() {
     const location = useLocation();
     const navigate = useNavigate();
     const show = queryParamExists(location, 'date');
     const date = getQueryParam(location, 'date')!;
-    const { filters, skuSearch, setSkuSearch, hasFilters, handleLineChange, handleClearFilters } = useDrawerTaskFilters(noop);
+    const { filters, selectedLine, selectedSku, hasFilters, handleLineChange, handleSkuChange, handleClearFilters } = useSearchableTaskFilters();
 
     const handleCloseModal = () => {
         handleClearFilters();
         handleDeleteQueryParam(location, navigate, 'date');
     }
-
-    const { hasPermission } = usePermissions();
-
-    const { data: lines } = useQuery({
-        queryKey: ['getLinesModalWeeklyPlanTasksByDate'],
-        queryFn: () => linesRepositoryProvider.getLines('', ''),
-        enabled: show && hasPermission('lines.view')
-    });
 
     const { data, isLoading, isFetching, refetch } = useQuery({
         queryKey: ['getWeeklyPlanTasksByDate', date, filters],
@@ -39,15 +28,14 @@ export function ModalWeeklyPlanTasksByDate() {
 
     return (
         <>
-            <Modal modal={show} closeModal={handleCloseModal} title={`Tareas del ${date ?? ''}`}>
-                <DrawerTasksFilters
-                    lines={lines?.data ?? []}
-                    lineId={filters.lineId}
-                    skuSearch={skuSearch}
+            <Modal modal={show} closeModal={handleCloseModal} title={`Tareas del ${date ?? ''}`} width="sm:max-w-5xl">
+                <TasksSearchableFilters
+                    selectedLine={selectedLine}
+                    selectedSku={selectedSku}
                     hasFilters={hasFilters}
                     searching={isFetching && !isLoading}
                     onLineChange={handleLineChange}
-                    onSkuSearchChange={setSkuSearch}
+                    onSkuChange={handleSkuChange}
                     onClear={handleClearFilters}
                 />
 

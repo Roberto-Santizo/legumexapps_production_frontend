@@ -38,7 +38,7 @@ export function CaptureFieldOptionsField({ control, isSelect }: Props) {
             <button
                 type="button"
                 onClick={() => append({ value: '' })}
-                className="ml-8 inline-flex w-fit items-center gap-1.5 rounded-lg border border-dashed border-line-strong px-3 py-1.5 text-sm font-medium text-ink-muted transition-colors hover:border-ink-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
+                className="ml-8 inline-flex w-fit items-center gap-1.5 rounded-lg border border-dashed border-line-strong px-3 py-1.5 text-sm font-medium text-ink-muted transition-colors hover:border-brand hover:text-brand-ink focus-visible:outline-2 focus-visible:outline-brand"
             >
                 <PlusIcon className="size-4" />
                 Agregar opción

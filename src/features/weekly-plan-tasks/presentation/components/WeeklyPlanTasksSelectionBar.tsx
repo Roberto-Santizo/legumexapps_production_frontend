@@ -21,7 +21,7 @@ export function WeeklyPlanTasksSelectionBar({ selectedCount, selectedHours, onCl
                     transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                     className="sticky bottom-0 z-10 mt-6 -mb-2 pb-2"
                 >
-                    <div className="flex items-center gap-3 rounded-xl bg-ink p-2 pl-4 text-surface shadow-lg shadow-ink/20">
+                    <div className="flex items-center gap-3 rounded-xl bg-brand p-2 pl-4 text-surface shadow-lg shadow-brand/20">
                         <div className="min-w-0 flex-1">
                             <p className="text-sm font-semibold">
                                 {selectedCount} {selectedCount === 1 ? "seleccionada" : "seleccionadas"}

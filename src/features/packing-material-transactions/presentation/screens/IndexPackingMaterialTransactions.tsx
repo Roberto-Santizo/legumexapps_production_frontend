@@ -1,5 +1,5 @@
-import { FiltersButton, FiltersDrawer, ActionsMenu, CustomFilledButton, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination, Can } from "@/features/shared/shared";
-import { EditIcon, EyeIcon, PlusIcon } from "lucide-react";
+import { FiltersButton, FiltersDrawer, ActionsMenu, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination } from "@/features/shared/shared";
+import { EditIcon, EyeIcon } from "lucide-react";
 import { packingMaterialTransactionProvider, usePackingMaterialTransactionFilters, packingMaterialTransactionFilterFields } from "@/features/packing-material-transactions/packing-material-transactions";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -25,13 +25,6 @@ export function IndexPackingMaterialTransactions() {
                 <Title title="Transacciones de Material de Empaque" subtitle="Listado de transacciones de material de empaque registradas" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
-                    <Can permission="packing-material-transactions.manage">
-                        <CustomFilledButton
-                            label="Crear Transacción"
-                            type="button"
-                            icon={<PlusIcon />}
-                        />
-                    </Can>
                 </div>
             </div>
 

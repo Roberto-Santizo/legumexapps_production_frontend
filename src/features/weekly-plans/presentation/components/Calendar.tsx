@@ -148,12 +148,12 @@ export function Calendar({ events, onDateClick }: CalendarWeeklyPlanProps) {
               <ButtonBase
                 key={key}
                 onClick={() => handleDayClick(date)}
-                className={`flex min-h-23 flex-col items-start justify-start rounded-xl border p-2 text-left transition-colors ${isSelected ? "border-ink" : "border-line hover:bg-canvas"
+                className={`flex min-h-23 flex-col items-start justify-start rounded-xl border p-2 text-left transition-colors ${isSelected ? "border-brand ring-2 ring-brand/15" : "border-line hover:bg-brand-soft/40"
                   } ${isCurrentMonth ? "bg-surface" : "bg-canvas/60"}`}
               >
                 <span
                   className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${isToday
-                    ? "bg-ink font-semibold text-white"
+                    ? "bg-brand font-semibold text-white"
                     : isCurrentMonth
                       ? "text-ink"
                       : "text-ink-subtle"
@@ -168,7 +168,7 @@ export function Calendar({ events, onDateClick }: CalendarWeeklyPlanProps) {
                       key={event.id ?? index}
                       title={event.title}
                       className="truncate rounded-md px-1.5 py-0.5 text-[11px] text-white"
-                      style={{ backgroundColor: "#1a1a19" }}
+                      style={{ backgroundColor: "#23a385" }}
                     >
                       {event.title}
                     </div>

@@ -10,7 +10,7 @@ type Props = {
     onRemove: () => void;
 }
 
-const iconButton = "rounded-md p-1.5 text-ink-subtle transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-ink disabled:pointer-events-none disabled:opacity-30";
+const iconButton = "rounded-md p-1.5 text-ink-subtle transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-brand disabled:pointer-events-none disabled:opacity-30";
 
 export function LineActivityRow({ item, shade, busy, onEdit, onRemove }: Props) {
     return (
