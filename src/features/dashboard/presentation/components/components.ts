@@ -1,4 +1,6 @@
+export * from './ComplianceDonut';
 export * from './ComplianceStatusBar';
+export * from './ComplianceStatusList';
 export * from './ComplianceSummary';
 export * from './DashboardAccessNotice';
 export * from './DashboardComplianceSection';

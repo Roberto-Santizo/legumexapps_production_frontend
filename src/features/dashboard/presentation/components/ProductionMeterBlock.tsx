@@ -10,7 +10,7 @@ type Props = {
 
 export function ProductionMeterBlock({ label, unit, produced, planned, pct }: Props) {
     return (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 w-full">
             <div className="flex items-baseline justify-between gap-3">
                 <p className="text-sm font-medium text-ink-muted">{label}</p>
                 <PercentValue value={pct} className="text-sm" />

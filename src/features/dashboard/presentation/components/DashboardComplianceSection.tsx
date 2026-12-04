@@ -7,7 +7,6 @@ type Props = {
 const HEADERS: DashboardTableHeader[] = [
     { label: 'Línea' },
     { label: 'Tareas' },
-    { label: 'Cajas' },
     { label: 'En progreso', align: 'right' },
     { label: 'Pendientes', align: 'right' },
 ];

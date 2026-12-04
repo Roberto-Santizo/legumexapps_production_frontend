@@ -17,6 +17,7 @@ export type ComplianceSegment = {
     count: number;
     width: number;
     className: string;
+    color: string;
 };
 
 export type WeekDayDatum = {
@@ -27,6 +28,10 @@ export type WeekDayDatum = {
 };
 
 export const WEEK_DAY_BAR_COLOR = '#23a385';
+
+export const PIE_TRACK_COLOR = '#e3e8e8';
+
+export const PIE_TOOLTIP_STYLE = { borderRadius: 8, borderColor: '#e3e8e8', fontSize: 12, color: '#2f3b3a' };
 
 const toPercent = (value: number, total: number): number => (total > 0 ? (value / total) * 100 : 0);
 
@@ -48,9 +53,9 @@ export const getOvershootClass = (tone: PlanMeterTone): string =>
 
 export const buildComplianceSegments = (compliance: DashboardCompliance): ComplianceSegment[] => {
     const segments = [
-        { key: 'finished', label: 'Finalizadas', count: compliance.finished_tasks, className: 'bg-brand-ink' },
-        { key: 'in_progress', label: 'En progreso', count: compliance.in_progress_tasks, className: 'bg-brand' },
-        { key: 'pending', label: 'Pendientes', count: compliance.pending_tasks, className: 'bg-line-strong' },
+        { key: 'finished', label: 'Finalizadas', count: compliance.finished_tasks, className: 'bg-brand-ink', color: '#11604d' },
+        { key: 'in_progress', label: 'En progreso', count: compliance.in_progress_tasks, className: 'bg-brand', color: '#23a385' },
+        { key: 'pending', label: 'Pendientes', count: compliance.pending_tasks, className: 'bg-line-strong', color: '#d0d8d8' },
     ];
     const total = segments.reduce((sum, segment) => sum + segment.count, 0);
 
@@ -80,3 +85,6 @@ export const buildWeekDayChartData = (ref: Pick<DashboardWeekRef, 'week' | 'year
 
 export const getPendingPattern = (gap: number): string =>
     `repeating-linear-gradient(135deg, var(--color-line-strong) 0 1.5px, transparent 1.5px ${gap}px)`;
+
+export const getVisibleComplianceSegments = (segments: ComplianceSegment[]): ComplianceSegment[] =>
+    segments.filter(segment => segment.count > 0);

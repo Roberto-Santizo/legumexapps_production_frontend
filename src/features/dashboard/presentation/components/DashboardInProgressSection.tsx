@@ -13,7 +13,7 @@ export function DashboardInProgressSection() {
 
     return (
         <DashboardPanel
-            title="En planta ahora"
+            title="En progreso ahora"
             description="Tareas en progreso, sin importar la semana. Se actualiza cada minuto"
             aside={data && <LiveBadge count={data.open_timeouts_count} />}
             isLoading={isLoading}
@@ -25,7 +25,6 @@ export function DashboardInProgressSection() {
         >
             {data && (
                 <>
-                    <InProgressSummary data={data} />
                     <DashboardTable headers={HEADERS}>
                         {data.tasks.map(task => <InProgressTaskRow key={task.id} task={task} />)}
                     </DashboardTable>

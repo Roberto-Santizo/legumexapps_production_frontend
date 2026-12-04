@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export type DashboardTableHeader = {
     label: string;
-    align?: 'left' | 'right';
+    align?: 'left' | 'right' | 'center';
 };
 
 type Props = {
@@ -17,7 +17,7 @@ export function DashboardTable({ headers, children }: Props) {
                 <thead className="thead">
                     <tr>
                         {headers.map(header => (
-                            <th key={header.label} className={`thead-th ${header.align === 'right' ? 'text-right' : 'text-left'}`}>{header.label}</th>
+                            <th key={header.label} className={`thead-th text-center`}>{header.label}</th>
                         ))}
                     </tr>
                 </thead>
