@@ -1,4 +1,6 @@
 import type { DashboardFilters } from "./dashboardFilterSchema";
-import { getTodayRange } from "@/features/dashboard/infrastructure/utils/rangeUtils";
+import { CURRENT_WEEK_VALUE } from "@/features/dashboard/infrastructure/utils/weekUtils";
 
-export const defaultDashboardFilters: DashboardFilters = getTodayRange();
+export const defaultDashboardFilters: DashboardFilters = {
+    weeklyPlanId: CURRENT_WEEK_VALUE
+};

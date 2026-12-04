@@ -1,7 +1,7 @@
 const decimalFormatter = new Intl.NumberFormat('es-GT', { maximumFractionDigits: 1 });
 const integerFormatter = new Intl.NumberFormat('es-GT', { maximumFractionDigits: 0 });
 const timeFormatter = new Intl.DateTimeFormat('es-GT', { hour: '2-digit', minute: '2-digit', hour12: false });
-const dateTimeFormatter = new Intl.DateTimeFormat('es-GT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+const dateTimeFormatter = new Intl.DateTimeFormat('es-GT', { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
 
 export const EMPTY_VALUE = '—';
 
@@ -12,7 +12,8 @@ export const formatInteger = (value: number): string => integerFormatter.format(
 export const formatPercent = (value: number | null): string =>
     value === null ? EMPTY_VALUE : `${decimalFormatter.format(value)}%`;
 
-export const formatHours = (value: number): string => `${decimalFormatter.format(value)} h`;
+export const formatHours = (value: number | null): string =>
+    value === null ? EMPTY_VALUE : `${decimalFormatter.format(value)} h`;
 
 export const formatPounds = (value: number): string => `${integerFormatter.format(value)} lb`;
 
@@ -24,15 +25,24 @@ const parseApiDateTime = (value: string): Date | null => {
     return Number.isNaN(date.getTime()) ? null : date;
 };
 
-export const formatTimeoutStart = (value: string | null): string => {
+const isToday = (date: Date): boolean => date.toDateString() === new Date().toDateString();
+
+export const formatSince = (value: string | null): string => {
     if (!value) return EMPTY_VALUE;
 
     const date = parseApiDateTime(value);
     if (!date) return value;
 
-    const isToday = date.toDateString() === new Date().toDateString();
+    return isToday(date) ? `desde las ${timeFormatter.format(date)}` : `desde ${dateTimeFormatter.format(date).replace('.', '')}`;
+};
 
-    return isToday ? `desde las ${timeFormatter.format(date)}` : `desde ${dateTimeFormatter.format(date)}`;
+export const formatDateTime = (value: string | null): string => {
+    if (!value) return EMPTY_VALUE;
+
+    const date = parseApiDateTime(value);
+    if (!date) return value;
+
+    return dateTimeFormatter.format(date).replace('.', '');
 };
 
 export const getProgressToneClass = (pct: number | null): string => {
@@ -41,4 +51,11 @@ export const getProgressToneClass = (pct: number | null): string => {
     if (pct >= 75) return 'text-ink';
 
     return 'text-amber-700';
+};
+
+export const getElapsedToneClass = (pct: number | null): string => {
+    if (pct === null) return 'text-ink-subtle';
+    if (pct > 100) return 'text-amber-700';
+
+    return 'text-ink';
 };

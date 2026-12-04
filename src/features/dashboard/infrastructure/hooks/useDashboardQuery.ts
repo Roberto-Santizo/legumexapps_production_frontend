@@ -1,16 +1,19 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { usePermissions } from "@/features/shared/shared";
-import type { DashboardRange } from "@/features/dashboard/dashboard";
-import { DASHBOARD_PERMISSION, dashboardQueryKey, getDashboardRangeError } from "@/features/dashboard/infrastructure/utils/utils";
+import { DASHBOARD_PERMISSION } from "@/features/dashboard/infrastructure/utils/utils";
 
-export function useDashboardQuery<T>(name: string, range: DashboardRange, queryFn: (range: DashboardRange) => Promise<T>) {
+type Options = {
+    refetchInterval?: number;
+};
+
+export function useDashboardQuery<T>(queryKey: readonly unknown[], queryFn: () => Promise<T>, { refetchInterval }: Options = {}) {
     const { hasPermission } = usePermissions();
-    const enabled = hasPermission(DASHBOARD_PERMISSION) && getDashboardRangeError(range) === null;
 
     return useQuery({
-        queryKey: dashboardQueryKey(name, range),
-        queryFn: () => queryFn(range),
-        enabled,
-        placeholderData: keepPreviousData
+        queryKey,
+        queryFn,
+        enabled: hasPermission(DASHBOARD_PERMISSION),
+        placeholderData: keepPreviousData,
+        refetchInterval
     });
 }

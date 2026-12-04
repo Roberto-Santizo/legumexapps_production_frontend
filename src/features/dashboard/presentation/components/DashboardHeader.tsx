@@ -1,29 +1,33 @@
-import { DashboardRangePicker, formatRangeLabel, getDashboardRangeError, getRangeDays, type DashboardRange } from "@/features/dashboard/dashboard";
+import { CURRENT_WEEK_VALUE, DashboardWeekPicker, formatWeekSpan, formatWeekTitle, useDashboardWeeklyLineCompliance } from "@/features/dashboard/dashboard";
 
 type Props = {
-    range: DashboardRange;
-    onChange: (range: DashboardRange) => void;
+    weeklyPlanId: string;
+    canView: boolean;
+    onChange: (weeklyPlanId: string) => void;
 };
 
-export function DashboardHeader({ range, onChange }: Props) {
-    const rangeError = getDashboardRangeError(range);
-    const days = rangeError ? 0 : getRangeDays(range);
+export function DashboardHeader({ weeklyPlanId, canView, onChange }: Props) {
+    const { data, error } = useDashboardWeeklyLineCompliance(weeklyPlanId);
+    const isCurrentWeek = weeklyPlanId === CURRENT_WEEK_VALUE;
+    const resolvedWeeklyPlanId = weeklyPlanId || (data ? `${data.weekly_plan_id}` : CURRENT_WEEK_VALUE);
 
     return (
         <header className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-                <p className="text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">Operación de planta</p>
+                <p className="text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
+                    Operación de planta{isCurrentWeek ? ' · semana en curso' : ''}
+                </p>
                 <h1 className="mt-1 text-[26px] font-semibold tracking-tight text-ink">
-                    {rangeError ? 'Dashboard' : formatRangeLabel(range)}
+                    {data ? formatWeekTitle(data) : 'Semana actual'}
                 </h1>
                 <p className="mt-1 text-sm text-ink-muted">
-                    {rangeError
-                        ? <span className="text-red-600" role="alert">{rangeError}</span>
-                        : `Producción planificada contra registrada · ${days === 1 ? '1 día' : `${days} días`} de operación`}
+                    {data && `${formatWeekSpan(data)} · avance del plan semanal`}
+                    {!data && error && <span className="text-red-600" role="alert">{error.message || 'No se encontró el plan semanal.'}</span>}
+                    {!data && !error && 'Avance del plan semanal'}
                 </p>
             </div>
 
-            <DashboardRangePicker range={range} onChange={onChange} />
+            {canView && <DashboardWeekPicker value={resolvedWeeklyPlanId} isCurrentWeek={isCurrentWeek} onChange={onChange} />}
         </header>
     );
 }

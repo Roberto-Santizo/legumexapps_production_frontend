@@ -1,35 +1,27 @@
 import { setQueryParams } from "@/features/shared/shared";
 import { isAxiosError, type AxiosInstance } from "axios";
 import type { z } from "zod";
-import { DashboardClientsSchema, DashboardDailyTrendSchema, DashboardLinesSchema, DashboardSummarySchema, DashboardTimeoutsSchema, type DashboardClient, type DashboardDailyTrendDay, type DashboardDatasource, type DashboardLine, type DashboardRange, type DashboardSummary, type DashboardTimeouts } from "@/features/dashboard/dashboard";
+import { DashboardInProgressTasksSchema, DashboardWeeklyFinishedTasksSchema, DashboardWeeklyLineComplianceSchema, type DashboardDatasource, type DashboardInProgressTasks, type DashboardWeeklyFinishedTasks, type DashboardWeeklyLineCompliance } from "@/features/dashboard/dashboard";
 
 export class DashboardDatasourceImpl implements DashboardDatasource {
     constructor(private api: AxiosInstance, private url = '/dashboards') { }
 
-    getSummary(range: DashboardRange): Promise<DashboardSummary> {
-        return this.fetch('summary', range, DashboardSummarySchema);
+    getInProgressTasks(): Promise<DashboardInProgressTasks> {
+        return this.fetch('inProgressTasks', DashboardInProgressTasksSchema);
     }
 
-    getLines(range: DashboardRange): Promise<DashboardLine[]> {
-        return this.fetch('lines', range, DashboardLinesSchema);
+    getWeeklyFinishedTasks(weeklyPlanId: string): Promise<DashboardWeeklyFinishedTasks> {
+        return this.fetch('weeklyFinishedTasks', DashboardWeeklyFinishedTasksSchema, { weeklyPlanId });
     }
 
-    getTimeouts(range: DashboardRange): Promise<DashboardTimeouts> {
-        return this.fetch('timeouts', range, DashboardTimeoutsSchema);
+    getWeeklyLineCompliance(weeklyPlanId: string): Promise<DashboardWeeklyLineCompliance> {
+        return this.fetch('weeklyLineCompliance', DashboardWeeklyLineComplianceSchema, { weeklyPlanId });
     }
 
-    getDailyTrend(range: DashboardRange): Promise<DashboardDailyTrendDay[]> {
-        return this.fetch('dailyTrend', range, DashboardDailyTrendSchema);
-    }
-
-    getClients(range: DashboardRange): Promise<DashboardClient[]> {
-        return this.fetch('clients', range, DashboardClientsSchema);
-    }
-
-    private async fetch<T extends z.ZodType>(resource: string, range: DashboardRange, schema: T): Promise<z.infer<T>> {
+    private async fetch<T extends z.ZodType>(resource: string, schema: T, query: Record<string, string> = {}): Promise<z.infer<T>> {
         try {
-            const params = setQueryParams(range);
-            const { data } = await this.api.get(`${this.url}/${resource}?${params.toString()}`);
+            const params = setQueryParams(query).toString();
+            const { data } = await this.api.get(`${this.url}/${resource}${params ? `?${params}` : ''}`);
             const response = schema.safeParse(data['data']);
 
             if (response.success) {

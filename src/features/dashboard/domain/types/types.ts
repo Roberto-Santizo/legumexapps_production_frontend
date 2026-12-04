@@ -1,26 +1,18 @@
-import { DashboardClientSchema, DashboardClientSkuSchema, DashboardDailyTrendDaySchema, DashboardLineSchema, DashboardOpenTimeoutSchema, DashboardProductionTotalsSchema, DashboardStatusCountSchema, DashboardSummarySchema, DashboardTimeoutLineSchema, DashboardTimeoutReasonSchema, DashboardTimeoutsSchema, DashboardTotalsSchema } from "@/features/dashboard/dashboard";
+import { DashboardComplianceSchema, DashboardFinishedDaySchema, DashboardFinishedTaskSchema, DashboardInProgressTaskSchema, DashboardInProgressTasksSchema, DashboardLineComplianceSchema, DashboardTaskOpenTimeoutSchema, DashboardWeekRefSchema, DashboardWeeklyFinishedTasksSchema, DashboardWeeklyLineComplianceSchema } from "@/features/dashboard/dashboard";
 import type { z } from "zod";
 
-export type DashboardProductionTotals = z.infer<typeof DashboardProductionTotalsSchema>;
-export type DashboardTotals = z.infer<typeof DashboardTotalsSchema>;
-export type DashboardStatusCount = z.infer<typeof DashboardStatusCountSchema>;
-export type DashboardSummary = z.infer<typeof DashboardSummarySchema>;
-export type DashboardLine = z.infer<typeof DashboardLineSchema>;
-export type DashboardTimeoutReason = z.infer<typeof DashboardTimeoutReasonSchema>;
-export type DashboardTimeoutLine = z.infer<typeof DashboardTimeoutLineSchema>;
-export type DashboardOpenTimeout = z.infer<typeof DashboardOpenTimeoutSchema>;
-export type DashboardTimeouts = z.infer<typeof DashboardTimeoutsSchema>;
-export type DashboardDailyTrendDay = z.infer<typeof DashboardDailyTrendDaySchema>;
-export type DashboardClientSku = z.infer<typeof DashboardClientSkuSchema>;
-export type DashboardClient = z.infer<typeof DashboardClientSchema>;
+export type DashboardWeekRef = z.infer<typeof DashboardWeekRefSchema>;
+export type DashboardTaskOpenTimeout = z.infer<typeof DashboardTaskOpenTimeoutSchema>;
+export type DashboardInProgressTask = z.infer<typeof DashboardInProgressTaskSchema>;
+export type DashboardInProgressTasks = z.infer<typeof DashboardInProgressTasksSchema>;
+export type DashboardFinishedTask = z.infer<typeof DashboardFinishedTaskSchema>;
+export type DashboardFinishedDay = z.infer<typeof DashboardFinishedDaySchema>;
+export type DashboardWeeklyFinishedTasks = z.infer<typeof DashboardWeeklyFinishedTasksSchema>;
+export type DashboardCompliance = z.infer<typeof DashboardComplianceSchema>;
+export type DashboardLineCompliance = z.infer<typeof DashboardLineComplianceSchema>;
+export type DashboardWeeklyLineCompliance = z.infer<typeof DashboardWeeklyLineComplianceSchema>;
 
-export type DashboardRange = {
-    startDate: string;
-    endDate: string;
-};
-
-export type DashboardRangePreset = {
-    key: string;
+export type DashboardWeekOption = {
+    value: string;
     label: string;
-    range: DashboardRange;
 };
