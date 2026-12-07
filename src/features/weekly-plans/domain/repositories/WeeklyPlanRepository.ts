@@ -1,4 +1,4 @@
-import type { WeeklyPlan, WeeklyPlanForm, PaginatedWeeklyPlans, CalendarEventItem, WeeklyPlanSummaryByDate, WeeklyPlanFilters } from "@/features/weekly-plans/weekly-plans";
+import type { WeeklyPlan, WeeklyPlanForm, PaginatedWeeklyPlans, CalendarEventItem, WeeklyPlanSummaryByDate, WeeklyPlanFilters, ExportedFile } from "@/features/weekly-plans/weekly-plans";
 
 export abstract class WeeklyPlanRepository {
     abstract createWeeklyPlan(payload: WeeklyPlanForm): Promise<string>;
@@ -9,4 +9,5 @@ export abstract class WeeklyPlanRepository {
 
     abstract getWeeklyPlanTasksForCalendarById(id: string): Promise<CalendarEventItem[]>;
     abstract getWeeklyPlanSummaryByDate(id: string, date: string): Promise<WeeklyPlanSummaryByDate[]>;
+    abstract exportWeeklyPlanTasks(id: string): Promise<ExportedFile>;
 }
