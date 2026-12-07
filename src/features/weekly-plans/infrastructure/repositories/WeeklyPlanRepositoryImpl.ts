@@ -7,6 +7,10 @@ export class WeeklyPlanRepositoryImpl implements WeeklyPlanRepository {
         return this.datasource.exportWeeklyPlanTasks(id);
     }
 
+    exportWeeklyPlanPackingMaterialItems(id: string): Promise<ExportedFile> {
+        return this.datasource.exportWeeklyPlanPackingMaterialItems(id);
+    }
+
     getWeeklyPlanSummaryByDate(id: string, date: string): Promise<WeeklyPlanSummaryByDate[]> {
         return this.datasource.getWeeklyPlanSummaryByDate(id, date);
     }

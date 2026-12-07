@@ -10,4 +10,5 @@ export abstract class WeeklyPlanRepository {
     abstract getWeeklyPlanTasksForCalendarById(id: string): Promise<CalendarEventItem[]>;
     abstract getWeeklyPlanSummaryByDate(id: string, date: string): Promise<WeeklyPlanSummaryByDate[]>;
     abstract exportWeeklyPlanTasks(id: string): Promise<ExportedFile>;
+    abstract exportWeeklyPlanPackingMaterialItems(id: string): Promise<ExportedFile>;
 }

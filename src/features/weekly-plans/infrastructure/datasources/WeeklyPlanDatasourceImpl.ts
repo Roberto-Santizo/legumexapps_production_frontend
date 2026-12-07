@@ -7,8 +7,15 @@ export class WeeklyPlanDatasourceImpl implements WeeklyPlanDatasource {
     constructor(private api: AxiosInstance, private url = '/weekly-plans') { }
 
     async exportWeeklyPlanTasks(id: string): Promise<ExportedFile> {
+        return this.downloadFile(`${this.url}/${id}/exportTasks`);
+    }
+
+    async exportWeeklyPlanPackingMaterialItems(id: string): Promise<ExportedFile> {
+        return this.downloadFile(`${this.url}/${id}/exportPackingMaterialItems`);
+    }
+
+    private async downloadFile(url: string): Promise<ExportedFile> {
         try {
-            const url = `${this.url}/${id}/exportTasks`;
             const { data, headers } = await this.api.get<Blob>(url, { responseType: 'blob' });
 
             if (data instanceof Blob) {

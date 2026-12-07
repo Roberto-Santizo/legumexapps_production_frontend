@@ -36,6 +36,10 @@ export class WeeklyPlanProvider {
     exportWeeklyPlanTasks(id: string): Promise<ExportedFile> {
         return this.repository.exportWeeklyPlanTasks(id);
     }
+
+    exportWeeklyPlanPackingMaterialItems(id: string): Promise<ExportedFile> {
+        return this.repository.exportWeeklyPlanPackingMaterialItems(id);
+    }
 }
 
 const datasource = new WeeklyPlanDatasourceImpl(api);
