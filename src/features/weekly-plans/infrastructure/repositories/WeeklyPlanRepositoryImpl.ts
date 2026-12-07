@@ -1,7 +1,16 @@
+import type { ExportedFile } from "@/features/shared/shared";
 import type { WeeklyPlanDatasource, WeeklyPlan, WeeklyPlanForm, WeeklyPlanRepository, PaginatedWeeklyPlans, CalendarEventItem, WeeklyPlanSummaryByDate, WeeklyPlanFilters } from "@/features/weekly-plans/weekly-plans";
 
 export class WeeklyPlanRepositoryImpl implements WeeklyPlanRepository {
     constructor(private datasource: WeeklyPlanDatasource) { }
+
+    exportWeeklyPlanTasks(id: string): Promise<ExportedFile> {
+        return this.datasource.exportWeeklyPlanTasks(id);
+    }
+
+    exportWeeklyPlanPackingMaterialItems(id: string): Promise<ExportedFile> {
+        return this.datasource.exportWeeklyPlanPackingMaterialItems(id);
+    }
 
     getWeeklyPlanSummaryByDate(id: string, date: string): Promise<WeeklyPlanSummaryByDate[]> {
         return this.datasource.getWeeklyPlanSummaryByDate(id, date);

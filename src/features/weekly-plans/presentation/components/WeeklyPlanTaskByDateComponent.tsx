@@ -1,6 +1,6 @@
 import { ActionsMenu, handleSetQueryParam, useNotification, usePermissions } from "@/features/shared/shared";
-import { EditIcon, EyeIcon, MessageSquareIcon, TrashIcon } from "lucide-react";
-import { ModalUpdateWeeklyPlanTask, WEEKLY_PLAN_TASK_EDIT_PERMISSIONS, weeklyPlanTaskProvider, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { EditIcon, EyeIcon, FileDownIcon, MessageSquareIcon, TrashIcon } from "lucide-react";
+import { ModalUpdateWeeklyPlanTask, useExportWeeklyPlanTaskTemplate, WEEKLY_PLAN_TASK_EDIT_PERMISSIONS, WEEKLY_PLAN_TASK_PRODUCTION_CONTROL_PERMISSION, weeklyPlanTaskProvider, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
@@ -17,6 +17,7 @@ export function WeeklyPlanTaskByDateComponent({ task, refetch }: Props) {
     const notification = useNotification();
     const navigate = useNavigate();
     const location = useLocation();
+    const { exportTemplate } = useExportWeeklyPlanTaskTemplate();
 
     const { mutate } = useMutation({
         mutationFn: (id: string) => weeklyPlanTaskProvider.deleteWeeklyPlanTaskById(id),
@@ -55,6 +56,7 @@ export function WeeklyPlanTaskByDateComponent({ task, refetch }: Props) {
                             { label: "Ver Detalles", permission: "weekly-plan-tasks.view", icon: <EyeIcon />, onClick: () => navigate(`/planes-semanales/tareas/${task.id}`) },
                             { label: "Editar", permission: WEEKLY_PLAN_TASK_EDIT_PERMISSIONS,icon: <EditIcon />, onClick: () => setModal(true) },
                             { label: "Observaciones", permission: "weekly-plan-tasks.view", icon: <MessageSquareIcon />, onClick: handleOnObservationAction },
+                            { label: "Control de Producción", permission: WEEKLY_PLAN_TASK_PRODUCTION_CONTROL_PERMISSION, icon: <FileDownIcon />, onClick: () => exportTemplate(task) },
                             { label: "Eliminar", permission: "weekly-plan-tasks.manage", icon: <TrashIcon />, onClick: handleDeleteItem, danger: true },
                         ]}
                     />

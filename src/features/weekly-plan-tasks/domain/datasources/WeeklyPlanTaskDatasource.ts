@@ -1,3 +1,4 @@
+import type { ExportedFile } from "@/features/shared/shared";
 import type { WeeklyPlanTask, WeeklyPlanTaskCreateForm, WeeklyPlanTaskUpdateForm, PaginatedWeeklyPlanTasks, AssignOperationDateForm, SplitWeeklyPlanTaskForm, WeeklyPlanTaskPackingMaterialItem, WeeklyPlanTaskFilters, WeeklyPlanTaskEndPayload, WeeklyPlanTaskEndResult } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 
 export abstract class WeeklyPlanTaskDatasource {
@@ -14,4 +15,6 @@ export abstract class WeeklyPlanTaskDatasource {
 
     abstract startWeeklyPlanTask(id: string): Promise<string>;
     abstract endWeeklyPlanTask(id: string, payload: WeeklyPlanTaskEndPayload): Promise<WeeklyPlanTaskEndResult>;
+
+    abstract exportWeeklyPlanTaskTemplate(id: string): Promise<ExportedFile>;
 }

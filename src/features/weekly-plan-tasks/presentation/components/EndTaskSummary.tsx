@@ -1,12 +1,11 @@
 import { InformationField } from "@/features/shared/shared";
-import { formatUtcDateTime, ProductionMeter, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { formatUtcDateTime, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 
 type Props = {
     task: WeeklyPlanTask;
-    producedBoxes: number | null;
 }
 
-export function EndTaskSummary({ task, producedBoxes }: Props) {
+export function EndTaskSummary({ task }: Props) {
     return (
         <div className="overflow-hidden rounded-xl border border-line bg-surface">
             <div className="border-b border-line px-5 py-4">
@@ -17,8 +16,6 @@ export function EndTaskSummary({ task, producedBoxes }: Props) {
                     <InformationField label="Inicio" value={formatUtcDateTime(task.start_date) ?? 'Sin registrar'} mono />
                 </dl>
             </div>
-
-            <ProductionMeter label="Cajas producidas" unit="cajas" produced={producedBoxes} planned={task.boxes} />
         </div>
     )
 }

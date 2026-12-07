@@ -154,3 +154,7 @@ export const normalizeSearchText = (value: string): string =>
 export const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 
 export const getTotalPages = (count: number, rowsPerPage: number): number => Math.max(1, Math.ceil(count / rowsPerPage));
+
+export function downloadBlobFile(blob: Blob, filename: string) {
+    saveAs(blob, filename);
+}

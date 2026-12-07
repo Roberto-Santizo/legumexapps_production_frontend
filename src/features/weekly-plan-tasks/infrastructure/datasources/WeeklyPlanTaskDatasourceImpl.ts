@@ -1,10 +1,27 @@
-import { ApiResponseSchema, setQueryParams } from "@/features/shared/shared";
+import { ApiResponseSchema, setQueryParams, getFileNameFromDisposition, getBlobErrorMessage, type ExportedFile } from "@/features/shared/shared";
 import { isAxiosError, type AxiosInstance } from "axios";
 import { WeeklyPlanTaskSchema, toEndTaskError, PaginatedWeeklyPlanTasksSchema, type WeeklyPlanTaskDatasource, type WeeklyPlanTask, type WeeklyPlanTaskCreateForm, type WeeklyPlanTaskUpdateForm, type PaginatedWeeklyPlanTasks, type AssignOperationDateForm, type SplitWeeklyPlanTaskForm, type WeeklyPlanTaskPackingMaterialItem, WeeklyPlanTaskPackingMaterialItemSchema, type WeeklyPlanTaskFilters, type WeeklyPlanTaskEndPayload, type WeeklyPlanTaskEndResult } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { z } from "zod";
 
 export class WeeklyPlanTaskDatasourceImpl implements WeeklyPlanTaskDatasource {
     constructor(private api: AxiosInstance, private url = '/weekly-plan-tasks') { }
+
+    async exportWeeklyPlanTaskTemplate(id: string): Promise<ExportedFile> {
+        try {
+            const url = `${this.url}/${id}/exportTemplate`;
+            const { data, headers } = await this.api.get<Blob>(url, { responseType: 'blob' });
+
+            if (data instanceof Blob) {
+                return { blob: data, fileName: getFileNameFromDisposition(headers['content-disposition']) };
+            }
+
+            throw new Error("Información no válida");
+        } catch (error) {
+            if (isAxiosError(error)) throw new Error(await getBlobErrorMessage(error.response?.data), { cause: error });
+
+            throw error instanceof Error ? error : new Error("Error no controlado", { cause: error });
+        }
+    }
 
     async startWeeklyPlanTask(id: string): Promise<string> {
         try {

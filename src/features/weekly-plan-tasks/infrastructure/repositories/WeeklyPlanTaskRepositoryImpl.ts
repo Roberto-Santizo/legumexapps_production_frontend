@@ -1,7 +1,12 @@
+import type { ExportedFile } from "@/features/shared/shared";
 import type { WeeklyPlanTaskDatasource, WeeklyPlanTask, WeeklyPlanTaskCreateForm, WeeklyPlanTaskUpdateForm, WeeklyPlanTaskRepository, PaginatedWeeklyPlanTasks, AssignOperationDateForm, SplitWeeklyPlanTaskForm, WeeklyPlanTaskPackingMaterialItem, WeeklyPlanTaskFilters, WeeklyPlanTaskEndPayload, WeeklyPlanTaskEndResult } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 
 export class WeeklyPlanTaskRepositoryImpl implements WeeklyPlanTaskRepository {
     constructor(private datasource: WeeklyPlanTaskDatasource) { }
+
+    exportWeeklyPlanTaskTemplate(id: string): Promise<ExportedFile> {
+        return this.datasource.exportWeeklyPlanTaskTemplate(id);
+    }
 
     startWeeklyPlanTask(id: string): Promise<string> {
         return this.datasource.startWeeklyPlanTask(id);

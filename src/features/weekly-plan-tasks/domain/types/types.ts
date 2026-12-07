@@ -46,8 +46,6 @@ export type SplitWeeklyPlanTaskForm = {
 }
 
 export type WeeklyPlanTaskEndForm = {
-    produced_boxes: number;
-    weighed_pounds: number;
     waste_pounds: number;
 }
 

@@ -5,3 +5,8 @@ export interface NotificationAdapter {
     information(message: string): void;
     question(message: string, buttonLabel: string, desc: string, callBack: () => void): void;
 }
+
+export interface ExportedFile {
+    blob: Blob;
+    fileName: string | null;
+}
