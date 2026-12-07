@@ -85,7 +85,7 @@ export type Permission =
     | 'biometric-queries.view'
     | 'weekly-plans.view' | 'weekly-plans.manage' | 'weekly-plans.update'
     | 'draft-weekly-plans.view' | 'draft-weekly-plans.manage' | 'draft-weekly-plans.confirm'
-    | 'weekly-plan-tasks.view' | 'weekly-plan-tasks.manage' | 'weekly-plan-tasks.execute'
+    | 'weekly-plan-tasks.view' | 'weekly-plan-tasks.manage' | 'weekly-plan-tasks.execute' | 'weekly-plan-tasks.production-control'
     | 'weekly-plan-task-assistant.use'
     | 'dashboards.view';
 

@@ -9,8 +9,3 @@ export interface CalendarCell {
   date: Date;
   isCurrentMonth: boolean;
 }
-
-export interface ExportedFile {
-  blob: Blob;
-  fileName: string | null;
-}

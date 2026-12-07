@@ -1,4 +1,5 @@
-import { type WeeklyPlan, type WeeklyPlanForm, type WeeklyPlanRepository, type PaginatedWeeklyPlans, type WeeklyPlanFilters, type ExportedFile } from "@/features/weekly-plans/weekly-plans";
+import type { ExportedFile } from "@/features/shared/shared";
+import { type WeeklyPlan, type WeeklyPlanForm, type WeeklyPlanRepository, type PaginatedWeeklyPlans, type WeeklyPlanFilters } from "@/features/weekly-plans/weekly-plans";
 import { WeeklyPlanDatasourceImpl, WeeklyPlanRepositoryImpl, } from "@/features/weekly-plans/infrastructure/infrastructure";
 import api from "@/config/http/axios";
 

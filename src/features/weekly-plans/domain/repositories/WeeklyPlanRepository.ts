@@ -1,4 +1,5 @@
-import type { WeeklyPlan, WeeklyPlanForm, PaginatedWeeklyPlans, CalendarEventItem, WeeklyPlanSummaryByDate, WeeklyPlanFilters, ExportedFile } from "@/features/weekly-plans/weekly-plans";
+import type { ExportedFile } from "@/features/shared/shared";
+import type { WeeklyPlan, WeeklyPlanForm, PaginatedWeeklyPlans, CalendarEventItem, WeeklyPlanSummaryByDate, WeeklyPlanFilters } from "@/features/weekly-plans/weekly-plans";
 
 export abstract class WeeklyPlanRepository {
     abstract createWeeklyPlan(payload: WeeklyPlanForm): Promise<string>;

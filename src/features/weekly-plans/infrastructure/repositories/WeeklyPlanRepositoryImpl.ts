@@ -1,4 +1,5 @@
-import type { WeeklyPlanDatasource, WeeklyPlan, WeeklyPlanForm, WeeklyPlanRepository, PaginatedWeeklyPlans, CalendarEventItem, WeeklyPlanSummaryByDate, WeeklyPlanFilters, ExportedFile } from "@/features/weekly-plans/weekly-plans";
+import type { ExportedFile } from "@/features/shared/shared";
+import type { WeeklyPlanDatasource, WeeklyPlan, WeeklyPlanForm, WeeklyPlanRepository, PaginatedWeeklyPlans, CalendarEventItem, WeeklyPlanSummaryByDate, WeeklyPlanFilters } from "@/features/weekly-plans/weekly-plans";
 
 export class WeeklyPlanRepositoryImpl implements WeeklyPlanRepository {
     constructor(private datasource: WeeklyPlanDatasource) { }

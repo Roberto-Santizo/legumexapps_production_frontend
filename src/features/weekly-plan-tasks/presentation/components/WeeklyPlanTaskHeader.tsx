@@ -1,5 +1,5 @@
 import { Title } from "@/features/shared/shared";
-import type { WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { ExportProductionControlButton, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 
 type Props = {
     task: WeeklyPlanTask;
@@ -11,13 +11,16 @@ export function WeeklyPlanTaskHeader({ task }: Props) {
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <Title title="Tarea de Plan Semanal" subtitle="Información de la tarea del plan semanal" />
 
-                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-medium text-ink">
-                    <span
-                        className={`size-2 rounded-full`}
-                        aria-hidden="true"
-                    />
-                    {task.status_message}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                    <ExportProductionControlButton task={task} />
+                    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-medium text-ink">
+                        <span
+                            className={`size-2 rounded-full`}
+                            aria-hidden="true"
+                        />
+                        {task.status_message}
+                    </span>
+                </div>
             </div>
             <section className="grid grid-cols-1 divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
                 <div className="p-5">
