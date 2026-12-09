@@ -1,4 +1,4 @@
-import type { PackingMaterialReturnForm, PackingMaterialReturnItem, PackingMaterialReturnItemForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import type { WeeklyPlanTask, PackingMaterialReturnForm, PackingMaterialReturnItem, PackingMaterialReturnItemForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 
 export const toPackingMaterialReturnItemForms = (items: PackingMaterialReturnItem[]): PackingMaterialReturnItemForm[] =>
     items.map(({ quantity, lote, destination, packing_material_id }) => ({
@@ -47,3 +47,14 @@ export const buildPackingMaterialReturnFormData = (payload: PackingMaterialRetur
 
     return formData;
 }
+
+export const PACKING_MATERIAL_RETURN_QUERY_KEY = 'getPackingMaterialReturnItemsByTaskId';
+
+export const getMissingBoxes = (task: Pick<WeeklyPlanTask, 'boxes' | 'produced_boxes'>): number =>
+    Math.max(task.boxes - (task.produced_boxes ?? 0), 0);
+
+export const canRequestPackingMaterialReturn = (task: Pick<WeeklyPlanTask, 'status' | 'boxes' | 'produced_boxes'>): boolean =>
+    task.status === 5 && getMissingBoxes(task) > 0;
+
+export const getReturnRatio = (quantity: number, delivered: number): number =>
+    delivered > 0 ? Math.min(Math.max(quantity / delivered, 0), 1) : 0;
