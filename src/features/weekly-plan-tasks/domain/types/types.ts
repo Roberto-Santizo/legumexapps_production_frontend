@@ -1,4 +1,4 @@
-import { WeeklyPlanTaskSchema, PaginatedWeeklyPlanTasksSchema, WeeklyPlanTaskPackingMaterialItemSchema } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { WeeklyPlanTaskSchema, PaginatedWeeklyPlanTasksSchema, WeeklyPlanTaskPackingMaterialItemSchema, PackingMaterialReturnItemSchema } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import type { PackingMaterialTransactionCreateForm } from "@/features/packing-material-transactions/packing-material-transactions";
 import type { z } from "zod";
 
@@ -64,3 +64,21 @@ export type WeeklyPlanTaskErrorResponse = {
 }
 
 export type PackingMaterialItemsByTaskDeliveryForm = Omit<PackingMaterialTransactionCreateForm, 'weekly_plan_task_id'>;
+
+export type PackingMaterialReturnItem = z.infer<typeof PackingMaterialReturnItemSchema>;
+
+export type PackingMaterialReturnItemForm = {
+    quantity: number;
+    lote: string;
+    destination: string | null;
+    packing_material_id: number;
+}
+
+export type PackingMaterialReturnForm = {
+    reference: string;
+    responsable: string;
+    observations: string;
+    responsable_signature: File | null;
+    user_signature: File | null;
+    items: PackingMaterialReturnItemForm[];
+}

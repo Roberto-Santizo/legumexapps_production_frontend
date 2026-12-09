@@ -44,3 +44,14 @@ export const WeeklyPlanTaskPackingMaterialItemSchema = z.object({
     packing_material_code: z.string(),
     lbs_per_item: z.number()
 });
+
+export const PackingMaterialReturnItemSchema = z.object({
+    pm_transaction_item_id: z.number(),
+    lote: z.string(),
+    destination: z.string().nullable(),
+    packing_material_id: z.number(),
+    packing_material_name: z.string().nullable(),
+    packing_material_code: z.string().nullable(),
+    delivered_quantity: z.number(),
+    quantity: z.number()
+});
