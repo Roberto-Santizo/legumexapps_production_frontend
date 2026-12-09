@@ -1,4 +1,7 @@
+export const DELIVERY_TRANSACTION_TYPE = 1;
+export const RETURN_TRANSACTION_TYPE = 2;
+
 export const transactionTypeOptions = [
-    { value: '1', label: "Salida de bodega empaque" },
-    { value: '2', label: "Ingreso a bodega empaque" }
+    { value: String(DELIVERY_TRANSACTION_TYPE), label: "Entrega" },
+    { value: String(RETURN_TRANSACTION_TYPE), label: "Devolución" }
 ];

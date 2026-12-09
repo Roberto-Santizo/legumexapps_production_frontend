@@ -65,16 +65,6 @@ export function PackingMaterialTransactionFormComponent({ register, errors, cont
             </div>
 
             <TextFormField<PackingMaterialTransactionCreateForm>
-                name="type"
-                label="Tipo"
-                placeholder="Tipo de transacción"
-                register={register}
-                type="number"
-                validation={{ required: 'El campo es requerido', valueAsNumber: true }}
-                errorMessage={errors.type?.message}
-            />
-
-            <TextFormField<PackingMaterialTransactionCreateForm>
                 name="weekly_plan_task_id"
                 label="Tarea del Plan Semanal"
                 placeholder="Id de la tarea del plan semanal"

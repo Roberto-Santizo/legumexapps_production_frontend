@@ -1,11 +1,11 @@
-import type { PackingMaterialTransactionCreateForm } from "@/features/packing-material-transactions/packing-material-transactions";
+import { DELIVERY_TRANSACTION_TYPE, type PackingMaterialTransactionCreateForm } from "@/features/packing-material-transactions/packing-material-transactions";
 
 export const buildPackingMaterialTransactionFormData = (payload: PackingMaterialTransactionCreateForm): FormData => {
     const formData = new FormData();
 
     formData.append('reference', payload.reference);
     formData.append('responsable', payload.responsable);
-    formData.append('type', String(payload.type));
+    formData.append('type', String(DELIVERY_TRANSACTION_TYPE));
 
     if (payload.observations) {
         formData.append('observations', payload.observations);
