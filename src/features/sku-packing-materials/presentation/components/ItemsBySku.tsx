@@ -70,7 +70,7 @@ export function ItemsBySku() {
                     <Thead>
                         <Th text="Material de Empaque" />
                         <Th text="Código" />
-                        <Th text="Libras por Item" />
+                        <Th text="Artículos por Caja" />
                         <Th text="Creado" />
                         <Th text="Actualizado" />
                         <Th text="" />
@@ -81,7 +81,7 @@ export function ItemsBySku() {
                             <Tr key={item.packing_material_id}>
                                 <Td>{item.packing_material}</Td>
                                 <Td>{item.packing_material_code}</Td>
-                                <Td>{item.lbs_per_item}</Td>
+                                <Td>{item.items_per_box}</Td>
                                 <Td>{item.created_at}</Td>
                                 <Td>{item.updated_at}</Td>
                                 <Td>

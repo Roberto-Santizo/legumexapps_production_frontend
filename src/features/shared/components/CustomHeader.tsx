@@ -2,12 +2,9 @@ import { Fragment } from "react";
 import { Menu, Transition } from "@headlessui/react";
 import { Bell, LogOut, PanelLeft } from "lucide-react";
 import { useLocation } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
-import { logout } from "@/features/auth/auth";
-import { getBreadcrumb } from "@/features/shared/shared";
-import type { AppDispatch, RootState } from "@/config/config";
-import { useQueryClient } from "@tanstack/react-query";
-import { clearAssistantCache } from "@/features/weekly-plan-task-assistant/infrastructure/utils/assistantConversations";
+import { useSelector } from "react-redux";
+import { getBreadcrumb, useLogout } from "@/features/shared/shared";
+import type { RootState } from "@/config/config";
 
 type Props = {
     onToggleSidebar: () => void;
@@ -16,15 +13,9 @@ type Props = {
 export function CustomHeader({ onToggleSidebar }: Props) {
     const { pathname } = useLocation();
     const user = useSelector((state: RootState) => state.auth.user);
-    const dispatch = useDispatch<AppDispatch>();
-    const queryClient = useQueryClient();
+    const onLogout = useLogout();
 
     const crumbs = getBreadcrumb(pathname);
-
-    const onLogout = () => {
-        clearAssistantCache(queryClient);
-        dispatch(logout());
-    }
 
     return (
         <header className="flex h-14 shrink-0 items-center gap-2 border-b border-line bg-surface px-4">

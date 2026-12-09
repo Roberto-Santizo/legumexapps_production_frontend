@@ -1,6 +1,6 @@
 import { FiltersButton, FiltersDrawer, ActionsMenu, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination } from "@/features/shared/shared";
 import { EditIcon, EyeIcon } from "lucide-react";
-import { packingMaterialTransactionProvider, usePackingMaterialTransactionFilters, packingMaterialTransactionFilterFields } from "@/features/packing-material-transactions/packing-material-transactions";
+import { packingMaterialTransactionProvider, usePackingMaterialTransactionFilters, packingMaterialTransactionFilterFields, getTransactionTypeLabel } from "@/features/packing-material-transactions/packing-material-transactions";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useState } from "react";
@@ -40,6 +40,7 @@ export function IndexPackingMaterialTransactions() {
             <section>
                 <Table>
                     <Thead>
+                        <Th text="Tipo" />
                         <Th text="Referencia" />
                         <Th text="Responsable" />
                         <Th text="Usuario" />
@@ -49,6 +50,7 @@ export function IndexPackingMaterialTransactions() {
                     <Tbody>
                         {data.data.map(transaction => (
                             <Tr key={transaction.id}>
+                                <Td>{getTransactionTypeLabel(transaction.type)}</Td>
                                 <Td>{transaction.reference}</Td>
                                 <Td>{transaction.responsable}</Td>
                                 <Td>{transaction.user_name}</Td>

@@ -1,6 +1,6 @@
 import { useSelector } from "react-redux";
 import type { RootState } from "@/config/config";
-import { getInitials } from "@/features/shared/shared";
+import { getInitials, SidebarLogoutButton } from "@/features/shared/shared";
 import { getUserRoleLabel } from "@/features/users/users";
 
 export function SidebarUserCard() {
@@ -19,6 +19,8 @@ export function SidebarUserCard() {
                 <p className="mt-0.5 truncate text-[14px] font-semibold text-brand-ink">{user.name}</p>
                 <p className="truncate text-[12px] text-brand-ink/75">{getUserRoleLabel(user.role)}</p>
             </div>
+
+            <SidebarLogoutButton />
         </div>
     );
 }

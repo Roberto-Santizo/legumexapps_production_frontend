@@ -22,13 +22,20 @@ export function SkuPackingMaterialFormComponent({ register, errors, control, sel
             />
 
             <TextFormField<SkuPackingMaterialForm>
-                name="lbs_per_item"
-                label="Libras por Item"
-                placeholder="Libras por item"
+                name="items_per_box"
+                label="Artículos por caja"
+                placeholder="Ej. 2"
                 register={register}
                 type="number"
-                validation={{ required: 'El campo es requerido', valueAsNumber: true }}
-                errorMessage={errors.lbs_per_item?.message}
+                step={1}
+                min={1}
+                validation={{
+                    required: 'La cantidad de artículos por caja es obligatoria.',
+                    valueAsNumber: true,
+                    min: { value: 1, message: 'La cantidad de artículos por caja debe ser al menos 1.' },
+                    validate: (value) => Number.isInteger(value) || 'La cantidad de artículos por caja debe ser un número entero.'
+                }}
+                errorMessage={errors.items_per_box?.message}
             />
         </>
     )

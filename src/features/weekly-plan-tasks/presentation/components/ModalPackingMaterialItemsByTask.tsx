@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { useEffect } from "react";
 import { DeliveryStepSection, DeliverySubmitBar, PackingMaterialItemByTaskComponent, weeklyPlanTaskProvider, type PackingMaterialItemsByTaskDeliveryForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
-import { packingMaterialTransactionProvider, type PackingMaterialTransactionCreateForm } from "@/features/packing-material-transactions/packing-material-transactions";
+import { DELIVERY_TRANSACTION_TYPE, packingMaterialTransactionProvider, type PackingMaterialTransactionCreateForm } from "@/features/packing-material-transactions/packing-material-transactions";
 
 const signatures = [
     { name: "responsable_signature", label: "Firma del Responsable", fileName: "responsable_signature.png", requiredMessage: "La firma del responsable es obligatoria" },
@@ -17,7 +17,7 @@ const emptyDeliveryForm: PackingMaterialItemsByTaskDeliveryForm = {
     observations: "",
     responsable_signature: null,
     user_signature: null,
-    type: 1,
+    type: DELIVERY_TRANSACTION_TYPE,
     items: []
 };
 

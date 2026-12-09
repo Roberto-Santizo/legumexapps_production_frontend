@@ -1,6 +1,6 @@
 import { ApiResponseSchema, setQueryParams, getFileNameFromDisposition, getBlobErrorMessage, type ExportedFile } from "@/features/shared/shared";
 import { isAxiosError, type AxiosInstance } from "axios";
-import { WeeklyPlanTaskSchema, toEndTaskError, PaginatedWeeklyPlanTasksSchema, type WeeklyPlanTaskDatasource, type WeeklyPlanTask, type WeeklyPlanTaskCreateForm, type WeeklyPlanTaskUpdateForm, type PaginatedWeeklyPlanTasks, type AssignOperationDateForm, type SplitWeeklyPlanTaskForm, type WeeklyPlanTaskPackingMaterialItem, WeeklyPlanTaskPackingMaterialItemSchema, type WeeklyPlanTaskFilters, type WeeklyPlanTaskEndPayload, type WeeklyPlanTaskEndResult } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { WeeklyPlanTaskSchema, toEndTaskError, PaginatedWeeklyPlanTasksSchema, type WeeklyPlanTaskDatasource, type WeeklyPlanTask, type WeeklyPlanTaskCreateForm, type WeeklyPlanTaskUpdateForm, type PaginatedWeeklyPlanTasks, type AssignOperationDateForm, type SplitWeeklyPlanTaskForm, type WeeklyPlanTaskPackingMaterialItem, WeeklyPlanTaskPackingMaterialItemSchema, type WeeklyPlanTaskFilters, type WeeklyPlanTaskEndPayload, type WeeklyPlanTaskEndResult, PackingMaterialReturnItemSchema, buildPackingMaterialReturnFormData, type PackingMaterialReturnItem, type PackingMaterialReturnForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { z } from "zod";
 
 export class WeeklyPlanTaskDatasourceImpl implements WeeklyPlanTaskDatasource {
@@ -68,6 +68,45 @@ export class WeeklyPlanTaskDatasourceImpl implements WeeklyPlanTaskDatasource {
 
             if (response.success) {
                 return response.data;
+            }
+
+            throw new Error("Información no válida");
+        } catch (error) {
+            if (isAxiosError(error)) throw new Error(error.response?.data.message);
+
+            throw new Error("Error no controlado");
+        }
+    }
+
+    async getPackingMaterialReturnItemsByTaskId(id: string): Promise<PackingMaterialReturnItem[]> {
+        try {
+            const url = `${this.url}/${id}/packingMaterialReturnItems`;
+            const { data } = await this.api.get(url);
+            const response = z.array(PackingMaterialReturnItemSchema).safeParse(data['data']);
+
+            if (response.success) {
+                return response.data;
+            }
+
+            throw new Error("Información no válida");
+        } catch (error) {
+            if (isAxiosError(error)) throw new Error(error.response?.data.message);
+
+            throw new Error("Error no controlado");
+        }
+    }
+
+    async createPackingMaterialReturn(id: string, payload: PackingMaterialReturnForm): Promise<string> {
+        try {
+            const url = `${this.url}/${id}/packingMaterialReturn`;
+            const formData = buildPackingMaterialReturnFormData(payload);
+            const { data } = await this.api.post(url, formData, {
+                headers: { 'Content-Type': 'multipart/form-data' }
+            });
+            const response = ApiResponseSchema.safeParse(data);
+
+            if (response.success) {
+                return response.data.message;
             }
 
             throw new Error("Información no válida");

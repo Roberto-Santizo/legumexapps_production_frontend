@@ -1,5 +1,5 @@
 import { CustomFilledButton, CustomForm, Title, useNotification } from "@/features/shared/shared";
-import { PackingMaterialTransactionFormComponent, packingMaterialTransactionProvider, type PackingMaterialTransactionCreateForm } from "@/features/packing-material-transactions/packing-material-transactions";
+import { DELIVERY_TRANSACTION_TYPE, PackingMaterialTransactionFormComponent, packingMaterialTransactionProvider, type PackingMaterialTransactionCreateForm } from "@/features/packing-material-transactions/packing-material-transactions";
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
@@ -16,7 +16,7 @@ export function CreatePackingMaterialTransaction() {
         control,
         formState: { errors }
     } = useForm<PackingMaterialTransactionCreateForm>({
-        defaultValues: { responsable_signature: null, user_signature: null, weekly_plan_task_id: null, items: [emptyItem] }
+        defaultValues: { type: DELIVERY_TRANSACTION_TYPE, responsable_signature: null, user_signature: null, weekly_plan_task_id: null, items: [emptyItem] }
     });
 
     const { mutate, isPending } = useMutation({

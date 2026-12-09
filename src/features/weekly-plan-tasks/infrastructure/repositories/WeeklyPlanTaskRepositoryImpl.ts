@@ -1,5 +1,5 @@
 import type { ExportedFile } from "@/features/shared/shared";
-import type { WeeklyPlanTaskDatasource, WeeklyPlanTask, WeeklyPlanTaskCreateForm, WeeklyPlanTaskUpdateForm, WeeklyPlanTaskRepository, PaginatedWeeklyPlanTasks, AssignOperationDateForm, SplitWeeklyPlanTaskForm, WeeklyPlanTaskPackingMaterialItem, WeeklyPlanTaskFilters, WeeklyPlanTaskEndPayload, WeeklyPlanTaskEndResult } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import type { WeeklyPlanTaskDatasource, WeeklyPlanTask, WeeklyPlanTaskCreateForm, WeeklyPlanTaskUpdateForm, WeeklyPlanTaskRepository, PaginatedWeeklyPlanTasks, AssignOperationDateForm, SplitWeeklyPlanTaskForm, WeeklyPlanTaskPackingMaterialItem, WeeklyPlanTaskFilters, WeeklyPlanTaskEndPayload, WeeklyPlanTaskEndResult, PackingMaterialReturnItem, PackingMaterialReturnForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 
 export class WeeklyPlanTaskRepositoryImpl implements WeeklyPlanTaskRepository {
     constructor(private datasource: WeeklyPlanTaskDatasource) { }
@@ -18,6 +18,14 @@ export class WeeklyPlanTaskRepositoryImpl implements WeeklyPlanTaskRepository {
 
     getPackingMaterialItemsByTaskId(id: string): Promise<WeeklyPlanTaskPackingMaterialItem[]> {
         return this.datasource.getPackingMaterialItemsByTaskId(id);
+    }
+
+    getPackingMaterialReturnItemsByTaskId(id: string): Promise<PackingMaterialReturnItem[]> {
+        return this.datasource.getPackingMaterialReturnItemsByTaskId(id);
+    }
+
+    createPackingMaterialReturn(id: string, payload: PackingMaterialReturnForm): Promise<string> {
+        return this.datasource.createPackingMaterialReturn(id, payload);
     }
 
     assignOperationDateToTasks(payload: AssignOperationDateForm): Promise<string> {
