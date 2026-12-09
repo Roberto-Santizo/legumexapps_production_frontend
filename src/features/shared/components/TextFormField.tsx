@@ -10,10 +10,12 @@ type Props<T extends Record<string, any>> = {
     validation: RegisterOptions<T, Path<T>>;
     value?: PathValue<T, Path<T>>;
     disabled?: boolean;
+    step?: number | string;
+    min?: number | string;
 }
 
 
-export function TextFormField<T extends Record<string, any>>({ label, name, placeholder, type, errorMessage, register, validation, value, disabled = false }: Props<T>) {
+export function TextFormField<T extends Record<string, any>>({ label, name, placeholder, type, errorMessage, register, validation, value, disabled = false, step, min }: Props<T>) {
     return (
         <div className="flex flex-col gap-2">
             <label
@@ -29,6 +31,8 @@ export function TextFormField<T extends Record<string, any>>({ label, name, plac
                 id={name}
                 name={name}
                 type={type}
+                step={step}
+                min={min}
                 placeholder={placeholder}
                 autoComplete="off"
                 className={errorMessage ? 'text_form_field_error' : 'text_form_field'}

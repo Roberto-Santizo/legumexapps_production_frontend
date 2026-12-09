@@ -21,7 +21,7 @@ export function PackingMaterialItemByTaskComponent({ item, index, register, erro
                     </h4>
 
                     <p className="mt-1 text-xs text-gray-500">
-                        {item.packing_material_code} · {item.lbs_per_item} lbs por unidad
+                        {item.packing_material_code} · {item.items_per_box} por caja
                     </p>
                 </div>
             </div>

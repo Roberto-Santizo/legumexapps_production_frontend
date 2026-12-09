@@ -3,7 +3,7 @@ import { z } from "zod";
 
 export const SkuPackingMaterialSchema = z.object({
     id: z.number(),
-    lbs_per_item: z.number(),
+    items_per_box: z.number().int(),
     sku: z.string(),
     sku_id: z.number(),
     packing_material: z.string(),

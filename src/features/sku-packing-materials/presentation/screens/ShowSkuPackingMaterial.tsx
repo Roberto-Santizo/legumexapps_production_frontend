@@ -20,7 +20,7 @@ export function ShowSkuPackingMaterial() {
             <section>
                 <p className="">{data.sku}</p>
                 <p className="">{data.packing_material}</p>
-                <p className="">{data.lbs_per_item}</p>
+                <p className="">{data.items_per_box}</p>
             </section>
         </div>
     )

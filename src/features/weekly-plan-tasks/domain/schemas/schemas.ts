@@ -42,7 +42,7 @@ export const WeeklyPlanTaskPackingMaterialItemSchema = z.object({
     packing_material_id: z.number(),
     packing_material_name: z.string(),
     packing_material_code: z.string(),
-    lbs_per_item: z.number()
+    items_per_box: z.number()
 });
 
 export const PackingMaterialReturnItemSchema = z.object({

@@ -5,7 +5,7 @@ export type PaginatedSkuPackingMaterials = z.infer<typeof PaginatedSkuPackingMat
 export type SkuPackingMaterial = z.infer<typeof SkuPackingMaterialSchema>;
 
 export type SkuPackingMaterialForm = {
-    lbs_per_item: number;
+    items_per_box: number;
     sku_code: string;
     packing_material_id: number;
 }

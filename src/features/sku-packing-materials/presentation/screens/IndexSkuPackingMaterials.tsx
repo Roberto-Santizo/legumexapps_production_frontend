@@ -46,7 +46,7 @@ export function IndexSkuPackingMaterials() {
                     <Thead>
                         <Th text="SKU" />
                         <Th text="Material de Empaque" />
-                        <Th text="Libras por Item" />
+                        <Th text="Artículos por Caja" />
                         <Th text="Acciones" />
                     </Thead>
 
@@ -55,7 +55,7 @@ export function IndexSkuPackingMaterials() {
                             <Tr>
                                 <Td>{item.sku}</Td>
                                 <Td>{item.packing_material}</Td>
-                                <Td>{item.lbs_per_item}</Td>
+                                <Td>{item.items_per_box}</Td>
                                 <Td className="flex gap-3">
                                     <CustomNavTable icon={<EyeIcon />} onClick={() => navigate(`/sku-material-empaque/${item.id}`)} />
                                     <CustomNavTable icon={<EditIcon />} onClick={() => navigate(`/sku-material-empaque/${item.id}/editar`)} />
