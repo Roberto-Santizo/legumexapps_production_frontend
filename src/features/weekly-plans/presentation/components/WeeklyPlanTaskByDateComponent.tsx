@@ -1,10 +1,10 @@
 import { ActionsMenu, handleSetQueryParam, useNotification, usePermissions } from "@/features/shared/shared";
 import { EditIcon, EyeIcon, FileDownIcon, MessageSquareIcon, TrashIcon } from "lucide-react";
-import { ModalUpdateWeeklyPlanTask, useExportWeeklyPlanTaskTemplate, WEEKLY_PLAN_TASK_EDIT_PERMISSIONS, WEEKLY_PLAN_TASK_PRODUCTION_CONTROL_PERMISSION, weeklyPlanTaskProvider, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { canRequestPackingMaterialReturn, getMissingBoxes, ModalUpdateWeeklyPlanTask, useExportWeeklyPlanTaskTemplate, usePackingMaterialReturnItems, WEEKLY_PLAN_TASK_EDIT_PERMISSIONS, WEEKLY_PLAN_TASK_PRODUCTION_CONTROL_PERMISSION, weeklyPlanTaskProvider, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
-import { getTaskStatusTone, PendingPackingMaterialFooter, TaskStatusIcon, WeeklyPlanTaskProgressMetric } from "@/features/weekly-plans/weekly-plans";
+import { getTaskStatusTone, PendingPackingMaterialFooter, PendingPackingMaterialReturnFooter, TaskStatusIcon, WeeklyPlanTaskProgressMetric } from "@/features/weekly-plans/weekly-plans";
 
 type Props = {
     task: WeeklyPlanTask;
@@ -18,6 +18,11 @@ export function WeeklyPlanTaskByDateComponent({ task, refetch }: Props) {
     const navigate = useNavigate();
     const location = useLocation();
     const { exportTemplate } = useExportWeeklyPlanTaskTemplate();
+    const canManagePackingMaterial = hasPermission('packing-material-transactions.manage');
+    const returnQuery = usePackingMaterialReturnItems(
+        String(task.id),
+        canRequestPackingMaterialReturn(task) && canManagePackingMaterial && hasPermission('weekly-plan-tasks.view')
+    );
 
     const { mutate } = useMutation({
         mutationFn: (id: string) => weeklyPlanTaskProvider.deleteWeeklyPlanTaskById(id),
@@ -36,6 +41,10 @@ export function WeeklyPlanTaskByDateComponent({ task, refetch }: Props) {
 
     const handleOnPackingMaterialAction = () => {
         handleSetQueryParam(location, navigate, 'taskId', `${task.id}`);
+    }
+
+    const handleOnPackingMaterialReturnAction = () => {
+        handleSetQueryParam(location, navigate, 'returnTaskId', `${task.id}`);
     }
 
     const handleOnObservationAction = () => {
@@ -64,8 +73,11 @@ export function WeeklyPlanTaskByDateComponent({ task, refetch }: Props) {
             <div className="px-4 pb-4 pt-3">
                 <WeeklyPlanTaskProgressMetric label="Cajas" produced={task.produced_boxes} planned={task.boxes} />
             </div>
-            {task.status == 1 && hasPermission('packing-material-transactions.manage') && (
+            {task.status == 1 && canManagePackingMaterial && (
                 <PendingPackingMaterialFooter onDeliver={handleOnPackingMaterialAction} />
+            )}
+            {returnQuery.isSuccess && (
+                <PendingPackingMaterialReturnFooter missingBoxes={getMissingBoxes(task)} onReturn={handleOnPackingMaterialReturnAction} />
             )}
             <ModalUpdateWeeklyPlanTask modal={modal} closeModal={() => setModal(false)} refetch={refetch} taskId={String(task.id)} />
         </article>
