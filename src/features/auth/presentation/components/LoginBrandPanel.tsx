@@ -14,7 +14,7 @@ export function LoginBrandPanel({ today }: Props) {
 
             <div className="flex flex-col gap-4">
                 <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-                    Iniciar sesión<br />en tu planta
+                    Iniciar sesión
                 </h1>
                 <p className="max-w-sm text-base text-canvas/70">
                     Ingresa con el usuario y la contraseña que te asignó administración.

@@ -44,8 +44,6 @@ export function Login() {
                         isPending={isPending}
                     />
                 </div>
-
-                <LoginFooter year={today.getFullYear()} />
             </div>
         </main>
     )
