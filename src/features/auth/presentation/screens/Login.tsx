@@ -1,5 +1,5 @@
-import { authRepositoryProvider, login, LoginBrandPanel, LoginFormComponent, type LoginForm } from "@/features/auth/auth";
-import { CustomFilledButton, useNotification } from "@/features/shared/shared";
+import { authRepositoryProvider, login, LoginBackdrop, LoginBrandPanel, LoginFooter, LoginFormCard, type LoginForm } from "@/features/auth/auth";
+import { useNotification } from "@/features/shared/shared";
 import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
@@ -8,6 +8,7 @@ import type { AppDispatch } from "@/config/config";
 export function Login() {
     const { error } = useNotification();
     const dispatch = useDispatch<AppDispatch>();
+    const today = new Date();
 
     const {
         handleSubmit,
@@ -30,27 +31,22 @@ export function Login() {
     const onSubmit = (data: LoginForm) => mutate(data);
 
     return (
-        <div className="grid min-h-screen bg-canvas lg:grid-cols-[5fr_7fr]">
-            <LoginBrandPanel today={new Date()} />
+        <main className="flex min-h-screen bg-brand-ink">
+            <div className="relative isolate flex flex-1 flex-col overflow-hidden bg-brand-ink text-canvas">
+                <LoginBackdrop />
 
-            <section className="flex items-center justify-center px-4 py-12 sm:px-10">
-                <div className="flex w-full max-w-sm flex-col gap-8">
-                    <header className="flex flex-col gap-2">
-                        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-subtle">Acceso de personal</p>
-                        <h1 className="text-3xl font-semibold tracking-tight text-ink">Iniciar sesión</h1>
-                        <p className="text-sm text-ink-muted">Ingresa con el usuario y la contraseña que te asignó administración.</p>
-                    </header>
-
-                    <form className="flex flex-col gap-6" onSubmit={handleSubmit(onSubmit)} noValidate>
-                        <LoginFormComponent register={register} errors={errors} />
-                        <CustomFilledButton label="Iniciar sesión" type="submit" disabled={isPending} fullWitdh className="py-2.5" />
-                    </form>
-
-                    <p className="border-t border-line pt-6 text-xs leading-relaxed text-ink-subtle">
-                        ¿No puedes ingresar? Solicita el restablecimiento de tu contraseña al administrador del sistema.
-                    </p>
+                <div className="grid flex-1 items-center gap-10 px-6 py-10 sm:px-12 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:gap-16 lg:px-20 xl:px-28">
+                    <LoginBrandPanel today={today} />
+                    <LoginFormCard
+                        onSubmit={handleSubmit(onSubmit)}
+                        register={register}
+                        errors={errors}
+                        isPending={isPending}
+                    />
                 </div>
-            </section>
-        </div>
+
+                <LoginFooter year={today.getFullYear()} />
+            </div>
+        </main>
     )
 }

@@ -1,41 +1,34 @@
-import { formatLongDate, getIsoWeek, getProductionWeekDays, LoginWeekStrip } from "@/features/auth/auth";
+import { formatLongDate, getIsoWeek, getProductionWeekDays, LoginBrandMark, LoginWeekStrip } from "@/features/auth/auth";
 
 type Props = {
     today: Date;
 };
 
 export function LoginBrandPanel({ today }: Props) {
-    const { week, year } = getIsoWeek(today);
+    const { week } = getIsoWeek(today);
     const days = getProductionWeekDays(today);
 
     return (
-        <aside className="relative flex flex-col justify-between gap-10 overflow-hidden bg-brand px-6 py-8 text-canvas sm:px-10 lg:py-12">
-            <div className="flex items-center justify-between gap-4">
-                <p className="text-lg font-semibold tracking-tight">Legumex</p>
-                <span className="rounded-full border border-canvas/20 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-canvas/70">
-                    Producción
-                </span>
+        <div className="flex flex-col gap-12 lg:gap-24">
+            <LoginBrandMark />
+
+            <div className="flex flex-col gap-4">
+                <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+                    Iniciar sesión<br />en tu planta
+                </h1>
+                <p className="max-w-sm text-base text-canvas/70">
+                    Ingresa con el usuario y la contraseña que te asignó administración.
+                </p>
             </div>
 
-            <div className="flex flex-col gap-6">
-                <div className="flex flex-col gap-2">
-                    <p className="text-sm text-canvas/60">{formatLongDate(today)}</p>
-                    <p className="flex items-baseline gap-3 font-mono tabular-nums leading-none">
-                        <span className="text-xs uppercase tracking-[0.2em] text-canvas/50">Semana</span>
-                        <span className="text-7xl font-semibold tracking-tighter sm:text-8xl lg:text-[9rem]">
-                            {`${week}`.padStart(2, '0')}
-                        </span>
-                        <span className="text-sm text-canvas/40">{year}</span>
-                    </p>
-                </div>
-                <div className="hidden max-w-sm sm:block">
-                    <LoginWeekStrip days={days} />
-                </div>
+            <div className="hidden max-w-sm flex-col gap-3 sm:flex">
+                <p className="flex items-center gap-2 text-sm text-canvas/60">
+                    <span>{formatLongDate(today)}</span>
+                    <span aria-hidden="true" className="size-1 rounded-full bg-canvas/30" />
+                    <span className="font-mono tabular-nums">Semana {`${week}`.padStart(2, '0')}</span>
+                </p>
+                <LoginWeekStrip days={days} />
             </div>
-
-            <p className="hidden max-w-xs text-sm leading-relaxed text-canvas/50 lg:block">
-                Sistema interno de planta. El acceso está limitado al personal con usuario asignado.
-            </p>
-        </aside>
+        </div>
     );
 }
