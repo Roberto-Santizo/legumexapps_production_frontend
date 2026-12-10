@@ -6,6 +6,7 @@ export const WeeklyPlanTaskProductRecordSchema = z.object({
     id: z.number(),
     weekly_plan_task_id: z.number(),
     raw_material: z.string().nullable(),
+    recorded_at: z.string().nullable(),
     raw_lbs: z.number().nullable(),
     classified_lbs: z.number().nullable(),
     trimmed_lbs: z.number().nullable(),

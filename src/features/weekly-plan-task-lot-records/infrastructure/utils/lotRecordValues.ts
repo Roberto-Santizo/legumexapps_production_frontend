@@ -3,11 +3,8 @@ import { defaultLineCaptureValues, type LineCaptureFormValues, type LineField } 
 import { changedCaptureValues, toCaptureFormValues, type PerformanceRecordValues } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
 import { getLotRecordValue, type WeeklyPlanTaskLotRecord } from "@/features/weekly-plan-task-lot-records/weekly-plan-task-lot-records";
 
-const getCurrentTime = (): string => new Date().toTimeString().slice(0, 5);
-
 const prefilledValue = (field: LineField): string | null => {
     if (field.key === 'entry_date' && field.data_type === 'date') return getCurrentDate();
-    if (field.key === 'recorded_at' && field.data_type === 'time') return getCurrentTime();
     return null;
 };
 

@@ -3,7 +3,7 @@ import type { LineField } from "@/features/line-fields/line-fields";
 import { formatPounds, type PalletValue, type PerformanceRecordColumn, type WeeklyPlanTaskPerformanceRecord } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
 
 export const PALLET_SYSTEM_KEYS = [
-    'pallet_number', 'lot', 'recorded_at', 'boxes', 'liters', 'status',
+    'pallet_number', 'lot', 'boxes', 'liters', 'status',
     'scale_weight', 'tare', 'net_weight', 'ticket_weight', 'difference', 'observations',
 ] as const;
 

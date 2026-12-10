@@ -10,6 +10,7 @@ export function PerformanceRecordsTableHead({ columns, editable }: Props) {
     return (
         <thead className="thead">
             <tr>
+                <th className="whitespace-nowrap px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-subtle">Hora</th>
                 {columns.map(column => (
                     <th
                         key={column.key}

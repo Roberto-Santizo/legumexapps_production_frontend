@@ -50,6 +50,7 @@ export type RecordCaptureType = CaptureType;
 
 export type CapturedRecordMeta = {
     id: number;
+    recorded_at: string | null;
     user_name: string;
     created_at: string;
 }

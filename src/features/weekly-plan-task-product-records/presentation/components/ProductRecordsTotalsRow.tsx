@@ -15,7 +15,7 @@ export function ProductRecordsTotalsRow({ summary, columns, editable }: Props) {
                 Total · {summary.count} {summary.count === 1 ? 'producto' : 'productos'}
             </td>
 
-            {columns.slice(1).map(column => {
+            {columns.map(column => {
                 const total = getProductTotalValue(summary.totals, column.key);
 
                 if (total === undefined) return <td key={column.key} />;

@@ -3,7 +3,7 @@ import { formatRecordValue, type PalletValue, type PerformanceRecordColumn } fro
 import type { WeeklyPlanTaskLotRecord } from "@/features/weekly-plan-task-lot-records/weekly-plan-task-lot-records";
 
 export const LOT_SYSTEM_KEYS = [
-    'entry_date', 'lot', 'recorded_at', 'intake_lbs', 'applied_raw_lbs', 'trimmed_lbs',
+    'entry_date', 'lot', 'intake_lbs', 'applied_raw_lbs', 'trimmed_lbs',
     'overripe_lbs', 'recovery_pct', 'overripe_pct', 'grn_balance', 'observations',
 ] as const;
 
