@@ -67,7 +67,7 @@ export function IndexRawMaterials() {
                     <Thead>
                         <Th text="Nombre del Producto" />
                         <Th text="Código" />
-                        <Th text="Recortada" />
+                        <Th text="Recorte" />
                         <Th text="Acciones" />
                     </Thead>
 

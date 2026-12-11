@@ -33,7 +33,7 @@ export function RawMaterialFormComponent({ register, errors }: Props) {
             <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line px-3 py-2.5 transition-colors hover:border-line-strong">
                 <input type="checkbox" {...register('is_trimmed')} className="mt-0.5 size-4 accent-brand" />
                 <span>
-                    <span className="block text-sm font-medium text-ink">Materia prima recortada</span>
+                    <span className="block text-sm font-medium text-ink">Recorte</span>
                     <span className="block text-xs text-ink-muted">Marca la materia prima como recortada.</span>
                 </span>
             </label>

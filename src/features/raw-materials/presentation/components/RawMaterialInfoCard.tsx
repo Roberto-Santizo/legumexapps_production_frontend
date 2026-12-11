@@ -17,7 +17,7 @@ export function RawMaterialInfoCard({ item }: Props) {
         <dl className="divide-y divide-line px-5 text-[13px]">
             <DetailRow icon={<Hash />} label="Código" value={item.code} mono />
             <DetailRow icon={<Package />} label="Producto" value={item.product_name} />
-            <DetailRow icon={<Scissors />} label="Recortada" value={rawMaterialTrimmedLabel(item.is_trimmed)} />
+            <DetailRow icon={<Scissors />} label="Recorte" value={rawMaterialTrimmedLabel(item.is_trimmed)} />
         </dl>
         <Can permission="raw-materials.manage">
             <div className="border-t border-line bg-canvas/60 p-4">
