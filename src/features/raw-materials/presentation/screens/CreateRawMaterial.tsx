@@ -12,7 +12,7 @@ export function CreateRawMaterial() {
         handleSubmit,
         register,
         formState: { errors }
-    } = useForm<RawMaterialItemForm>();
+    } = useForm<RawMaterialItemForm>({ defaultValues: { is_trimmed: false } });
 
     const { mutate, isPending } = useMutation({
         mutationFn: (payload: RawMaterialItemForm) => rawMaterialProvider.createRawMaterialItem(payload),
