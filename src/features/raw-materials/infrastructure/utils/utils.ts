@@ -11,3 +11,5 @@ export const rawMaterialOptions = (items: RawMaterialItem[]): Option[] => {
 
     return options;
 }
+
+export * from './rawMaterialTrimmed';

@@ -1,6 +1,6 @@
 import { FiltersButton, FiltersDrawer, BulkUploadModal, type BulkUploadColumn, ActionsMenu, CustomFilledButton, Loading, Pagination, Table, Tbody, Td, Th, Thead, Title, Tr, usePagination, Can } from "@/features/shared/shared";
 import { EditIcon, EyeIcon, PlusIcon } from "lucide-react";
-import { rawMaterialProvider, useRawMaterialFilters, rawMaterialFilterFields } from "@/features/raw-materials/raw-materials";
+import { rawMaterialProvider, useRawMaterialFilters, rawMaterialFilterFields, rawMaterialTrimmedLabel } from "@/features/raw-materials/raw-materials";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useState } from "react";
@@ -67,6 +67,7 @@ export function IndexRawMaterials() {
                     <Thead>
                         <Th text="Nombre del Producto" />
                         <Th text="Código" />
+                        <Th text="Recortada" />
                         <Th text="Acciones" />
                     </Thead>
 
@@ -75,6 +76,7 @@ export function IndexRawMaterials() {
                             <Tr key={item.id}>
                                 <Td>{item.product_name}</Td>
                                 <Td>{item.code}</Td>
+                                <Td>{rawMaterialTrimmedLabel(item.is_trimmed)}</Td>
                                 <Td className="flex gap-3">
                                     <ActionsMenu
                                         items={[
