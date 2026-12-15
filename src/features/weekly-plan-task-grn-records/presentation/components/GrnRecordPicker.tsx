@@ -4,11 +4,14 @@ import { GrnRecordOption, type WeeklyPlanTaskGrnRecord } from "@/features/weekly
 
 type Props = {
     grnRecords: WeeklyPlanTaskGrnRecord[];
+    deletingGrnId: number | null;
     onSelect: (grnRecord: WeeklyPlanTaskGrnRecord) => void;
     onCreate: () => void;
+    onEdit: (grnRecord: WeeklyPlanTaskGrnRecord) => void;
+    onDelete: (grnRecord: WeeklyPlanTaskGrnRecord) => void;
 }
 
-export function GrnRecordPicker({ grnRecords, onSelect, onCreate }: Props) {
+export function GrnRecordPicker({ grnRecords, deletingGrnId, onSelect, onCreate, onEdit, onDelete }: Props) {
     return (
         <section className="space-y-3" aria-labelledby="grn-picker-title">
             <div className="flex items-center justify-between gap-3">
@@ -35,7 +38,14 @@ export function GrnRecordPicker({ grnRecords, onSelect, onCreate }: Props) {
             ) : (
                 <ul className="max-h-[22rem] space-y-2 overflow-y-auto pr-1">
                     {grnRecords.map(grnRecord => (
-                        <GrnRecordOption key={grnRecord.id} grnRecord={grnRecord} onSelect={onSelect} />
+                        <GrnRecordOption
+                            key={grnRecord.id}
+                            grnRecord={grnRecord}
+                            isDeleting={deletingGrnId === grnRecord.id}
+                            onSelect={onSelect}
+                            onEdit={onEdit}
+                            onDelete={onDelete}
+                        />
                     ))}
                 </ul>
             )}

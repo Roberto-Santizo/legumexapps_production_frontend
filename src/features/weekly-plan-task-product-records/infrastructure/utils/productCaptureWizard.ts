@@ -1,8 +1,9 @@
-export type ProductCaptureStep = 'grn' | 'new-grn' | 'product';
+export type ProductCaptureStep = 'grn' | 'new-grn' | 'edit-grn' | 'product';
 
 export const PRODUCT_CAPTURE_STEP_TITLES: Record<ProductCaptureStep, string> = {
     'grn': 'Registrar producto · Elegir GRN',
     'new-grn': 'Registrar producto · Nuevo GRN',
+    'edit-grn': 'Registrar producto · Editar GRN',
     'product': 'Registrar producto'
 };
 

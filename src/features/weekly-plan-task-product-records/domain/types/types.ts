@@ -1,5 +1,7 @@
 import { WeeklyPlanTaskProductRecordSchema } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
 import type { PerformanceRecordValues } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
+import type { RawMaterialItem } from "@/features/raw-materials/raw-materials";
+import type { Recipient } from "@/features/recipients/recipients";
 import type { z } from "zod";
 
 export type WeeklyPlanTaskProductRecord = z.infer<typeof WeeklyPlanTaskProductRecordSchema>;
@@ -13,9 +15,8 @@ export type WeeklyPlanTaskProductRecordCreateForm = WeeklyPlanTaskProductRecordF
 }
 
 export type ProductRecordsTotals = {
-    trimmed_lbs: number;
-    rejected_lbs: number;
-    packed_lbs: number;
+    gross_weight: number;
+    net_weight: number;
 }
 
 export type WeeklyPlanTaskProductRecordsSummary = {
@@ -23,18 +24,56 @@ export type WeeklyPlanTaskProductRecordsSummary = {
     totals: ProductRecordsTotals;
 }
 
-export type ProductRecordEstimateValues = {
-    recovery_pct: number | null;
-    rejection_pct: number | null;
+export type ProductNetWeightInput = {
+    grossWeight: number | null;
+    recipientId: number | null;
+    recipientQty: number | null;
+    recipientWeight: number | null;
 }
 
-export type ProductRecordEstimateInput = {
+export type ProductNetWeightEstimate = ProductNetWeightInput & {
+    grossWeight: number;
+    tare: number;
+    netWeight: number;
+}
+
+export type ProductGrnContext = {
     appliedRawLbs: number | null;
-    trimmedLbs: number | null;
-    rejectedLbs: number | null;
+    usedLbs: number;
+}
+
+export type ProductGrnUsageSegmentKey = 'registered' | 'current' | 'available';
+
+export type ProductGrnUsageSegment = {
+    key: ProductGrnUsageSegmentKey;
+    label: string;
+    percent: number;
+}
+
+export type ProductGrnUsage = {
+    segments: ProductGrnUsageSegment[];
+    remainingLbs: number;
+    exceeds: boolean;
 }
 
 export type ProductRecordRuleContext = {
-    appliedRawLbs: number;
-    usedLbs: number;
+    recipients: Recipient[];
+    grn: ProductGrnContext | null;
+    hasNetWeightField: boolean;
+}
+
+export type ProductCaptureCatalog<T> = {
+    items: T[];
+    isLoading: boolean;
+    allowed: boolean;
+}
+
+export type ProductCaptureCatalogs = {
+    rawMaterials: ProductCaptureCatalog<RawMaterialItem>;
+    recipients: ProductCaptureCatalog<Recipient>;
+}
+
+export type ProductCatalogOption = {
+    id: number;
+    label: string;
 }

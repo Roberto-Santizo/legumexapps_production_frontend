@@ -1,6 +1,5 @@
 import type { LineField } from "@/features/line-fields/line-fields";
 import { getCaptureBlocker, type PerformanceRecordCaptureBlocker } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
-import { RAW_MATERIAL_FIELD_KEY } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
 
 type ProductCaptureState = {
     status: number;
@@ -15,8 +14,8 @@ export const toProductItemFields = (fields: LineField[]): LineField[] =>
         .filter(field => field.level === 'item')
         .sort((a, b) => a.order - b.order || a.id - b.id);
 
-export const hasRawMaterialField = (fields: LineField[]): boolean =>
-    fields.some(field => field.key === RAW_MATERIAL_FIELD_KEY);
+export const hasProductField = (fields: LineField[], key: string): boolean =>
+    fields.some(field => field.key === key);
 
 export function getProductCaptureBlocker({ hasRawMaterialField, ...state }: ProductCaptureState, action: 'register' | 'edit'): PerformanceRecordCaptureBlocker | null {
     const blocker = getCaptureBlocker({ ...state, captureType: 'product' }, action);

@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { defaultRawMaterialFilters, rawMaterialProvider } from "@/features/raw-materials/raw-materials";
+import { defaultRawMaterialFilters, rawMaterialProvider, type RawMaterialItem } from "@/features/raw-materials/raw-materials";
 import { usePermissions } from "@/features/shared/shared";
-import { trimmedRawMaterialsQueryKey } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
+import { trimmedRawMaterialsQueryKey, type ProductCaptureCatalog } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
 
 export const RAW_MATERIALS_PERMISSION = 'raw-materials.view';
 
-export function useTrimmedRawMaterials(enabled = true) {
+export function useTrimmedRawMaterials(enabled = true): ProductCaptureCatalog<RawMaterialItem> {
     const { hasPermission } = usePermissions();
     const allowed = hasPermission(RAW_MATERIALS_PERMISSION);
 
@@ -17,7 +17,7 @@ export function useTrimmedRawMaterials(enabled = true) {
     });
 
     return {
-        rawMaterials: (query.data?.data ?? []).filter(item => item.is_trimmed),
+        items: (query.data?.data ?? []).filter(item => item.is_trimmed),
         isLoading: query.isLoading,
         allowed
     };

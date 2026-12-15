@@ -1,6 +1,7 @@
 import { isAxiosError, type AxiosInstance } from "axios";
+import { ApiResponseSchema } from "@/features/shared/shared";
 import { toPerformanceRecordError, type PerformanceRecordErrorResponse } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
-import { WeeklyPlanTaskGrnRecordSchema, WeeklyPlanTaskGrnRecordsResponseSchema, type GrnRecordCreatePayload, type WeeklyPlanTaskGrnRecord, type WeeklyPlanTaskGrnRecordDatasource } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
+import { WeeklyPlanTaskGrnRecordSchema, WeeklyPlanTaskGrnRecordsResponseSchema, type GrnRecordCreatePayload, type GrnRecordUpdatePayload, type WeeklyPlanTaskGrnRecord, type WeeklyPlanTaskGrnRecordDatasource } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
 
 export class WeeklyPlanTaskGrnRecordDatasourceImpl implements WeeklyPlanTaskGrnRecordDatasource {
     constructor(private api: AxiosInstance, private url = '/weekly-plan-task-grn-records') { }
@@ -48,6 +49,42 @@ export class WeeklyPlanTaskGrnRecordDatasourceImpl implements WeeklyPlanTaskGrnR
 
             if (response.success) {
                 return response.data;
+            }
+
+            throw new Error("Información no válida");
+        } catch (error) {
+            if (isAxiosError(error)) throw new Error(error.response?.data.message);
+
+            throw new Error("Error no controlado");
+        }
+    }
+
+    async updateGrnRecordById(id: string, payload: GrnRecordUpdatePayload): Promise<string> {
+        try {
+            const url = `${this.url}/${id}`;
+            const { data } = await this.api.put(url, payload);
+            const response = ApiResponseSchema.safeParse(data);
+
+            if (response.success) {
+                return response.data.message;
+            }
+
+            throw new Error("Información no válida");
+        } catch (error) {
+            if (isAxiosError<PerformanceRecordErrorResponse>(error)) throw toPerformanceRecordError(error);
+
+            throw new Error("Error no controlado");
+        }
+    }
+
+    async deleteGrnRecordById(id: string): Promise<string> {
+        try {
+            const url = `${this.url}/${id}`;
+            const { data } = await this.api.delete(url);
+            const response = ApiResponseSchema.safeParse(data);
+
+            if (response.success) {
+                return response.data.message;
             }
 
             throw new Error("Información no válida");

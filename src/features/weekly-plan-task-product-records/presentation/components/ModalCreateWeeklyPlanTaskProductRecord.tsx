@@ -1,8 +1,8 @@
 import { getQueryParam, handleDeleteQueryParam, Modal, queryParamExists } from "@/features/shared/shared";
 import type { LineCaptureFormValues } from "@/features/line-fields/line-fields";
 import { PerformanceRecordTaskNotice, PerformanceRecordTaskSummary, toRecordValues, weeklyPlanTaskQueryKey, type PerformanceRecordFormErrors } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
-import { toGrnRecordPayload, useCreateGrnRecord, useGrnRecords, usedLbsOfGrn, type GrnRecordForm } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
-import { getProductCaptureBlocker, PRODUCT_CAPTURE_STEP_TITLES, ProductCaptureStepContent, ProductCaptureStepper, useCreateWeeklyPlanTaskProductRecord, useProductCaptureFields, useProductCaptureWizard, useTrimmedRawMaterials, validateProductRecordRules } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
+import { useDeleteGrnRecord, useGrnRecords, useSaveGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
+import { getProductCaptureBlocker, PRODUCT_CAPTURE_STEP_TITLES, ProductCaptureStepContent, ProductCaptureStepper, toProductGrnContext, useCreateWeeklyPlanTaskProductRecord, useProductCaptureCatalogs, useProductCaptureFields, useProductCaptureWizard, validateProductRecordRules } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
 import { weeklyPlanTaskProvider } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -24,7 +24,7 @@ export function ModalCreateWeeklyPlanTaskProductRecord() {
 
     const capture = useProductCaptureFields(task?.line_code ?? '', show);
     const grn = useGrnRecords(taskId, show);
-    const rawMaterials = useTrimmedRawMaterials(show);
+    const catalogs = useProductCaptureCatalogs(show, capture.inputFields);
     const wizard = useProductCaptureWizard(grn.grnRecords);
 
     const closeModal = () => {
@@ -38,11 +38,15 @@ export function ModalCreateWeeklyPlanTaskProductRecord() {
         action(...args);
     };
 
-    const { createGrnRecord, isCreatingGrn } = useCreateGrnRecord({
+    const { saveGrnRecord, isSavingGrn } = useSaveGrnRecord({
         weeklyPlanTaskId: taskId,
-        onSuccess: withClearedErrors(wizard.selectGrn),
+        editingGrn: wizard.editingGrn,
+        onCreated: withClearedErrors(wizard.selectGrn),
+        onUpdated: withClearedErrors(wizard.backToGrns),
         onFormErrors: setFormErrors
     });
+
+    const { handleDeleteGrnRecord, deletingGrnId } = useDeleteGrnRecord(taskId);
 
     const { createRecord, isCreating } = useCreateWeeklyPlanTaskProductRecord({
         weeklyPlanTaskId: taskId,
@@ -62,15 +66,14 @@ export function ModalCreateWeeklyPlanTaskProductRecord() {
         hasRawMaterialField: capture.hasRawMaterialField
     }, 'register') : null;
 
-    const onSubmitGrn = (form: GrnRecordForm) => createGrnRecord(toGrnRecordPayload(form));
-
     const onSubmitProduct = (formValues: LineCaptureFormValues) => {
         if (!wizard.selectedGrn) return;
 
         const values = toRecordValues(capture.inputFields, formValues);
         const ruleErrors = validateProductRecordRules(values, {
-            appliedRawLbs: wizard.selectedGrn.applied_raw_lbs,
-            usedLbs: usedLbsOfGrn(wizard.selectedGrn)
+            recipients: catalogs.recipients.items,
+            grn: toProductGrnContext(wizard.selectedGrn),
+            hasNetWeightField: capture.hasNetWeightField
         });
 
         setFormErrors(ruleErrors);
@@ -103,18 +106,20 @@ export function ModalCreateWeeklyPlanTaskProductRecord() {
                         step={wizard.step}
                         grnRecords={grn.grnRecords}
                         selectedGrn={wizard.selectedGrn}
+                        editingGrn={wizard.editingGrn}
+                        deletingGrnId={deletingGrnId}
                         inputFields={capture.inputFields}
-                        calculatedFields={capture.calculatedFields}
-                        rawMaterials={rawMaterials.rawMaterials}
-                        isLoadingRawMaterials={rawMaterials.isLoading}
-                        canViewRawMaterials={rawMaterials.allowed}
+                        hasNetWeightField={capture.hasNetWeightField}
+                        catalogs={catalogs}
                         formErrors={formErrors}
-                        isCreatingGrn={isCreatingGrn}
+                        isSavingGrn={isSavingGrn}
                         isCreatingProduct={isCreating}
                         onSelectGrn={withClearedErrors(wizard.selectGrn)}
                         onStartNewGrn={withClearedErrors(wizard.startNewGrn)}
+                        onEditGrn={withClearedErrors(wizard.startEditGrn)}
+                        onDeleteGrn={handleDeleteGrnRecord}
                         onBackToGrns={withClearedErrors(wizard.backToGrns)}
-                        onSubmitGrn={onSubmitGrn}
+                        onSubmitGrn={saveGrnRecord}
                         onSubmitProduct={onSubmitProduct}
                     />
                 </div>

@@ -5,6 +5,8 @@ export const productRecordQueryKey = (recordId: string) => ['getWeeklyPlanTaskPr
 
 export const trimmedRawMaterialsQueryKey = ['getTrimmedRawMaterials'];
 
+export const captureRecipientsQueryKey = ['getCaptureRecipients'];
+
 export function invalidateProductRecordQueries(queryClient: QueryClient, weeklyPlanTaskId: string) {
     invalidateGrnRecordQueries(queryClient, weeklyPlanTaskId);
 }

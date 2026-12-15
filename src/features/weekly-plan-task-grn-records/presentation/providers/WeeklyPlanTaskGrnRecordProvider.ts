@@ -1,4 +1,4 @@
-import type { GrnRecordCreatePayload, WeeklyPlanTaskGrnRecord, WeeklyPlanTaskGrnRecordRepository } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
+import type { GrnRecordCreatePayload, GrnRecordUpdatePayload, WeeklyPlanTaskGrnRecord, WeeklyPlanTaskGrnRecordRepository } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
 import { WeeklyPlanTaskGrnRecordDatasourceImpl, WeeklyPlanTaskGrnRecordRepositoryImpl } from "@/features/weekly-plan-task-grn-records/infrastructure/infrastructure";
 import api from "@/config/http/axios";
 
@@ -15,6 +15,14 @@ export class WeeklyPlanTaskGrnRecordProvider {
 
     getGrnRecordById(id: string): Promise<WeeklyPlanTaskGrnRecord> {
         return this.repository.getGrnRecordById(id);
+    }
+
+    updateGrnRecordById(id: string, payload: GrnRecordUpdatePayload): Promise<string> {
+        return this.repository.updateGrnRecordById(id, payload);
+    }
+
+    deleteGrnRecordById(id: string): Promise<string> {
+        return this.repository.deleteGrnRecordById(id);
     }
 }
 

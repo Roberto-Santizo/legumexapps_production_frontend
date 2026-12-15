@@ -1,13 +1,20 @@
 import { formatNumber } from "@/features/shared/shared";
-import { availableLbsOfGrn, usedPercentOfGrn, type WeeklyPlanTaskGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
+import { availableLbsOfGrn, usedLbsOfGrn, usedPercentOfGrn, type WeeklyPlanTaskGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
 
 type Props = {
     grnRecord: WeeklyPlanTaskGrnRecord;
 }
 
 export function GrnUsageMeter({ grnRecord }: Props) {
-    const percent = usedPercentOfGrn(grnRecord);
     const available = availableLbsOfGrn(grnRecord);
+
+    if (available === null) return (
+        <p className="font-mono text-[11px] tabular-nums text-ink-subtle">
+            Sin MP aplicada · {formatNumber(usedLbsOfGrn(grnRecord))} lbs de peso neto registrado
+        </p>
+    );
+
+    const percent = usedPercentOfGrn(grnRecord);
 
     return (
         <div className="space-y-1.5">

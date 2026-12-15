@@ -1,35 +1,49 @@
 import type { LineCaptureFormValues, LineField } from "@/features/line-fields/line-fields";
-import type { RawMaterialItem } from "@/features/raw-materials/raw-materials";
 import type { PerformanceRecordFormErrors } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
-import { GrnRecordFormComponent, GrnRecordPicker, GrnRecordSummary, type GrnRecordForm, type WeeklyPlanTaskGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
-import { ProductRecordStep, type ProductCaptureStep } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
+import { defaultGrnRecordForm, GrnRecordEditStep, GrnRecordFormComponent, GrnRecordPicker, GrnRecordSummary, type GrnRecordForm, type WeeklyPlanTaskGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
+import { ProductRecordStep, type ProductCaptureCatalogs, type ProductCaptureStep } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
 
 type Props = {
     step: ProductCaptureStep;
     grnRecords: WeeklyPlanTaskGrnRecord[];
     selectedGrn: WeeklyPlanTaskGrnRecord | null;
+    editingGrn: WeeklyPlanTaskGrnRecord | null;
+    deletingGrnId: number | null;
     inputFields: LineField[];
-    calculatedFields: LineField[];
-    rawMaterials: RawMaterialItem[];
-    isLoadingRawMaterials: boolean;
-    canViewRawMaterials: boolean;
+    hasNetWeightField: boolean;
+    catalogs: ProductCaptureCatalogs;
     formErrors: PerformanceRecordFormErrors | null;
-    isCreatingGrn: boolean;
+    isSavingGrn: boolean;
     isCreatingProduct: boolean;
     onSelectGrn: (grnRecord: WeeklyPlanTaskGrnRecord) => void;
     onStartNewGrn: () => void;
+    onEditGrn: (grnRecord: WeeklyPlanTaskGrnRecord) => void;
+    onDeleteGrn: (grnRecord: WeeklyPlanTaskGrnRecord) => void;
     onBackToGrns: () => void;
     onSubmitGrn: (form: GrnRecordForm) => void;
     onSubmitProduct: (values: LineCaptureFormValues) => void;
 }
 
 export function ProductCaptureStepContent(props: Props) {
-    const { step, grnRecords, selectedGrn, formErrors } = props;
+    const { step, grnRecords, selectedGrn, editingGrn, formErrors } = props;
 
     if (step === 'new-grn') return (
         <GrnRecordFormComponent
+            defaultValues={defaultGrnRecordForm()}
+            submitLabel="Registrar GRN y continuar"
             formErrors={formErrors}
-            isPending={props.isCreatingGrn}
+            isPending={props.isSavingGrn}
+            onSubmit={props.onSubmitGrn}
+            onCancel={props.onBackToGrns}
+        />
+    );
+
+    if (step === 'edit-grn' && editingGrn) return (
+        <GrnRecordEditStep
+            key={editingGrn.id}
+            grnRecord={editingGrn}
+            formErrors={formErrors}
+            isPending={props.isSavingGrn}
             onSubmit={props.onSubmitGrn}
             onCancel={props.onBackToGrns}
         />
@@ -42,10 +56,8 @@ export function ProductCaptureStepContent(props: Props) {
             <ProductRecordStep
                 grnRecord={selectedGrn}
                 inputFields={props.inputFields}
-                calculatedFields={props.calculatedFields}
-                rawMaterials={props.rawMaterials}
-                isLoadingRawMaterials={props.isLoadingRawMaterials}
-                canViewRawMaterials={props.canViewRawMaterials}
+                hasNetWeightField={props.hasNetWeightField}
+                catalogs={props.catalogs}
                 formErrors={formErrors}
                 isPending={props.isCreatingProduct}
                 onSubmit={props.onSubmitProduct}
@@ -53,5 +65,14 @@ export function ProductCaptureStepContent(props: Props) {
         </div>
     );
 
-    return <GrnRecordPicker grnRecords={grnRecords} onSelect={props.onSelectGrn} onCreate={props.onStartNewGrn} />;
+    return (
+        <GrnRecordPicker
+            grnRecords={grnRecords}
+            deletingGrnId={props.deletingGrnId}
+            onSelect={props.onSelectGrn}
+            onCreate={props.onStartNewGrn}
+            onEdit={props.onEditGrn}
+            onDelete={props.onDeleteGrn}
+        />
+    );
 }

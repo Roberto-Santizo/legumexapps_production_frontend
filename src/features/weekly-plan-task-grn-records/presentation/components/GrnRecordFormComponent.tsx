@@ -2,22 +2,22 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { CustomFilledButton, CustomForm, DateFormField, TextAreaFormField, TextFormField } from "@/features/shared/shared";
 import { getGeneralFormErrors, PerformanceRecordFormAlert, type PerformanceRecordFormErrors } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
-import { defaultGrnRecordForm, GRN_FORM_KEYS, GRN_MAX_LENGTH, GRN_OBSERVATIONS_MAX_LENGTH, GrnBalanceField, validateAppliedRawLbs, type GrnRecordForm } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
+import { GRN_FORM_KEYS, GRN_MAX_LENGTH, GRN_OBSERVATIONS_MAX_LENGTH, GrnBalanceField, validateAppliedRawLbs, type GrnRecordForm } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
 
 type Props = {
+    defaultValues: GrnRecordForm;
+    usedLbs?: number;
+    submitLabel: string;
     formErrors: PerformanceRecordFormErrors | null;
     isPending: boolean;
     onSubmit: (form: GrnRecordForm) => void;
     onCancel: () => void;
 }
 
-const POUNDS_RULES = {
-    required: 'El campo es obligatorio',
-    min: { value: 0, message: 'Debe ser mayor o igual a 0' }
-};
+const MIN_POUNDS_RULE = { value: 0, message: 'Debe ser mayor o igual a 0' };
 
-export function GrnRecordFormComponent({ formErrors, isPending, onSubmit, onCancel }: Props) {
-    const { register, handleSubmit, control, setError, formState: { errors } } = useForm<GrnRecordForm>({ defaultValues: defaultGrnRecordForm() });
+export function GrnRecordFormComponent({ defaultValues, usedLbs = 0, submitLabel, formErrors, isPending, onSubmit, onCancel }: Props) {
+    const { register, handleSubmit, control, setError, formState: { errors } } = useForm<GrnRecordForm>({ defaultValues });
 
     useEffect(() => {
         Object.entries(formErrors?.byField ?? {}).forEach(([key, message]) => setError(key as keyof GrnRecordForm, { message }));
@@ -56,19 +56,23 @@ export function GrnRecordFormComponent({ formErrors, isPending, onSubmit, onCanc
                     min={0}
                     placeholder="0"
                     register={register}
-                    validation={POUNDS_RULES}
+                    validation={{ required: 'El peso de ingreso es obligatorio', min: MIN_POUNDS_RULE }}
                     errorMessage={errors.intake_lbs?.message}
                 />
 
                 <TextFormField<GrnRecordForm>
-                    label="MP aplicada *"
+                    label="MP aplicada"
                     name="applied_raw_lbs"
                     type="number"
                     step="any"
                     min={0}
-                    placeholder="0"
+                    placeholder="Opcional"
                     register={register}
-                    validation={{ ...POUNDS_RULES, validate: validateAppliedRawLbs, deps: ['intake_lbs'] }}
+                    validation={{
+                        min: MIN_POUNDS_RULE,
+                        validate: (value, form) => validateAppliedRawLbs(value, form, usedLbs),
+                        deps: ['intake_lbs']
+                    }}
                     errorMessage={errors.applied_raw_lbs?.message}
                 />
 
@@ -98,7 +102,7 @@ export function GrnRecordFormComponent({ formErrors, isPending, onSubmit, onCanc
                 >
                     Volver
                 </button>
-                <CustomFilledButton type="submit" label="Registrar GRN y continuar" disabled={isPending} className="flex-1" />
+                <CustomFilledButton type="submit" label={submitLabel} disabled={isPending} className="flex-1" />
             </div>
         </CustomForm>
     )

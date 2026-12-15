@@ -8,11 +8,12 @@ export const WeeklyPlanTaskProductRecordSchema = z.object({
     raw_material_id: z.number(),
     raw_material_code: z.string(),
     raw_material_name: z.string(),
-    trimmed_lbs: z.number().nullable(),
-    rejected_lbs: z.number().nullable(),
-    packed_lbs: z.number().nullable(),
-    recovery_pct: z.number().nullable(),
-    rejection_pct: z.number().nullable(),
+    gross_weight: z.number().nullable(),
+    recipient_id: z.number().nullable(),
+    recipient_name: z.string().nullable(),
+    recipient_weight: z.number().nullable(),
+    recipient_qty: z.number().nullable(),
+    net_weight: z.number().nullable(),
     extra_values: z.preprocess(
         (value) => Array.isArray(value) || value === null ? {} : value,
         z.record(z.string(), PalletValueSchema)
