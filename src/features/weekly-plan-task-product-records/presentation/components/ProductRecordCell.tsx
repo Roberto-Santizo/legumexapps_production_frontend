@@ -1,6 +1,6 @@
 import { isNumericRecordColumn, type PerformanceRecordColumn } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
 import { LotRecoveryValue } from "@/features/weekly-plan-task-lot-records/weekly-plan-task-lot-records";
-import { formatProductRecordValue, getProductRecordValue, type WeeklyPlanTaskProductRecord } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
+import { formatProductRecordValue, getProductRecordValue, RAW_MATERIAL_FIELD_KEY, type WeeklyPlanTaskProductRecord } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
 
 type Props = {
     column: PerformanceRecordColumn;
@@ -14,11 +14,10 @@ export function ProductRecordCell({ column, record }: Props) {
         </td>
     );
 
-    if (column.key === 'raw_material') return (
+    if (column.key === RAW_MATERIAL_FIELD_KEY) return (
         <td className="px-5 py-3.5">
-            {record.raw_material !== null
-                ? <span className="block max-w-56 truncate text-sm font-semibold text-ink" title={record.raw_material}>{record.raw_material}</span>
-                : <span className="font-mono text-sm text-ink-subtle">—</span>}
+            <span className="block max-w-56 truncate text-sm font-semibold text-ink" title={record.raw_material_name}>{record.raw_material_name}</span>
+            <span className="block font-mono text-xs text-ink-subtle">{record.raw_material_code}</span>
         </td>
     );
 

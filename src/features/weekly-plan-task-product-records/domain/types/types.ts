@@ -9,17 +9,13 @@ export type WeeklyPlanTaskProductRecordForm = {
 }
 
 export type WeeklyPlanTaskProductRecordCreateForm = WeeklyPlanTaskProductRecordForm & {
-    weekly_plan_task_id: number;
+    weekly_plan_task_grn_record_id: number;
 }
 
 export type ProductRecordsTotals = {
-    raw_lbs: number;
-    classified_lbs: number;
     trimmed_lbs: number;
     rejected_lbs: number;
     packed_lbs: number;
-    recovery_pct: number | null;
-    rejection_pct: number | null;
 }
 
 export type WeeklyPlanTaskProductRecordsSummary = {
@@ -33,7 +29,12 @@ export type ProductRecordEstimateValues = {
 }
 
 export type ProductRecordEstimateInput = {
-    rawLbs: number | null;
+    appliedRawLbs: number | null;
     trimmedLbs: number | null;
     rejectedLbs: number | null;
+}
+
+export type ProductRecordRuleContext = {
+    appliedRawLbs: number;
+    usedLbs: number;
 }

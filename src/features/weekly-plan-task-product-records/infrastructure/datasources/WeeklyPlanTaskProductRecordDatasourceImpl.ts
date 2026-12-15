@@ -1,7 +1,7 @@
 import { ApiResponseSchema } from "@/features/shared/shared";
 import { isAxiosError, type AxiosInstance } from "axios";
 import { toPerformanceRecordError, type PerformanceRecordErrorResponse } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
-import { WeeklyPlanTaskProductRecordSchema, WeeklyPlanTaskProductRecordsResponseSchema, type WeeklyPlanTaskProductRecord, type WeeklyPlanTaskProductRecordCreateForm, type WeeklyPlanTaskProductRecordDatasource, type WeeklyPlanTaskProductRecordForm } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
+import { WeeklyPlanTaskProductRecordSchema, type WeeklyPlanTaskProductRecord, type WeeklyPlanTaskProductRecordCreateForm, type WeeklyPlanTaskProductRecordDatasource, type WeeklyPlanTaskProductRecordForm } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
 
 export class WeeklyPlanTaskProductRecordDatasourceImpl implements WeeklyPlanTaskProductRecordDatasource {
     constructor(private api: AxiosInstance, private url = '/weekly-plan-task-product-records') { }
@@ -18,24 +18,6 @@ export class WeeklyPlanTaskProductRecordDatasourceImpl implements WeeklyPlanTask
             throw new Error("Información no válida");
         } catch (error) {
             if (isAxiosError<PerformanceRecordErrorResponse>(error)) throw toPerformanceRecordError(error);
-
-            throw new Error("Error no controlado");
-        }
-    }
-
-    async getWeeklyPlanTaskProductRecords(weeklyPlanTaskId: string): Promise<WeeklyPlanTaskProductRecord[]> {
-        try {
-            const url = `${this.url}?weeklyPlanTaskId=${weeklyPlanTaskId}`;
-            const { data } = await this.api.get(url);
-            const response = WeeklyPlanTaskProductRecordsResponseSchema.safeParse(data);
-
-            if (response.success) {
-                return response.data.data;
-            }
-
-            throw new Error("Información no válida");
-        } catch (error) {
-            if (isAxiosError(error)) throw new Error(error.response?.data.message);
 
             throw new Error("Error no controlado");
         }

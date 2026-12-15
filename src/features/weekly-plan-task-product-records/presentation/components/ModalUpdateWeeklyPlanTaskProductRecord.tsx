@@ -1,7 +1,7 @@
 import { getQueryParam, handleDeleteQueryParam, InformationField, Modal, queryParamExists, useNotification } from "@/features/shared/shared";
 import { lineFieldsSignature, type LineCaptureFormValues } from "@/features/line-fields/line-fields";
-import { getCaptureBlocker, PerformanceRecordCaptureForm, PerformanceRecordTaskNotice, toRecordValues, weeklyPlanTaskQueryKey, type PerformanceRecordFormErrors } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
-import { changedProductRecordValues, ProductRecordEstimate, productRecordQueryKey, toProductRecordFormValues, useProductCaptureFields, useUpdateWeeklyPlanTaskProductRecord, validateProductRecordRules, weeklyPlanTaskProductRecordProvider } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
+import { PerformanceRecordCaptureForm, PerformanceRecordTaskNotice, toRecordValues, weeklyPlanTaskQueryKey, type PerformanceRecordFormErrors } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
+import { changedProductRecordValues, getProductCaptureBlocker, productRecordQueryKey, RAW_MATERIAL_FIELD_KEY, RawMaterialFieldControl, toProductRecordFormValues, toRawMaterialOptions, useProductCaptureFields, useTrimmedRawMaterials, useUpdateWeeklyPlanTaskProductRecord, validateProductRecordRules, weeklyPlanTaskProductRecordProvider } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
 import { weeklyPlanTaskProvider } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -48,12 +48,14 @@ export function ModalUpdateWeeklyPlanTaskProductRecord() {
     const loading = isLoading || isLoadingTask || capture.isLoading;
     const loadError = error ?? taskError ?? capture.error;
 
-    const blocker = task ? getCaptureBlocker({
-        captureType: 'product',
+    const rawMaterials = useTrimmedRawMaterials(show);
+
+    const blocker = task ? getProductCaptureBlocker({
         status: task.status,
         lineName: task.line_name,
         isCaptureLine: capture.isCaptureLine,
-        inputFieldsCount: capture.inputFields.length
+        inputFieldsCount: capture.inputFields.length,
+        hasRawMaterialField: capture.hasRawMaterialField
     }, 'edit') : null;
 
     const onSubmit = (values: LineCaptureFormValues) => {
@@ -102,9 +104,15 @@ export function ModalUpdateWeeklyPlanTaskProductRecord() {
                         submitLabel="Guardar cambios"
                         isPending={isUpdating}
                         onSubmit={onSubmit}
-                        renderEstimate={(control) => (
-                            <ProductRecordEstimate control={control} calculatedFields={capture.calculatedFields} />
-                        )}
+                        renderField={(field, control) => field.key === RAW_MATERIAL_FIELD_KEY ? (
+                            <RawMaterialFieldControl
+                                field={field}
+                                control={control}
+                                options={toRawMaterialOptions(rawMaterials.rawMaterials, [], record.raw_material_id)}
+                                isLoading={rawMaterials.isLoading}
+                                allowed={rawMaterials.allowed}
+                            />
+                        ) : undefined}
                     />
                 </div>
             )}

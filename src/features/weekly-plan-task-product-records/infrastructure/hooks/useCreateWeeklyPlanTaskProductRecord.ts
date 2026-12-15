@@ -5,18 +5,19 @@ import { invalidateProductRecordQueries, useProductRecordErrorHandler, weeklyPla
 
 type Options = {
     weeklyPlanTaskId: string;
+    grnRecordId: number | null;
     onSuccess: () => void;
     onFormErrors: (errors: PerformanceRecordFormErrors) => void;
 }
 
-export function useCreateWeeklyPlanTaskProductRecord({ weeklyPlanTaskId, onSuccess, onFormErrors }: Options) {
+export function useCreateWeeklyPlanTaskProductRecord({ weeklyPlanTaskId, grnRecordId, onSuccess, onFormErrors }: Options) {
     const notification = useNotification();
     const queryClient = useQueryClient();
     const handleError = useProductRecordErrorHandler(weeklyPlanTaskId, onFormErrors);
 
     const { mutate, isPending } = useMutation({
         mutationFn: (values: PerformanceRecordValues) =>
-            weeklyPlanTaskProductRecordProvider.createWeeklyPlanTaskProductRecord({ weekly_plan_task_id: Number(weeklyPlanTaskId), values }),
+            weeklyPlanTaskProductRecordProvider.createWeeklyPlanTaskProductRecord({ weekly_plan_task_grn_record_id: grnRecordId ?? 0, values }),
         onSuccess: (message) => {
             notification.success(message);
             invalidateProductRecordQueries(queryClient, weeklyPlanTaskId);

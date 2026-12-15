@@ -7,10 +7,6 @@ export class WeeklyPlanTaskProductRecordRepositoryImpl implements WeeklyPlanTask
         return this.datasource.createWeeklyPlanTaskProductRecord(payload);
     }
 
-    getWeeklyPlanTaskProductRecords(weeklyPlanTaskId: string): Promise<WeeklyPlanTaskProductRecord[]> {
-        return this.datasource.getWeeklyPlanTaskProductRecords(weeklyPlanTaskId);
-    }
-
     getWeeklyPlanTaskProductRecordById(id: string): Promise<WeeklyPlanTaskProductRecord> {
         return this.datasource.getWeeklyPlanTaskProductRecordById(id);
     }

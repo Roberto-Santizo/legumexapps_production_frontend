@@ -15,5 +15,6 @@ export const LineFieldSchema = z.object({
     depends_on: z.array(z.string()),
     options: z.array(z.string()).nullable(),
     is_required: z.boolean(),
-    order: z.number()
+    order: z.number(),
+    level: z.enum(['header', 'item']).nullable().optional()
 });

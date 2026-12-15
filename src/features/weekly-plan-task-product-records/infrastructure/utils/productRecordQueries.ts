@@ -1,12 +1,10 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { weeklyPlanTaskQueryKey } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
-
-export const productRecordsQueryKey = (weeklyPlanTaskId: string) => ['getWeeklyPlanTaskProductRecords', weeklyPlanTaskId];
+import { invalidateGrnRecordQueries } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
 
 export const productRecordQueryKey = (recordId: string) => ['getWeeklyPlanTaskProductRecordById', recordId];
 
+export const trimmedRawMaterialsQueryKey = ['getTrimmedRawMaterials'];
+
 export function invalidateProductRecordQueries(queryClient: QueryClient, weeklyPlanTaskId: string) {
-    queryClient.invalidateQueries({ queryKey: productRecordsQueryKey(weeklyPlanTaskId) });
-    queryClient.invalidateQueries({ queryKey: weeklyPlanTaskQueryKey(weeklyPlanTaskId) });
-    queryClient.invalidateQueries({ queryKey: ['getWeeklyPlanTasksByLineDate'] });
+    invalidateGrnRecordQueries(queryClient, weeklyPlanTaskId);
 }

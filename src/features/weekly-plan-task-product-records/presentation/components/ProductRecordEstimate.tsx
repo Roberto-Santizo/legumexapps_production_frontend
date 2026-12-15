@@ -7,19 +7,20 @@ import { estimateProductRecordValues, getProductEstimateValue, getProductYieldSe
 type Props = {
     control: Control<LineCaptureFormValues>;
     calculatedFields: LineField[];
+    appliedRawLbs: number | null;
 }
 
-export function ProductRecordEstimate({ control, calculatedFields }: Props) {
-    const [raw, trimmed, rejected] = useWatch({ control, name: ['raw_lbs', 'trimmed_lbs', 'rejected_lbs'] });
+export function ProductRecordEstimate({ control, calculatedFields, appliedRawLbs }: Props) {
+    const [trimmed, rejected] = useWatch({ control, name: ['trimmed_lbs', 'rejected_lbs'] });
 
     const input = {
-        rawLbs: toNullableNumber(raw),
+        appliedRawLbs,
         trimmedLbs: toNullableNumber(trimmed),
         rejectedLbs: toNullableNumber(rejected)
     };
 
     const estimate = estimateProductRecordValues(input);
-    const segments = getProductYieldSegments(input.rawLbs, input.trimmedLbs, input.rejectedLbs);
+    const segments = getProductYieldSegments(input.appliedRawLbs, input.trimmedLbs, input.rejectedLbs);
 
     if (calculatedFields.length === 0 && !segments) return null;
 
@@ -46,8 +47,8 @@ export function ProductRecordEstimate({ control, calculatedFields }: Props) {
 
             <p className="text-xs text-ink-subtle">
                 {segments
-                    ? 'Composición de la materia prima. El sistema confirma los cálculos al guardar.'
-                    : 'Ingresa las libras de materia prima para estimar recuperación y rechazo. El sistema confirma los cálculos al guardar.'}
+                    ? 'Proporción del producto sobre la MP aplicada del GRN. El sistema confirma los cálculos al guardar.'
+                    : 'Ingresa las libras recortadas y el rechazo para estimar los porcentajes sobre la MP aplicada del GRN.'}
             </p>
         </div>
     )
