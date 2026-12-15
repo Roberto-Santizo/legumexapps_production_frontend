@@ -12,6 +12,7 @@ import { CreatePerformance, IndexPerformances, ShowPerformance, UpdatePerformanc
 import { CreateRawMaterial, IndexRawMaterials, ShowRawMaterial, UpdateRawMaterial } from "@/features/raw-materials/raw-materials";
 import { CreateSku, IndexSkus, ShowSku, UpdateSku } from "@/features/skus/skus";
 import { CreateTimeout, IndexTimeouts, ShowTimeout, UpdateTimeout } from "@/features/timeouts/timeouts";
+import { CreateRecipient, IndexRecipients, ShowRecipient, UpdateRecipient } from "@/features/recipients/recipients";
 import { Dashboard } from "@/features/dashboard/dashboard";
 import { IndexPackingMaterialTransactions, ShowPackingMaterialTransaction, UpdatePackingMaterialTransaction } from "@/features/packing-material-transactions/packing-material-transactions";
 import { Login } from "@/features/auth/auth";
@@ -93,6 +94,15 @@ export default function AppRouter() {
                     <Route element={<RequirePermission permission="timeouts.manage" />}>
                         <Route path="/tiempos-muertos/crear" element={<CreateTimeout />} />
                         <Route path="/tiempos-muertos/:id/editar" element={<UpdateTimeout />} />
+                    </Route>
+
+                    <Route element={<RequirePermission permission="recipients.view" />}>
+                        <Route path="/recipientes" element={<IndexRecipients />} />
+                        <Route path="/recipientes/:id" element={<ShowRecipient />} />
+                    </Route>
+                    <Route element={<RequirePermission permission="recipients.manage" />}>
+                        <Route path="/recipientes/crear" element={<CreateRecipient />} />
+                        <Route path="/recipientes/:id/editar" element={<UpdateRecipient />} />
                     </Route>
 
                     <Route element={<RequirePermission permission="clients.view" />}>

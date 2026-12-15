@@ -82,6 +82,7 @@ export type Permission =
     | 'raw-materials.view' | 'raw-materials.manage'
     | 'packing-material-transactions.view' | 'packing-material-transactions.manage'
     | 'timeouts.view' | 'timeouts.manage'
+    | 'recipients.view' | 'recipients.manage'
     | 'biometric-queries.view'
     | 'weekly-plans.view' | 'weekly-plans.manage' | 'weekly-plans.update'
     | 'draft-weekly-plans.view' | 'draft-weekly-plans.manage' | 'draft-weekly-plans.confirm'

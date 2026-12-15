@@ -1,4 +1,4 @@
-import { Box, Database, LayoutDashboard, NotebookIcon, Clock, type LucideIcon, UserStar, ChartAreaIcon, Book, Users, ListChecks, Sparkles, HardHat, KeyRound } from "lucide-react";
+import { Box, Database, LayoutDashboard, NotebookIcon, Clock, type LucideIcon, UserStar, ChartAreaIcon, Book, Users, ListChecks, Sparkles, HardHat, KeyRound, Scale } from "lucide-react";
 import type { AccessRule } from "@/features/shared/domain/types/types";
 
 export type NavItem = AccessRule & {
@@ -42,6 +42,7 @@ export const NAV_SECTIONS: NavSection[] = [
             { to: "/planes-semanales", text: "Planes Semanales", icon: Book, permission: "weekly-plans.view" },
             { to: "/draft-planes-semanales", text: "Draft Planes Semanales", icon: Book, permission: "draft-weekly-plans.view" },
             { to: "/tiempos-muertos", text: "Tiempos Muertos", icon: Clock, permission: "timeouts.view" },
+            { to: "/recipientes", text: "Recipientes", icon: Scale, permission: "recipients.view" },
             { to: "/clientes", text: "Clientes", icon: UserStar, permission: "clients.view" },
             { to: "/rendimientos", text: "Rendimientos", icon: ChartAreaIcon, permission: "performances.view" },
             { to: "/asistente-tareas", text: "Asistente de Tareas", icon: Sparkles, permission: "weekly-plan-task-assistant.use" },
