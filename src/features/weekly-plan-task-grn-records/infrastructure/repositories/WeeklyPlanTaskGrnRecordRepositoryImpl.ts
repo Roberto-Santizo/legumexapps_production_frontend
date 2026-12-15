@@ -1,4 +1,4 @@
-import type { GrnRecordCreatePayload, GrnRecordUpdatePayload, WeeklyPlanTaskGrnRecord, WeeklyPlanTaskGrnRecordDatasource, WeeklyPlanTaskGrnRecordRepository } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
+import type { GrnClosingPayload, GrnRecordCreatePayload, GrnRecordUpdatePayload, WeeklyPlanTaskGrnRecord, WeeklyPlanTaskGrnRecordDatasource, WeeklyPlanTaskGrnRecordRepository } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
 
 export class WeeklyPlanTaskGrnRecordRepositoryImpl implements WeeklyPlanTaskGrnRecordRepository {
     constructor(private datasource: WeeklyPlanTaskGrnRecordDatasource) { }
@@ -17,6 +17,10 @@ export class WeeklyPlanTaskGrnRecordRepositoryImpl implements WeeklyPlanTaskGrnR
 
     updateGrnRecordById(id: string, payload: GrnRecordUpdatePayload): Promise<string> {
         return this.datasource.updateGrnRecordById(id, payload);
+    }
+
+    closeGrnRecordById(id: string, payload: GrnClosingPayload): Promise<string> {
+        return this.datasource.closeGrnRecordById(id, payload);
     }
 
     deleteGrnRecordById(id: string): Promise<string> {

@@ -1,6 +1,6 @@
 import { useNotification } from "@/features/shared/shared";
 import type { PerformanceRecordFormErrors } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
-import { changedGrnRecordValues, toGrnRecordPayload, useCreateGrnRecord, useUpdateGrnRecord, type GrnRecordForm, type WeeklyPlanTaskGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
+import { changedGrnRecordValues, toGrnRecordEditPayload, toGrnRecordPayload, useCreateGrnRecord, useUpdateGrnRecord, type GrnRecordForm, type WeeklyPlanTaskGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
 
 type Options = {
     weeklyPlanTaskId: string;
@@ -16,14 +16,12 @@ export function useSaveGrnRecord({ weeklyPlanTaskId, editingGrn, onCreated, onUp
     const { updateGrnRecord, isUpdatingGrn } = useUpdateGrnRecord({ weeklyPlanTaskId, onSuccess: onUpdated, onFormErrors });
 
     const saveGrnRecord = (form: GrnRecordForm) => {
-        const payload = toGrnRecordPayload(form);
-
         if (!editingGrn) {
-            createGrnRecord(payload);
+            createGrnRecord(toGrnRecordPayload(form));
             return;
         }
 
-        const changes = changedGrnRecordValues(editingGrn, payload);
+        const changes = changedGrnRecordValues(editingGrn, toGrnRecordEditPayload(form, editingGrn.is_closed));
 
         if (Object.keys(changes).length === 0) {
             notification.information('No hay cambios para guardar');

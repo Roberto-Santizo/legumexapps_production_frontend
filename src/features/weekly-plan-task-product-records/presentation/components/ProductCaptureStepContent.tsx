@@ -1,6 +1,6 @@
 import type { LineCaptureFormValues, LineField } from "@/features/line-fields/line-fields";
 import type { PerformanceRecordFormErrors } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
-import { defaultGrnRecordForm, GrnRecordEditStep, GrnRecordFormComponent, GrnRecordPicker, GrnRecordSummary, type GrnRecordForm, type WeeklyPlanTaskGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
+import { defaultGrnRecordForm, GrnRecordCloseStep, GrnRecordEditStep, GrnRecordFormComponent, GrnRecordPicker, GrnRecordSummary, type GrnClosingForm, type GrnRecordForm, type GrnRecordPermissions, type GrnRecordPickerActions, type WeeklyPlanTaskGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
 import { ProductRecordStep, type ProductCaptureCatalogs, type ProductCaptureStep } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
 
 type Props = {
@@ -8,24 +8,25 @@ type Props = {
     grnRecords: WeeklyPlanTaskGrnRecord[];
     selectedGrn: WeeklyPlanTaskGrnRecord | null;
     editingGrn: WeeklyPlanTaskGrnRecord | null;
+    closingGrn: WeeklyPlanTaskGrnRecord | null;
     deletingGrnId: number | null;
+    permissions: GrnRecordPermissions;
     inputFields: LineField[];
     hasNetWeightField: boolean;
     catalogs: ProductCaptureCatalogs;
     formErrors: PerformanceRecordFormErrors | null;
     isSavingGrn: boolean;
+    isClosingGrn: boolean;
     isCreatingProduct: boolean;
-    onSelectGrn: (grnRecord: WeeklyPlanTaskGrnRecord) => void;
-    onStartNewGrn: () => void;
-    onEditGrn: (grnRecord: WeeklyPlanTaskGrnRecord) => void;
-    onDeleteGrn: (grnRecord: WeeklyPlanTaskGrnRecord) => void;
+    grnActions: GrnRecordPickerActions;
     onBackToGrns: () => void;
     onSubmitGrn: (form: GrnRecordForm) => void;
+    onSubmitCloseGrn: (form: GrnClosingForm) => void;
     onSubmitProduct: (values: LineCaptureFormValues) => void;
 }
 
 export function ProductCaptureStepContent(props: Props) {
-    const { step, grnRecords, selectedGrn, editingGrn, formErrors } = props;
+    const { step, selectedGrn, editingGrn, closingGrn, formErrors } = props;
 
     if (step === 'new-grn') return (
         <GrnRecordFormComponent
@@ -49,6 +50,17 @@ export function ProductCaptureStepContent(props: Props) {
         />
     );
 
+    if (step === 'close-grn' && closingGrn) return (
+        <GrnRecordCloseStep
+            key={closingGrn.id}
+            grnRecord={closingGrn}
+            formErrors={formErrors}
+            isPending={props.isClosingGrn}
+            onSubmit={props.onSubmitCloseGrn}
+            onCancel={props.onBackToGrns}
+        />
+    );
+
     if (step === 'product' && selectedGrn) return (
         <div className="space-y-5">
             <GrnRecordSummary grnRecord={selectedGrn} onChange={props.onBackToGrns} />
@@ -67,12 +79,10 @@ export function ProductCaptureStepContent(props: Props) {
 
     return (
         <GrnRecordPicker
-            grnRecords={grnRecords}
+            grnRecords={props.grnRecords}
             deletingGrnId={props.deletingGrnId}
-            onSelect={props.onSelectGrn}
-            onCreate={props.onStartNewGrn}
-            onEdit={props.onEditGrn}
-            onDelete={props.onDeleteGrn}
+            permissions={props.permissions}
+            actions={props.grnActions}
         />
     );
 }

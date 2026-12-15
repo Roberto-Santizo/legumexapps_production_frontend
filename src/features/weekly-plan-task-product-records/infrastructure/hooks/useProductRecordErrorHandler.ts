@@ -2,6 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useNotification } from "@/features/shared/shared";
 import { PerformanceRecordValidationError, splitPerformanceRecordErrors, type PerformanceRecordFormErrors } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
 import { isLineWithoutFieldsError } from "@/features/weekly-plan-task-lot-records/weekly-plan-task-lot-records";
+import { shouldRefreshGrnRecords } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
 import { getProductRuleErrorField, invalidateProductRecordQueries, isLineWithoutRawMaterialError, isProductTaskNotInProgressError } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
 
 export function useProductRecordErrorHandler(weeklyPlanTaskId: string, onFormErrors?: (errors: PerformanceRecordFormErrors) => void) {
@@ -33,6 +34,6 @@ export function useProductRecordErrorHandler(weeklyPlanTaskId: string, onFormErr
 
         notification.error(error.message);
 
-        if (isProductTaskNotInProgressError(error.message)) invalidateProductRecordQueries(queryClient, weeklyPlanTaskId);
+        if (isProductTaskNotInProgressError(error.message) || shouldRefreshGrnRecords(error.message)) invalidateProductRecordQueries(queryClient, weeklyPlanTaskId);
     };
 }

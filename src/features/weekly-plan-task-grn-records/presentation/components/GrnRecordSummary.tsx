@@ -1,4 +1,4 @@
-import { formatGrnLbs, grnRecordLabel, GrnUsageMeter, type WeeklyPlanTaskGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
+import { grnRecordLabel, GrnUsageMeter, grnWeightCaption, type WeeklyPlanTaskGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
 
 type Props = {
     grnRecord: WeeklyPlanTaskGrnRecord;
@@ -10,10 +10,12 @@ export function GrnRecordSummary({ grnRecord, onChange }: Props) {
         <div className="space-y-3 rounded-xl border border-line bg-surface px-5 py-4">
             <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-subtle">Producto del GRN</p>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-subtle">
+                        {grnRecord.is_closed ? 'Producto del GRN · cerrado' : 'Producto del GRN'}
+                    </p>
                     <p className="mt-0.5 font-mono text-base font-semibold tracking-wide text-ink">{grnRecordLabel(grnRecord)}</p>
                     <p className="font-mono text-xs tabular-nums text-ink-muted">
-                        {grnRecord.entry_date ?? '—'} · MP aplicada {formatGrnLbs(grnRecord.applied_raw_lbs)}
+                        {grnRecord.entry_date ?? '—'} · {grnWeightCaption(grnRecord)}
                     </p>
                 </div>
 

@@ -3,6 +3,7 @@ import { ModalCreateWeeklyPlanTaskObservation, WeeklyPlanTaskObservationsPanel }
 import { ModalUpdateWeeklyPlanTaskPerformanceRecord } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
 import { ModalUpdateWeeklyPlanTaskLotRecord } from "@/features/weekly-plan-task-lot-records/weekly-plan-task-lot-records";
 import { ModalUpdateWeeklyPlanTaskProductRecord } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
+import { WeeklyPlanTaskGrnRecordsPanel } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
 import { useLineByCode } from "@/features/lines/lines";
 import { WeeklyPlanTaskEmployeesRoster } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
 import { ModalEndWeeklyPlanTaskTimeout, ModalUpdateWeeklyPlanTaskTimeout, WeeklyPlanTaskTimeoutsPanel } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
@@ -34,6 +35,7 @@ export function ShowWeeklyPlanTask() {
 
                 <div className="min-w-0 space-y-8">
                     <WeeklyPlanTaskProductionProgress task={data} captureType={captureType} />
+                    {captureType === 'product' && <WeeklyPlanTaskGrnRecordsPanel weeklyPlanTaskId={id!} />}
                     <WeeklyPlanTaskCaptureRecordsPanel task={data} captureType={captureType} isLoading={line.isLoading} />
                     <WeeklyPlanTaskEmployeesRoster taskId={id!} lineSkuId={data.line_sku_id} editable={false} />
                     <WeeklyPlanTaskTimeoutsPanel weeklyPlanTaskId={id!} editable={data.status === 4 && hasPermission('weekly-plan-tasks.execute')} />

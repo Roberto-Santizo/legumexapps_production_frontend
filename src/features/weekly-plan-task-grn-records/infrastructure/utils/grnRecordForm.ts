@@ -1,6 +1,6 @@
 import { getCurrentDate } from "@/features/shared/shared";
 import { exceedsWeight, NET_OVER_APPLIED_MESSAGE } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
-import type { GrnRecordForm, GrnRecordPayload, GrnRecordUpdatePayload, WeeklyPlanTaskGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
+import type { GrnClosingForm, GrnClosingPayload, GrnRecordForm, GrnRecordPayload, GrnRecordUpdatePayload, WeeklyPlanTaskGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
 
 export const GRN_MAX_LENGTH = 50;
 
@@ -8,13 +8,20 @@ export const GRN_OBSERVATIONS_MAX_LENGTH = 500;
 
 export const APPLIED_OVER_INTAKE_MESSAGE = 'La MP aplicada no puede superar el peso de ingreso';
 
-const GRN_PAYLOAD_KEYS = ['entry_date', 'grn', 'intake_lbs', 'applied_raw_lbs', 'observations'] as const;
+export const REJECTED_OVER_APPLIED_MESSAGE = 'El rechazo no puede superar la MP aplicada';
+
+export const APPLIED_REQUIRED_MESSAGE = 'La MP aplicada es obligatoria';
+
+export const REJECTED_REQUIRED_MESSAGE = 'El rechazo es obligatorio';
+
+export const GRN_MIN_POUNDS_RULE = { value: 0, message: 'Debe ser mayor o igual a 0' };
 
 export const defaultGrnRecordForm = (): GrnRecordForm => ({
     entry_date: getCurrentDate(),
     grn: '',
     intake_lbs: '',
     applied_raw_lbs: '',
+    rejected_lbs: '',
     observations: ''
 });
 
@@ -25,30 +32,31 @@ export const toGrnRecordForm = (grnRecord: WeeklyPlanTaskGrnRecord): GrnRecordFo
     grn: grnRecord.grn ?? '',
     intake_lbs: toFormNumber(grnRecord.intake_lbs),
     applied_raw_lbs: toFormNumber(grnRecord.applied_raw_lbs),
+    rejected_lbs: toFormNumber(grnRecord.rejected_lbs),
     observations: grnRecord.observations ?? ''
 });
 
 export const toNumberOrNull = (value: string): number | null =>
     value.trim() === '' || Number.isNaN(Number(value)) ? null : Number(value);
 
-export const grnBalance = (intake: string, applied: string): number | null => {
-    const intakeLbs = toNumberOrNull(intake);
-    const appliedLbs = toNumberOrNull(applied);
-
-    return intakeLbs !== null && appliedLbs !== null ? intakeLbs - appliedLbs : null;
-};
-
 export const toGrnRecordPayload = (form: GrnRecordForm): GrnRecordPayload => ({
     entry_date: form.entry_date,
     grn: form.grn.trim(),
     intake_lbs: Number(form.intake_lbs),
-    applied_raw_lbs: toNumberOrNull(form.applied_raw_lbs),
     observations: form.observations.trim() === '' ? null : form.observations.trim()
 });
 
-export const changedGrnRecordValues = (grnRecord: WeeklyPlanTaskGrnRecord, payload: GrnRecordPayload): GrnRecordUpdatePayload =>
+export const toGrnClosingPayload = (form: GrnClosingForm): GrnClosingPayload => ({
+    applied_raw_lbs: Number(form.applied_raw_lbs),
+    rejected_lbs: Number(form.rejected_lbs)
+});
+
+export const toGrnRecordEditPayload = (form: GrnRecordForm, closed: boolean): GrnRecordUpdatePayload =>
+    closed ? { ...toGrnRecordPayload(form), ...toGrnClosingPayload(form) } : toGrnRecordPayload(form);
+
+export const changedGrnRecordValues = (grnRecord: WeeklyPlanTaskGrnRecord, payload: GrnRecordUpdatePayload): GrnRecordUpdatePayload =>
     Object.fromEntries(
-        GRN_PAYLOAD_KEYS
+        (Object.keys(payload) as (keyof GrnRecordUpdatePayload)[])
             .filter(key => payload[key] !== grnRecord[key])
             .map(key => [key, payload[key]])
     ) as GrnRecordUpdatePayload;
@@ -62,4 +70,13 @@ export const validateAppliedRawLbs = (applied: string, form: GrnRecordForm, used
     if (exceedsWeight(usedLbs, appliedLbs)) return NET_OVER_APPLIED_MESSAGE;
 
     return true;
+};
+
+export const validateRejectedLbs = (rejected: string, form: GrnRecordForm): true | string => {
+    const rejectedLbs = toNumberOrNull(rejected);
+    const appliedLbs = toNumberOrNull(form.applied_raw_lbs);
+
+    if (rejectedLbs === null || appliedLbs === null) return true;
+
+    return rejectedLbs > appliedLbs ? REJECTED_OVER_APPLIED_MESSAGE : true;
 };

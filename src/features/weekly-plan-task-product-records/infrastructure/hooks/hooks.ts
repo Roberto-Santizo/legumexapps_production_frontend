@@ -7,3 +7,4 @@ export * from './useTrimmedRawMaterials';
 export * from './useCaptureRecipients';
 export * from './useProductCaptureCatalogs';
 export * from './useProductCaptureWizard';
+export * from './useProductCaptureGrnFlow';

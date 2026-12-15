@@ -1,33 +1,33 @@
 import { PlusIcon } from "lucide-react";
 import { PerformanceRecordsEmptyState } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
-import { GrnRecordOption, type WeeklyPlanTaskGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
+import { getGrnRecordAccess, GrnRecordOption, type GrnRecordPermissions, type GrnRecordPickerActions, type WeeklyPlanTaskGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
 
 type Props = {
     grnRecords: WeeklyPlanTaskGrnRecord[];
     deletingGrnId: number | null;
-    onSelect: (grnRecord: WeeklyPlanTaskGrnRecord) => void;
-    onCreate: () => void;
-    onEdit: (grnRecord: WeeklyPlanTaskGrnRecord) => void;
-    onDelete: (grnRecord: WeeklyPlanTaskGrnRecord) => void;
+    permissions: GrnRecordPermissions;
+    actions: GrnRecordPickerActions;
 }
 
-export function GrnRecordPicker({ grnRecords, deletingGrnId, onSelect, onCreate, onEdit, onDelete }: Props) {
+export function GrnRecordPicker({ grnRecords, deletingGrnId, permissions, actions }: Props) {
     return (
         <section className="space-y-3" aria-labelledby="grn-picker-title">
             <div className="flex items-center justify-between gap-3">
                 <div>
                     <h3 id="grn-picker-title" className="text-sm font-semibold text-ink">¿De qué GRN sale el producto?</h3>
-                    <p className="text-xs text-ink-muted">Elige un GRN de la tarea o registra el que acaba de ingresar.</p>
+                    <p className="text-xs text-ink-muted">Elige un GRN abierto de la tarea o registra el que acaba de ingresar.</p>
                 </div>
 
-                <button
-                    type="button"
-                    onClick={onCreate}
-                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-line-strong px-3 py-2 text-sm font-medium text-ink transition-colors hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                >
-                    <PlusIcon className="size-4" aria-hidden="true" />
-                    Nuevo GRN
-                </button>
+                {permissions.canExecute && (
+                    <button
+                        type="button"
+                        onClick={actions.onCreate}
+                        className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-line-strong px-3 py-2 text-sm font-medium text-ink transition-colors hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    >
+                        <PlusIcon className="size-4" aria-hidden="true" />
+                        Nuevo GRN
+                    </button>
+                )}
             </div>
 
             {grnRecords.length === 0 ? (
@@ -41,10 +41,9 @@ export function GrnRecordPicker({ grnRecords, deletingGrnId, onSelect, onCreate,
                         <GrnRecordOption
                             key={grnRecord.id}
                             grnRecord={grnRecord}
+                            access={getGrnRecordAccess(grnRecord, permissions)}
                             isDeleting={deletingGrnId === grnRecord.id}
-                            onSelect={onSelect}
-                            onEdit={onEdit}
-                            onDelete={onDelete}
+                            actions={actions}
                         />
                     ))}
                 </ul>

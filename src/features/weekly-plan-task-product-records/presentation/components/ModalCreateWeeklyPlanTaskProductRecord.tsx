@@ -1,8 +1,8 @@
 import { getQueryParam, handleDeleteQueryParam, Modal, queryParamExists } from "@/features/shared/shared";
 import type { LineCaptureFormValues } from "@/features/line-fields/line-fields";
 import { PerformanceRecordTaskNotice, PerformanceRecordTaskSummary, toRecordValues, weeklyPlanTaskQueryKey, type PerformanceRecordFormErrors } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
-import { useDeleteGrnRecord, useGrnRecords, useSaveGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
-import { getProductCaptureBlocker, PRODUCT_CAPTURE_STEP_TITLES, ProductCaptureStepContent, ProductCaptureStepper, toProductGrnContext, useCreateWeeklyPlanTaskProductRecord, useProductCaptureCatalogs, useProductCaptureFields, useProductCaptureWizard, validateProductRecordRules } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
+import { useGrnRecordPermissions, useGrnRecords } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
+import { getProductCaptureBlocker, PRODUCT_CAPTURE_STEP_TITLES, ProductCaptureStepContent, ProductCaptureStepper, toProductGrnContext, useCreateWeeklyPlanTaskProductRecord, useProductCaptureCatalogs, useProductCaptureFields, useProductCaptureGrnFlow, useProductCaptureWizard, validateProductRecordRules } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
 import { weeklyPlanTaskProvider } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -25,28 +25,15 @@ export function ModalCreateWeeklyPlanTaskProductRecord() {
     const capture = useProductCaptureFields(task?.line_code ?? '', show);
     const grn = useGrnRecords(taskId, show);
     const catalogs = useProductCaptureCatalogs(show, capture.inputFields);
-    const wizard = useProductCaptureWizard(grn.grnRecords);
+    const permissions = useGrnRecordPermissions();
+    const wizard = useProductCaptureWizard(grn.grnRecords, permissions);
+    const grnFlow = useProductCaptureGrnFlow({ weeklyPlanTaskId: taskId, wizard, onFormErrors: setFormErrors });
 
     const closeModal = () => {
         setFormErrors(null);
         wizard.reset();
         handleDeleteQueryParam(location, navigate, 'taskProducts');
     };
-
-    const withClearedErrors = <T extends unknown[]>(action: (...args: T) => void) => (...args: T) => {
-        setFormErrors(null);
-        action(...args);
-    };
-
-    const { saveGrnRecord, isSavingGrn } = useSaveGrnRecord({
-        weeklyPlanTaskId: taskId,
-        editingGrn: wizard.editingGrn,
-        onCreated: withClearedErrors(wizard.selectGrn),
-        onUpdated: withClearedErrors(wizard.backToGrns),
-        onFormErrors: setFormErrors
-    });
-
-    const { handleDeleteGrnRecord, deletingGrnId } = useDeleteGrnRecord(taskId);
 
     const { createRecord, isCreating } = useCreateWeeklyPlanTaskProductRecord({
         weeklyPlanTaskId: taskId,
@@ -107,19 +94,20 @@ export function ModalCreateWeeklyPlanTaskProductRecord() {
                         grnRecords={grn.grnRecords}
                         selectedGrn={wizard.selectedGrn}
                         editingGrn={wizard.editingGrn}
-                        deletingGrnId={deletingGrnId}
+                        closingGrn={wizard.closingGrn}
+                        deletingGrnId={grnFlow.deletingGrnId}
+                        permissions={permissions}
                         inputFields={capture.inputFields}
                         hasNetWeightField={capture.hasNetWeightField}
                         catalogs={catalogs}
                         formErrors={formErrors}
-                        isSavingGrn={isSavingGrn}
+                        isSavingGrn={grnFlow.isSavingGrn}
+                        isClosingGrn={grnFlow.isClosingGrn}
                         isCreatingProduct={isCreating}
-                        onSelectGrn={withClearedErrors(wizard.selectGrn)}
-                        onStartNewGrn={withClearedErrors(wizard.startNewGrn)}
-                        onEditGrn={withClearedErrors(wizard.startEditGrn)}
-                        onDeleteGrn={handleDeleteGrnRecord}
-                        onBackToGrns={withClearedErrors(wizard.backToGrns)}
-                        onSubmitGrn={saveGrnRecord}
+                        grnActions={grnFlow.actions}
+                        onBackToGrns={grnFlow.backToGrns}
+                        onSubmitGrn={grnFlow.saveGrnRecord}
+                        onSubmitCloseGrn={grnFlow.submitCloseGrn}
                         onSubmitProduct={onSubmitProduct}
                     />
                 </div>

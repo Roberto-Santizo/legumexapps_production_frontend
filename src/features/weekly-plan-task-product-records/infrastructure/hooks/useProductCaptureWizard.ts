@@ -1,40 +1,31 @@
 import { useState } from "react";
-import type { WeeklyPlanTaskGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
-import type { ProductCaptureStep } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
+import type { GrnRecordPermissions, WeeklyPlanTaskGrnRecord } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
+import { isProductCaptureStepAllowed, resolveWizardGrn, type ProductCaptureStep, type ProductCaptureWizardState } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
 
-const resolveGrn = (grnRecords: WeeklyPlanTaskGrnRecord[], grnRecord: WeeklyPlanTaskGrnRecord | null) =>
-    grnRecord ? grnRecords.find(item => item.id === grnRecord.id) ?? grnRecord : null;
+const INITIAL_STATE: ProductCaptureWizardState = { step: 'grn', grnRecord: null };
 
-export function useProductCaptureWizard(grnRecords: WeeklyPlanTaskGrnRecord[]) {
-    const [step, setStep] = useState<ProductCaptureStep>('grn');
-    const [selected, setSelected] = useState<WeeklyPlanTaskGrnRecord | null>(null);
-    const [editing, setEditing] = useState<WeeklyPlanTaskGrnRecord | null>(null);
+export function useProductCaptureWizard(grnRecords: WeeklyPlanTaskGrnRecord[], permissions: GrnRecordPermissions) {
+    const [state, setState] = useState<ProductCaptureWizardState>(INITIAL_STATE);
 
-    const selectedGrn = resolveGrn(grnRecords, selected);
-    const editingGrn = resolveGrn(grnRecords, editing);
+    const grnRecord = resolveWizardGrn(grnRecords, state.grnRecord);
+    const step = isProductCaptureStepAllowed(state.step, grnRecord, permissions) ? state.step : 'grn';
+    const grnOf = (target: ProductCaptureStep) => step === target ? grnRecord : null;
 
-    const selectGrn = (grnRecord: WeeklyPlanTaskGrnRecord) => {
-        setEditing(null);
-        setSelected(grnRecord);
-        setStep('product');
+    const goTo = (next: ProductCaptureStep, target: WeeklyPlanTaskGrnRecord | null = null) =>
+        setState({ step: next, grnRecord: target });
+
+    return {
+        step,
+        selectedGrn: grnOf('product'),
+        editingGrn: grnOf('edit-grn'),
+        closingGrn: grnOf('close-grn'),
+        selectGrn: (target: WeeklyPlanTaskGrnRecord) => goTo('product', target),
+        startNewGrn: () => goTo('new-grn'),
+        startEditGrn: (target: WeeklyPlanTaskGrnRecord) => goTo('edit-grn', target),
+        startCloseGrn: (target: WeeklyPlanTaskGrnRecord) => goTo('close-grn', target),
+        backToGrns: () => goTo('grn'),
+        reset: () => setState(INITIAL_STATE)
     };
-
-    const startNewGrn = () => {
-        setEditing(null);
-        setStep('new-grn');
-    };
-
-    const startEditGrn = (grnRecord: WeeklyPlanTaskGrnRecord) => {
-        setSelected(null);
-        setEditing(grnRecord);
-        setStep('edit-grn');
-    };
-
-    const backToGrns = () => {
-        setSelected(null);
-        setEditing(null);
-        setStep('grn');
-    };
-
-    return { step, selectedGrn, editingGrn, selectGrn, startNewGrn, startEditGrn, backToGrns, reset: backToGrns };
 }
+
+export type ProductCaptureWizard = ReturnType<typeof useProductCaptureWizard>;
