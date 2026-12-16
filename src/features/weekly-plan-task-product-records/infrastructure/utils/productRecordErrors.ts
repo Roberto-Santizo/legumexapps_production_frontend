@@ -1,17 +1,18 @@
 import type { PerformanceRecordFormErrors, PerformanceRecordValues } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
+import { estimateProductNetWeight, exceedsWeight, GROSS_WEIGHT_FIELD_KEY, numericRecordValue, productNetWeightInputOf, RAW_MATERIAL_FIELD_KEY, RECIPIENT_FIELD_KEY, RECIPIENT_QTY_FIELD_KEY, type ProductRecordRuleContext } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
 
-export const RAW_MATERIAL_MAX_LENGTH = 150;
+export const RAW_MATERIAL_REQUIRED_MESSAGE = 'La materia prima es obligatoria';
 
-export const CLASSIFIED_OVER_RAW_MESSAGE = 'Las libras clasificadas no pueden superar las libras de materia prima';
+export const RECIPIENT_PAIR_MESSAGE = 'El recipiente y la cantidad de recipientes deben enviarse juntos';
 
-export const TRIMMED_OVER_RAW_MESSAGE = 'Las libras recortadas y el rechazo no pueden superar las libras de materia prima';
+export const TARE_OVER_GROSS_MESSAGE = 'La tara de los recipientes no puede superar el peso bruto';
 
-export const PACKED_OVER_TRIMMED_MESSAGE = 'Lo empacado no puede superar las libras recortadas';
+export const NET_OVER_APPLIED_MESSAGE = 'El peso neto de los productos no puede superar la MP aplicada';
 
 const PRODUCT_RULE_ERROR_FIELDS: [string, string][] = [
-    [CLASSIFIED_OVER_RAW_MESSAGE, 'classified_lbs'],
-    [TRIMMED_OVER_RAW_MESSAGE, 'trimmed_lbs'],
-    [PACKED_OVER_TRIMMED_MESSAGE, 'packed_lbs'],
+    [RECIPIENT_PAIR_MESSAGE, RECIPIENT_QTY_FIELD_KEY],
+    [TARE_OVER_GROSS_MESSAGE, RECIPIENT_QTY_FIELD_KEY],
+    [NET_OVER_APPLIED_MESSAGE, GROSS_WEIGHT_FIELD_KEY],
 ];
 
 export const getProductRuleErrorField = (message: string): string | null =>
@@ -19,34 +20,31 @@ export const getProductRuleErrorField = (message: string): string | null =>
 
 export const isProductTaskNotInProgressError = (message: string) => message.startsWith('Solo se pueden registrar productos');
 
-const numericValue = (values: PerformanceRecordValues, key: string): number | null => {
-    const value = values[key];
-    return typeof value === 'number' ? value : null;
-};
+export const isLineWithoutRawMaterialError = (message: string) => message.startsWith('La línea no tiene configurada la materia prima');
 
-export function validateProductRecordRules(values: PerformanceRecordValues): PerformanceRecordFormErrors | null {
-    const rawLbs = numericValue(values, 'raw_lbs');
-    const classifiedLbs = numericValue(values, 'classified_lbs');
-    const trimmedLbs = numericValue(values, 'trimmed_lbs');
-    const rejectedLbs = numericValue(values, 'rejected_lbs');
-    const packedLbs = numericValue(values, 'packed_lbs');
-    const rawMaterial = values.raw_material;
-    const byField: Record<string, string> = {};
+function recipientPairErrors(values: PerformanceRecordValues): Record<string, string> {
+    const hasRecipient = numericRecordValue(values, RECIPIENT_FIELD_KEY) !== null;
+    const hasQuantity = numericRecordValue(values, RECIPIENT_QTY_FIELD_KEY) !== null;
 
-    if (typeof rawMaterial === 'string' && rawMaterial.length > RAW_MATERIAL_MAX_LENGTH) {
-        byField.raw_material = `La materia prima no debe exceder ${RAW_MATERIAL_MAX_LENGTH} caracteres`;
+    if (hasRecipient === hasQuantity) return {};
+
+    return { [hasRecipient ? RECIPIENT_QTY_FIELD_KEY : RECIPIENT_FIELD_KEY]: RECIPIENT_PAIR_MESSAGE };
+}
+
+export function validateProductRecordRules(values: PerformanceRecordValues, { recipients, grn, hasNetWeightField }: ProductRecordRuleContext): PerformanceRecordFormErrors | null {
+    const byField: Record<string, string> = recipientPairErrors(values);
+    const estimate = estimateProductNetWeight(productNetWeightInputOf(values, recipients));
+
+    if (RAW_MATERIAL_FIELD_KEY in values && values[RAW_MATERIAL_FIELD_KEY] === null) {
+        byField[RAW_MATERIAL_FIELD_KEY] = RAW_MATERIAL_REQUIRED_MESSAGE;
     }
 
-    if (classifiedLbs !== null && rawLbs !== null && classifiedLbs > rawLbs) {
-        byField.classified_lbs = CLASSIFIED_OVER_RAW_MESSAGE;
+    if (estimate && exceedsWeight(estimate.tare, estimate.grossWeight)) {
+        byField[RECIPIENT_QTY_FIELD_KEY] ??= TARE_OVER_GROSS_MESSAGE;
     }
 
-    if (rawLbs !== null && (trimmedLbs !== null || rejectedLbs !== null) && (trimmedLbs ?? 0) + (rejectedLbs ?? 0) > rawLbs) {
-        byField[trimmedLbs !== null ? 'trimmed_lbs' : 'rejected_lbs'] = TRIMMED_OVER_RAW_MESSAGE;
-    }
-
-    if (packedLbs !== null && trimmedLbs !== null && packedLbs > trimmedLbs) {
-        byField.packed_lbs = PACKED_OVER_TRIMMED_MESSAGE;
+    if (estimate && hasNetWeightField && grn && grn.appliedRawLbs !== null && exceedsWeight(grn.usedLbs + estimate.netWeight, grn.appliedRawLbs)) {
+        byField[GROSS_WEIGHT_FIELD_KEY] = NET_OVER_APPLIED_MESSAGE;
     }
 
     return Object.keys(byField).length > 0 ? { byField, general: [] } : null;

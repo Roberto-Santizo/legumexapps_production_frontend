@@ -7,4 +7,5 @@ export type RawMaterialItem = z.infer<typeof RawMaterialItemSchema>;
 export type RawMaterialItemForm = {
     code: string;
     product_name: string;
+    is_trimmed: boolean;
 }

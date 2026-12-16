@@ -1,7 +1,8 @@
 import { getQueryParam, handleDeleteQueryParam, InformationField, Modal, queryParamExists, useNotification } from "@/features/shared/shared";
 import { lineFieldsSignature, type LineCaptureFormValues } from "@/features/line-fields/line-fields";
-import { getCaptureBlocker, PerformanceRecordCaptureForm, PerformanceRecordTaskNotice, toRecordValues, weeklyPlanTaskQueryKey, type PerformanceRecordFormErrors } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
-import { changedProductRecordValues, ProductRecordEstimate, productRecordQueryKey, toProductRecordFormValues, useProductCaptureFields, useUpdateWeeklyPlanTaskProductRecord, validateProductRecordRules, weeklyPlanTaskProductRecordProvider } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
+import { PerformanceRecordTaskNotice, toRecordValues, weeklyPlanTaskQueryKey, type PerformanceRecordFormErrors } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
+import { useGrnRecords } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
+import { changedProductRecordValues, getProductCaptureBlocker, ProductRecordCaptureForm, productRecordQueryKey, toProductRecordFormValues, toRecordGrnContext, useProductCaptureCatalogs, useProductCaptureFields, useUpdateWeeklyPlanTaskProductRecord, validateProductRecordRules, weeklyPlanTaskProductRecordProvider } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
 import { weeklyPlanTaskProvider } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -37,6 +38,9 @@ export function ModalUpdateWeeklyPlanTaskProductRecord() {
     });
 
     const capture = useProductCaptureFields(task?.line_code ?? '', show);
+    const catalogs = useProductCaptureCatalogs(show, capture.inputFields);
+    const { grnRecords } = useGrnRecords(taskId, show && !!record);
+    const grnContext = record ? toRecordGrnContext(grnRecords, record) : null;
 
     const { updateRecord, isUpdating } = useUpdateWeeklyPlanTaskProductRecord({
         recordId,
@@ -48,18 +52,23 @@ export function ModalUpdateWeeklyPlanTaskProductRecord() {
     const loading = isLoading || isLoadingTask || capture.isLoading;
     const loadError = error ?? taskError ?? capture.error;
 
-    const blocker = task ? getCaptureBlocker({
-        captureType: 'product',
+    const blocker = task ? getProductCaptureBlocker({
         status: task.status,
         lineName: task.line_name,
         isCaptureLine: capture.isCaptureLine,
-        inputFieldsCount: capture.inputFields.length
+        inputFieldsCount: capture.inputFields.length,
+        hasRawMaterialField: capture.hasRawMaterialField
     }, 'edit') : null;
 
     const onSubmit = (values: LineCaptureFormValues) => {
         if (!record) return;
 
-        const ruleErrors = validateProductRecordRules(toRecordValues(capture.inputFields, values));
+        const ruleErrors = validateProductRecordRules(toRecordValues(capture.inputFields, values), {
+            recipients: catalogs.recipients.items,
+            grn: grnContext,
+            hasNetWeightField: capture.hasNetWeightField
+        });
+
         setFormErrors(ruleErrors);
         if (ruleErrors) return;
 
@@ -94,17 +103,17 @@ export function ModalUpdateWeeklyPlanTaskProductRecord() {
                         <InformationField label="Fecha" value={record.created_at} mono />
                     </dl>
 
-                    <PerformanceRecordCaptureForm
+                    <ProductRecordCaptureForm
                         key={`${record.id}-${record.updated_at}-${lineFieldsSignature(capture.fields)}`}
                         fields={capture.inputFields}
                         defaultValues={toProductRecordFormValues(capture.inputFields, record)}
+                        catalogs={catalogs}
+                        hasNetWeightField={capture.hasNetWeightField}
+                        grn={grnContext}
                         formErrors={formErrors}
                         submitLabel="Guardar cambios"
                         isPending={isUpdating}
                         onSubmit={onSubmit}
-                        renderEstimate={(control) => (
-                            <ProductRecordEstimate control={control} calculatedFields={capture.calculatedFields} />
-                        )}
                     />
                 </div>
             )}

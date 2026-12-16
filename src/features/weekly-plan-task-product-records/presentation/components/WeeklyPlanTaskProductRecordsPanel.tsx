@@ -1,7 +1,7 @@
 import { handleSetQueryParam } from "@/features/shared/shared";
 import { PerformanceRecordRow, PerformanceRecordsEmptyState, PerformanceRecordsPanelHeader, PerformanceRecordsSkeleton, PerformanceRecordsTableHead } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
-import { ProductRecordCell, ProductRecordsTotalsRow, productRecordsQueryKey, summarizeProductRecords, useDeleteWeeklyPlanTaskProductRecord, useProductCaptureFields, weeklyPlanTaskProductRecordProvider, type WeeklyPlanTaskProductRecord } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
-import { useQuery } from "@tanstack/react-query";
+import { ProductRecordCell, ProductRecordsTotalsRow, summarizeProductRecords, toProductPanelRecords, useDeleteWeeklyPlanTaskProductRecord, useProductCaptureFields, type ProductPanelRecord } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
+import { useGrnRecords } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
 import { useLocation, useNavigate } from "react-router-dom";
 
 type Props = {
@@ -16,13 +16,10 @@ export function WeeklyPlanTaskProductRecordsPanel({ weeklyPlanTaskId, lineCode, 
     const { handleDeleteRecord } = useDeleteWeeklyPlanTaskProductRecord(weeklyPlanTaskId);
     const { columns, isLoading: isLoadingColumns } = useProductCaptureFields(lineCode);
 
-    const { data, isLoading, isError, error } = useQuery({
-        queryKey: productRecordsQueryKey(weeklyPlanTaskId),
-        queryFn: () => weeklyPlanTaskProductRecordProvider.getWeeklyPlanTaskProductRecords(weeklyPlanTaskId),
-        retry: false
-    });
+    const { grnRecords, isLoading, error } = useGrnRecords(weeklyPlanTaskId);
+    const data = isLoading || error ? undefined : toProductPanelRecords(grnRecords);
 
-    const handleEdit = (record: WeeklyPlanTaskProductRecord) =>
+    const handleEdit = (record: ProductPanelRecord) =>
         handleSetQueryParam(location, navigate, 'editProductRecord', String(record.id));
 
     return (
@@ -31,7 +28,7 @@ export function WeeklyPlanTaskProductRecordsPanel({ weeklyPlanTaskId, lineCode, 
 
             {(isLoading || isLoadingColumns) && <PerformanceRecordsSkeleton />}
 
-            {isError && (
+            {error && (
                 <p className="rounded-xl border border-line bg-surface px-5 py-10 text-center text-sm text-ink-muted">{error.message}</p>
             )}
 

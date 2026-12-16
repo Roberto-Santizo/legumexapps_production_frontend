@@ -1,7 +1,8 @@
 import { getQueryParam, handleDeleteQueryParam, Modal, queryParamExists } from "@/features/shared/shared";
-import { lineFieldsSignature, type LineCaptureFormValues } from "@/features/line-fields/line-fields";
-import { getCaptureBlocker, PerformanceRecordCaptureForm, PerformanceRecordTaskNotice, PerformanceRecordTaskSummary, toRecordValues, weeklyPlanTaskQueryKey, type PerformanceRecordFormErrors } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
-import { defaultProductRecordFormValues, ProductRecordEstimate, useCreateWeeklyPlanTaskProductRecord, useProductCaptureFields, validateProductRecordRules } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
+import type { LineCaptureFormValues } from "@/features/line-fields/line-fields";
+import { PerformanceRecordTaskNotice, PerformanceRecordTaskSummary, toRecordValues, weeklyPlanTaskQueryKey, type PerformanceRecordFormErrors } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
+import { useGrnRecordPermissions, useGrnRecords } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
+import { getProductCaptureBlocker, PRODUCT_CAPTURE_STEP_TITLES, ProductCaptureStepContent, ProductCaptureStepper, toProductGrnContext, useCreateWeeklyPlanTaskProductRecord, useProductCaptureCatalogs, useProductCaptureFields, useProductCaptureGrnFlow, useProductCaptureWizard, validateProductRecordRules } from "@/features/weekly-plan-task-product-records/weekly-plan-task-product-records";
 import { weeklyPlanTaskProvider } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -14,11 +15,6 @@ export function ModalCreateWeeklyPlanTaskProductRecord() {
     const show = queryParamExists(location, 'taskProducts');
     const [formErrors, setFormErrors] = useState<PerformanceRecordFormErrors | null>(null);
 
-    const closeModal = () => {
-        setFormErrors(null);
-        handleDeleteQueryParam(location, navigate, 'taskProducts');
-    };
-
     const { data: task, isLoading, error } = useQuery({
         queryKey: weeklyPlanTaskQueryKey(taskId),
         queryFn: () => weeklyPlanTaskProvider.getWeeklyPlanTaskById(taskId),
@@ -27,34 +23,52 @@ export function ModalCreateWeeklyPlanTaskProductRecord() {
     });
 
     const capture = useProductCaptureFields(task?.line_code ?? '', show);
+    const grn = useGrnRecords(taskId, show);
+    const catalogs = useProductCaptureCatalogs(show, capture.inputFields);
+    const permissions = useGrnRecordPermissions();
+    const wizard = useProductCaptureWizard(grn.grnRecords, permissions);
+    const grnFlow = useProductCaptureGrnFlow({ weeklyPlanTaskId: taskId, wizard, onFormErrors: setFormErrors });
+
+    const closeModal = () => {
+        setFormErrors(null);
+        wizard.reset();
+        handleDeleteQueryParam(location, navigate, 'taskProducts');
+    };
 
     const { createRecord, isCreating } = useCreateWeeklyPlanTaskProductRecord({
         weeklyPlanTaskId: taskId,
+        grnRecordId: wizard.selectedGrn?.id ?? null,
         onSuccess: closeModal,
         onFormErrors: setFormErrors
     });
 
-    const loading = isLoading || capture.isLoading;
-    const loadError = error ?? capture.error;
+    const loading = isLoading || capture.isLoading || grn.isLoading;
+    const loadError = error ?? capture.error ?? grn.error;
 
-    const blocker = task ? getCaptureBlocker({
-        captureType: 'product',
+    const blocker = task ? getProductCaptureBlocker({
         status: task.status,
         lineName: task.line_name,
         isCaptureLine: capture.isCaptureLine,
-        inputFieldsCount: capture.inputFields.length
+        inputFieldsCount: capture.inputFields.length,
+        hasRawMaterialField: capture.hasRawMaterialField
     }, 'register') : null;
 
-    const onSubmit = (formValues: LineCaptureFormValues) => {
+    const onSubmitProduct = (formValues: LineCaptureFormValues) => {
+        if (!wizard.selectedGrn) return;
+
         const values = toRecordValues(capture.inputFields, formValues);
-        const ruleErrors = validateProductRecordRules(values);
+        const ruleErrors = validateProductRecordRules(values, {
+            recipients: catalogs.recipients.items,
+            grn: toProductGrnContext(wizard.selectedGrn),
+            hasNetWeightField: capture.hasNetWeightField
+        });
 
         setFormErrors(ruleErrors);
         if (!ruleErrors) createRecord(values);
     };
 
     return (
-        <Modal modal={show} closeModal={closeModal} title="Registrar producto" width="sm:max-w-2xl">
+        <Modal modal={show} closeModal={closeModal} title={PRODUCT_CAPTURE_STEP_TITLES[wizard.step]} width="sm:max-w-2xl">
             {loading && (
                 <div className="h-40 animate-pulse rounded-xl bg-canvas motion-reduce:animate-none" />
             )}
@@ -69,19 +83,32 @@ export function ModalCreateWeeklyPlanTaskProductRecord() {
 
             {!loading && !loadError && task && !blocker && (
                 <div className="space-y-5">
-                    <PerformanceRecordTaskSummary task={task} progressLabel="Libras recortadas" />
+                    <ProductCaptureStepper step={wizard.step} />
 
-                    <PerformanceRecordCaptureForm
-                        key={`${task.id}-${lineFieldsSignature(capture.fields)}`}
-                        fields={capture.inputFields}
-                        defaultValues={defaultProductRecordFormValues(capture.inputFields, task.sku_name)}
+                    {wizard.step === 'grn' && (
+                        <PerformanceRecordTaskSummary task={task} progressLabel="Libras recortadas" />
+                    )}
+
+                    <ProductCaptureStepContent
+                        step={wizard.step}
+                        grnRecords={grn.grnRecords}
+                        selectedGrn={wizard.selectedGrn}
+                        editingGrn={wizard.editingGrn}
+                        closingGrn={wizard.closingGrn}
+                        deletingGrnId={grnFlow.deletingGrnId}
+                        permissions={permissions}
+                        inputFields={capture.inputFields}
+                        hasNetWeightField={capture.hasNetWeightField}
+                        catalogs={catalogs}
                         formErrors={formErrors}
-                        submitLabel="Registrar producto"
-                        isPending={isCreating}
-                        onSubmit={onSubmit}
-                        renderEstimate={(control) => (
-                            <ProductRecordEstimate control={control} calculatedFields={capture.calculatedFields} />
-                        )}
+                        isSavingGrn={grnFlow.isSavingGrn}
+                        isClosingGrn={grnFlow.isClosingGrn}
+                        isCreatingProduct={isCreating}
+                        grnActions={grnFlow.actions}
+                        onBackToGrns={grnFlow.backToGrns}
+                        onSubmitGrn={grnFlow.saveGrnRecord}
+                        onSubmitCloseGrn={grnFlow.submitCloseGrn}
+                        onSubmitProduct={onSubmitProduct}
                     />
                 </div>
             )}

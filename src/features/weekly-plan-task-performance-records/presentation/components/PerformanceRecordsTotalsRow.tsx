@@ -13,7 +13,7 @@ export function PerformanceRecordsTotalsRow({ summary, columns, editable }: Prop
                 Total · {summary.count} {summary.count === 1 ? 'tarima' : 'tarimas'}
             </td>
 
-            {columns.slice(1).map(column => {
+            {columns.map(column => {
                 if (column.key === 'difference') return (
                     <td key={column.key} className="px-5 py-3.5">
                         <DeviationCell difference={summary.totals.difference ?? null} base={summary.comparableTicketWeight} />

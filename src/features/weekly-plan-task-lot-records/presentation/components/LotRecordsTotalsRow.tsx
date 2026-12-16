@@ -14,7 +14,7 @@ export function LotRecordsTotalsRow({ summary, columns, editable }: Props) {
                 Total · {summary.count} {summary.count === 1 ? 'lote' : 'lotes'}
             </td>
 
-            {columns.slice(1).map(column => {
+            {columns.map(column => {
                 const total = getLotTotalValue(summary.totals, column.key);
 
                 if (total === undefined) return <td key={column.key} />;

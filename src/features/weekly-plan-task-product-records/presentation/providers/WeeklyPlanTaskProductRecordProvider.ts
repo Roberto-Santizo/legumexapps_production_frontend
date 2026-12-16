@@ -9,10 +9,6 @@ export class WeeklyPlanTaskProductRecordProvider {
         return this.repository.createWeeklyPlanTaskProductRecord(payload);
     }
 
-    getWeeklyPlanTaskProductRecords(weeklyPlanTaskId: string): Promise<WeeklyPlanTaskProductRecord[]> {
-        return this.repository.getWeeklyPlanTaskProductRecords(weeklyPlanTaskId);
-    }
-
     getWeeklyPlanTaskProductRecordById(id: string): Promise<WeeklyPlanTaskProductRecord> {
         return this.repository.getWeeklyPlanTaskProductRecordById(id);
     }

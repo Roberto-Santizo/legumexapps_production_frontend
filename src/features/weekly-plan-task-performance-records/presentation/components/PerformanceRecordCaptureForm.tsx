@@ -2,7 +2,7 @@ import { CustomFilledButton, CustomForm } from "@/features/shared/shared";
 import { LineCaptureFieldControl, type LineCaptureFormValues, type LineField } from "@/features/line-fields/line-fields";
 import { getGeneralFormErrors, PerformanceRecordFormAlert, type PerformanceRecordFormErrors } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
 import { useForm, type Control } from "react-hook-form";
-import { useEffect, type ReactNode } from "react";
+import { Fragment, useEffect, type ReactNode } from "react";
 
 type Props = {
     fields: LineField[];
@@ -12,9 +12,10 @@ type Props = {
     isPending: boolean;
     onSubmit: (values: LineCaptureFormValues) => void;
     renderEstimate?: (control: Control<LineCaptureFormValues>) => ReactNode;
+    renderField?: (field: LineField, control: Control<LineCaptureFormValues>) => ReactNode | undefined;
 }
 
-export function PerformanceRecordCaptureForm({ fields, defaultValues, formErrors, submitLabel, isPending, onSubmit, renderEstimate }: Props) {
+export function PerformanceRecordCaptureForm({ fields, defaultValues, formErrors, submitLabel, isPending, onSubmit, renderEstimate, renderField }: Props) {
     const { handleSubmit, control, setError } = useForm<LineCaptureFormValues>({ defaultValues });
 
     useEffect(() => {
@@ -27,7 +28,9 @@ export function PerformanceRecordCaptureForm({ fields, defaultValues, formErrors
         <CustomForm onSubmit={handleSubmit(onSubmit)} className="border-none p-0 shadow-none">
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {fields.map(field => (
-                    <LineCaptureFieldControl key={field.id} field={field} control={control} />
+                    <Fragment key={field.id}>
+                        {renderField?.(field, control) ?? <LineCaptureFieldControl field={field} control={control} />}
+                    </Fragment>
                 ))}
             </div>
 
