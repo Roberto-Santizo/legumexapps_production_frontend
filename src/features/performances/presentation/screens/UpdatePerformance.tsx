@@ -46,7 +46,7 @@ export function UpdatePerformance() {
             <Title title="Actualizar Rendimiento" subtitle={`${data.sku} · ${data.line}`} />
 
             <CustomForm onSubmit={handleSubmit(onSubmit)}>
-                <PerformanceFormComponent register={register} errors={errors} control={control} lineLocked={Boolean(lineCode)} />
+                <PerformanceFormComponent register={register} errors={errors} control={control} lineLocked={Boolean(lineCode)} selectedSku={{ value: data.sku_id, label: data.sku }} />
                 <CustomFilledButton type="submit" label="Guardar Cambios" disabled={isPending} />
             </CustomForm>
         </div>
