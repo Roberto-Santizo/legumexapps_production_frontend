@@ -75,6 +75,8 @@ export function IndexLines() {
                         <Th text="Familia" />
                         <Th text="Tipo" />
                         <Th text="Supervisor" />
+                        <Th text="Actividades" />
+                        <Th text="Posiciones" />
                         <Th text="Acciones" />
                     </Thead>
 
@@ -87,6 +89,8 @@ export function IndexLines() {
                                 <Td>{captureTypeLabels[line.capture_type]}</Td>
                                 <Td>{lineWildcardLabel(line.is_wildcard)}</Td>
                                 <Td>{lineSupervisorLabel(line.supervisor_code)}</Td>
+                                <Td className="font-mono tabular-nums">{line.activities}</Td>
+                                <Td className="font-mono tabular-nums">{line.positions}</Td>
                                 <Td className="flex gap-3">
                                     <ActionsMenu
                                         items={[

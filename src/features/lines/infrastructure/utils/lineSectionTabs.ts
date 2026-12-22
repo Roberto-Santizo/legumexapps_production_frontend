@@ -2,6 +2,8 @@ import type { AccessRule } from "@/features/shared/shared";
 
 export const lineSectionTabs = [
     { id: 'fields', label: 'Formulario de captura', permission: 'lines.view' },
+    { id: 'activities', label: 'Actividades', permission: 'lines.view' },
+    { id: 'positions', label: 'Posiciones', permission: 'positions.view' },
     { id: 'configurations', label: 'Configuraciones', permission: 'performances.view' },
     { id: 'dependencies', label: 'Líneas relacionadas', permission: 'line-dependencies.view' },
 ] as const;

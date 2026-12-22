@@ -11,8 +11,8 @@ export class WeeklyPlanTaskEmployeeRepositoryImpl implements WeeklyPlanTaskEmplo
         return this.datasource.getEmployeesByTaskId(taskId);
     }
 
-    getLastEmployeesConfigurationByLineSkuId(lineSkuId: number): Promise<PreviousEmployeesConfiguration> {
-        return this.datasource.getLastEmployeesConfigurationByLineSkuId(lineSkuId);
+    getLastEmployeesConfigurationByLineCode(lineCode: string): Promise<PreviousEmployeesConfiguration> {
+        return this.datasource.getLastEmployeesConfigurationByLineCode(lineCode);
     }
 
     confirmEmployeesByTaskId(taskId: string, payload: ConfirmWeeklyPlanTaskEmployeesForm): Promise<string> {

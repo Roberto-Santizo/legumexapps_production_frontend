@@ -3,19 +3,19 @@ import { useNotification } from "@/features/shared/shared";
 import { invalidatePositionQueries, positionProvider, type PositionForm } from "@/features/positions/positions";
 
 type Options = {
-    lineSkuId: number;
+    lineId: number;
     onSuccess?: () => void;
 }
 
-export function useCreatePosition({ lineSkuId, onSuccess }: Options) {
+export function useCreatePosition({ lineId, onSuccess }: Options) {
     const notification = useNotification();
     const queryClient = useQueryClient();
 
     const { mutate, isPending } = useMutation({
-        mutationFn: (form: PositionForm) => positionProvider.createPosition({ ...form, line_sku_id: lineSkuId }),
+        mutationFn: (form: PositionForm) => positionProvider.createPosition({ ...form, line_id: lineId }),
         onSuccess: (message) => {
             notification.success(message);
-            invalidatePositionQueries(queryClient, lineSkuId);
+            invalidatePositionQueries(queryClient, lineId);
             onSuccess?.();
         },
         onError: (err) => notification.error(err.message)

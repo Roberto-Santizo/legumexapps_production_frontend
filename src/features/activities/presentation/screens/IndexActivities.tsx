@@ -24,7 +24,7 @@ export function IndexActivities() {
     if (data) return (
         <div className="space-y-5">
             <div className="flex items-center justify-between">
-                <Title title="Actividades" subtitle="Catálogo de actividades que las líneas usan para definir su dotación" />
+                <Title title="Actividades" subtitle="Catálogo de actividades que se habilitan en cada línea" />
                 <div className="flex gap-3">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
                     <Can permission="activities.manage">

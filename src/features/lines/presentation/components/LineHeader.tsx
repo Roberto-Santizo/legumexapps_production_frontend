@@ -13,7 +13,7 @@ export function LineHeader({ line }: Props) {
                 <span className="font-mono text-[12px] font-semibold tracking-wide text-brand">{line.code}</span>
                 <h1 className="truncate text-[22px] font-semibold tracking-tight text-ink">{line.name}</h1>
             </div>
-            <dl className="grid grid-cols-2 border-t border-line text-sm sm:grid-cols-4 lg:border-l lg:border-t-0 [&>div+div]:border-l [&>div+div]:border-line">
+            <dl className="grid grid-cols-2 border-t border-line text-sm sm:grid-cols-3 xl:grid-cols-6 xl:border-l xl:border-t-0 [&>div+div]:border-l [&>div+div]:border-line">
                 <div className="flex flex-col justify-center gap-0.5 px-5 py-3.5">
                     <dt className="text-[11px] text-ink-subtle">Familia de captura</dt>
                     <dd className="font-medium text-ink" title={captureTypeDescriptions[line.capture_type]}>{captureTypeLabels[line.capture_type]}</dd>
@@ -29,6 +29,14 @@ export function LineHeader({ line }: Props) {
                 <div className="flex flex-col justify-center gap-0.5 px-5 py-3.5">
                     <dt className="text-[11px] text-ink-subtle">Supervisor</dt>
                     <dd className={`font-medium ${line.supervisor_code ? 'font-mono text-ink' : 'text-ink-subtle'}`}>{lineSupervisorLabel(line.supervisor_code)}</dd>
+                </div>
+                <div className="flex flex-col justify-center gap-0.5 px-5 py-3.5">
+                    <dt className="text-[11px] text-ink-subtle">Actividades</dt>
+                    <dd className="font-mono font-medium tabular-nums text-ink">{line.activities}</dd>
+                </div>
+                <div className="flex flex-col justify-center gap-0.5 px-5 py-3.5">
+                    <dt className="text-[11px] text-ink-subtle">Posiciones</dt>
+                    <dd className="font-mono font-medium tabular-nums text-ink">{line.positions}</dd>
                 </div>
             </dl>
         </header>

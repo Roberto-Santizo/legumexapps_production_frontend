@@ -27,6 +27,7 @@ export const searchLineNameOptions = async (name: string): Promise<Option[]> => 
 }
 
 export * from './lineSectionTabs';
+export * from './lineQueries';
 export * from './lineShift';
 export * from './lineWildcard';
 export * from './lineSupervisor';

@@ -1,6 +1,6 @@
 import { ActionsMenu, StatusTag, Td, Tr, usePermissions } from "@/features/shared/shared";
-import { formatAcceptedPercentage, paymentMethodLabel, PerformanceStaffingCell, type Performance } from "@/features/performances/performances";
-import { EditIcon, SlidersHorizontalIcon, TrashIcon } from "lucide-react";
+import { formatAcceptedPercentage, paymentMethodLabel, type Performance } from "@/features/performances/performances";
+import { EditIcon, EyeIcon, TrashIcon } from "lucide-react";
 
 type Props = {
     performance: Performance;
@@ -26,12 +26,11 @@ export function PerformanceTableRow({ performance, hideLine = false, onShow, onE
             <Td className="font-mono tabular-nums">{performance.lbs_performance}</Td>
             <Td className="font-mono tabular-nums">{formatAcceptedPercentage(performance.accepted_percentage)}</Td>
             <Td>{paymentMethodLabel(performance.payment_method)}</Td>
-            <Td><PerformanceStaffingCell performance={performance} /></Td>
             <Td><StatusTag onClick={canManage ? onToggleStatus : undefined} flag={performance.status} /></Td>
             <Td className="flex gap-3">
                 <ActionsMenu
                     items={[
-                        { label: "Configurar", icon: <SlidersHorizontalIcon />, onClick: onShow },
+                        { label: "Ver Detalles", icon: <EyeIcon />, onClick: onShow },
                         { label: "Editar", permission: "performances.manage", icon: <EditIcon />, onClick: onEdit },
                         { label: "Eliminar", permission: "performances.manage", icon: <TrashIcon />, onClick: onDelete, danger: true },
                     ]}

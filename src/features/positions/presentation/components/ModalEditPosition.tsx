@@ -6,12 +6,13 @@ import { useForm } from "react-hook-form";
 type Props = {
     id: string;
     close: () => void;
-    lineSkuId: number;
+    lineId: number;
+    lineCode: string;
 }
 
-export function ModalEditPosition({ id, close, lineSkuId }: Props) {
+export function ModalEditPosition({ id, close, lineId, lineCode }: Props) {
     const { data, isLoading, isError, error } = usePositionById(id);
-    const { updatePosition, isUpdating } = useUpdatePosition({ lineSkuId, onSuccess: close });
+    const { updatePosition, isUpdating } = useUpdatePosition({ lineId, onSuccess: close });
 
     const {
         handleSubmit,
@@ -35,7 +36,7 @@ export function ModalEditPosition({ id, close, lineSkuId }: Props) {
 
             {data && (
                 <CustomForm onSubmit={handleSubmit(onSubmit)} className="border-none p-0 shadow-none">
-                    <PositionFormComponent register={register} errors={errors} control={control} lineSkuId={lineSkuId} />
+                    <PositionFormComponent register={register} errors={errors} control={control} lineCode={lineCode} />
                     <CustomFilledButton type="submit" label="Guardar cambios" disabled={isUpdating} fullWitdh />
                 </CustomForm>
             )}

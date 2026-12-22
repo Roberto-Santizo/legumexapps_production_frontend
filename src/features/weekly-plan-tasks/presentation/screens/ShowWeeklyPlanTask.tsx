@@ -37,7 +37,7 @@ export function ShowWeeklyPlanTask() {
                     <WeeklyPlanTaskProductionProgress task={data} captureType={captureType} />
                     {captureType === 'product' && <WeeklyPlanTaskGrnRecordsPanel weeklyPlanTaskId={id!} />}
                     <WeeklyPlanTaskCaptureRecordsPanel task={data} captureType={captureType} isLoading={line.isLoading} />
-                    <WeeklyPlanTaskEmployeesRoster taskId={id!} lineSkuId={data.line_sku_id} editable={false} />
+                    <WeeklyPlanTaskEmployeesRoster taskId={id!} lineCode={data.line_code} editable={false} />
                     <WeeklyPlanTaskTimeoutsPanel weeklyPlanTaskId={id!} editable={data.status === 4 && hasPermission('weekly-plan-tasks.execute')} />
                     <WeeklyPlanTaskObservationsPanel weeklyPlanTaskId={id!} />
                 </div>

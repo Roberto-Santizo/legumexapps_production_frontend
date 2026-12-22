@@ -16,7 +16,7 @@ export function UnavailableEmployeesAlert({ employees }: Props) {
                 </p>
 
                 <p className="mt-1 pl-6 text-sm text-amber-700">
-                    No aparecen entre los candidatos de la línea ni entre los reemplazos. Revisa sus lugares antes de confirmar.
+                    No aparecen entre los candidatos de la línea ni entre los reemplazos. Cubre sus actividades antes de confirmar.
                 </p>
 
                 <ul className="mt-2 grid gap-x-6 gap-y-1 pl-6 text-sm text-amber-800 sm:grid-cols-2">

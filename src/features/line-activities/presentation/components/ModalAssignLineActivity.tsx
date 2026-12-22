@@ -8,14 +8,13 @@ import { Link } from "react-router-dom";
 type Props = {
     open: boolean;
     close: () => void;
-    lineSkuId: number;
+    lineCode: string;
     assigned: LineActivity[];
 }
 
-export function ModalAssignLineActivity({ open, close, lineSkuId, assigned }: Props) {
+export function ModalAssignLineActivity({ open, close, lineCode, assigned }: Props) {
     const {
         handleSubmit,
-        register,
         control,
         reset,
         formState: { errors }
@@ -26,7 +25,7 @@ export function ModalAssignLineActivity({ open, close, lineSkuId, assigned }: Pr
         close();
     };
 
-    const { assignActivity, isAssigning } = useAssignLineActivity({ lineSkuId, onSuccess: handleClose });
+    const { assignActivity, isAssigning } = useAssignLineActivity({ lineCode, onSuccess: handleClose });
 
     const { hasPermission } = usePermissions();
     const canListActivities = hasPermission('activities.view');
@@ -52,7 +51,7 @@ export function ModalAssignLineActivity({ open, close, lineSkuId, assigned }: Pr
 
             {data && options.length === 0 && (
                 <div className="rounded-xl border border-dashed border-line-strong px-5 py-8 text-center">
-                    <p className="text-sm text-ink-muted">Todas las actividades del catálogo ya están asignadas a este SKU.</p>
+                    <p className="text-sm text-ink-muted">Todas las actividades del catálogo ya están asignadas a esta línea.</p>
                     <Link to="/actividades/crear" className="mt-3 inline-block text-sm font-semibold text-ink underline underline-offset-4 hover:text-ink-muted">
                         Crear actividad
                     </Link>
@@ -61,7 +60,7 @@ export function ModalAssignLineActivity({ open, close, lineSkuId, assigned }: Pr
 
             {data && options.length > 0 && (
                 <CustomForm onSubmit={handleSubmit(onSubmit)} className="border-none p-0 shadow-none">
-                    <AssignLineActivityFormComponent register={register} control={control} errors={errors} options={options} />
+                    <AssignLineActivityFormComponent control={control} errors={errors} options={options} />
                     <CustomFilledButton type="submit" label="Asignar" disabled={isAssigning} fullWitdh />
                 </CustomForm>
             )}
