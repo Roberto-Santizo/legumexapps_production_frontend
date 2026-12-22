@@ -16,8 +16,8 @@ export function LinePerformancesHeader({ count, onAdd }: Props) {
                     <h3 className="text-sm font-semibold text-ink">Configuraciones</h3>
                     <p className="mt-0.5 text-xs text-ink-muted">
                         {count > 0
-                            ? `${configurationsCountLabel(count)} · abre uno para definir sus actividades y posiciones`
-                            : 'SKUs que produce la línea, con su rendimiento y dotación de personal'}
+                            ? configurationsCountLabel(count)
+                            : 'SKUs que produce la línea, con su rendimiento'}
                     </p>
                 </div>
             </div>

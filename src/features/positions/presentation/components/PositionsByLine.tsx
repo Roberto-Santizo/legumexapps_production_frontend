@@ -1,22 +1,21 @@
 import { BulkUploadModal } from "@/features/shared/shared";
-import { countActivePositions, invalidatePositionQueries, ModalCreatePosition, ModalEditPosition, ModalShowPosition, positionBulkUploadColumns, positionBulkUploadNote, positionProvider, PositionsEmptyState, PositionsHeader, PositionsTable, useDeletePosition, usePositionModals, usePositionsByLineSku } from "@/features/positions/positions";
+import { countActivePositions, invalidatePositionQueries, ModalCreatePosition, ModalEditPosition, ModalShowPosition, positionBulkUploadColumns, positionBulkUploadNote, positionProvider, PositionsEmptyState, PositionsHeader, PositionsTable, useDeletePosition, usePositionModals, usePositionsByLine } from "@/features/positions/positions";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 type Props = {
-    lineSkuId: number;
-    sku: string;
-    line: string;
+    lineId: number;
+    lineCode: string;
 }
 
-export function PositionsByLineSku({ lineSkuId, sku, line }: Props) {
+export function PositionsByLine({ lineId, lineCode }: Props) {
     const queryClient = useQueryClient();
     const [create, setCreate] = useState(false);
     const [bulkUpload, setBulkUpload] = useState(false);
 
     const { showId, editId, openShow, openEdit, close } = usePositionModals();
-    const { data, isLoading, isError, error } = usePositionsByLineSku(lineSkuId);
-    const { handleDeletePosition, isDeleting } = useDeletePosition({ lineSkuId, onSuccess: close });
+    const { data, isLoading, isError, error } = usePositionsByLine(lineId);
+    const { handleDeletePosition, isDeleting } = useDeletePosition({ lineId, onSuccess: close });
 
     const positions = data?.data ?? [];
 
@@ -52,11 +51,11 @@ export function PositionsByLineSku({ lineSkuId, sku, line }: Props) {
                 <PositionsTable positions={positions} onShow={openShow} onEdit={openEdit} onRemove={handleDeletePosition} />
             )}
 
-            <ModalCreatePosition open={create} close={() => setCreate(false)} lineSkuId={lineSkuId} />
+            <ModalCreatePosition open={create} close={() => setCreate(false)} lineId={lineId} lineCode={lineCode} />
 
             <ModalShowPosition id={showId} close={close} onEdit={openEdit} onRemove={handleDeletePosition} busy={isDeleting} />
 
-            <ModalEditPosition id={editId} close={close} lineSkuId={lineSkuId} />
+            <ModalEditPosition id={editId} close={close} lineId={lineId} lineCode={lineCode} />
 
             <BulkUploadModal
                 modal={bulkUpload}
@@ -65,8 +64,8 @@ export function PositionsByLineSku({ lineSkuId, sku, line }: Props) {
                 templateName="posiciones"
                 columns={positionBulkUploadColumns}
                 upload={(file) => positionProvider.uploadFile(file)}
-                onSuccess={() => invalidatePositionQueries(queryClient, lineSkuId)}
-                note={positionBulkUploadNote(line, sku)}
+                onSuccess={() => invalidatePositionQueries(queryClient, lineId)}
+                note={positionBulkUploadNote(lineCode)}
             />
         </section>
     )

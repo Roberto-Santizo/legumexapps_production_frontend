@@ -1,20 +1,16 @@
 import { LineActivitiesDatasourceImpl, LineActivitiesRepositoryImpl } from "@/features/line-activities/infrastructure/infrastructure";
 import api from "@/config/http/axios";
-import type { AssignLineActivityPayload, LineActivitiesRepository, LineActivity, UpdateLineActivityPayload } from "@/features/line-activities/line-activities";
+import type { AssignLineActivityForm, LineActivitiesRepository, LineActivity } from "@/features/line-activities/line-activities";
 
 export class LineActivitiesProvider {
     constructor(private repository: LineActivitiesRepository) { }
 
-    getLineActivities(lineSkuId: number): Promise<LineActivity[]> {
-        return this.repository.getLineActivities(lineSkuId);
+    getLineActivities(lineCode: string): Promise<LineActivity[]> {
+        return this.repository.getLineActivities(lineCode);
     }
 
-    assignLineActivity(lineSkuId: number, payload: AssignLineActivityPayload): Promise<string> {
-        return this.repository.assignLineActivity(lineSkuId, payload);
-    }
-
-    updateLineActivityById(id: string, payload: UpdateLineActivityPayload): Promise<string> {
-        return this.repository.updateLineActivityById(id, payload);
+    assignLineActivity(lineCode: string, payload: AssignLineActivityForm): Promise<string> {
+        return this.repository.assignLineActivity(lineCode, payload);
     }
 
     deleteLineActivityById(id: string): Promise<string> {

@@ -30,7 +30,7 @@ export function BoardSelectionHint({ cards, isDragging, onCancel }: Props) {
                                 {single
                                     ? <>Moviendo a <span className="font-semibold">{first.name}</span>.</>
                                     : <span className="font-semibold">{formatSelectionCount(cards.length)}.</span>}
-                                {' '}Toca un lugar libre o arrastra cualquiera de las tarjetas.
+                                {' '}Pulsa «Colocar aquí» en una actividad o arrastra cualquiera de las tarjetas.
                             </span>
                         </p>
 

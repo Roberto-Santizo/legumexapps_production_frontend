@@ -13,11 +13,5 @@ export const availableActivityOptions = (catalog: Activity[], assigned: LineActi
         label: `${activity.name} · ${activity.unit}`
     }));
 
-export const totalHeadcount = (assigned: LineActivity[]): number =>
-    assigned.reduce((sum, item) => sum + item.quantity, 0);
-
-export const headcountShare = (quantity: number, total: number): number =>
-    total > 0 ? (quantity / total) * 100 : 0;
-
-export const peopleLabel = (count: number): string =>
-    `${count} ${count === 1 ? 'persona' : 'personas'}`;
+export const lineActivitiesCountLabel = (count: number): string =>
+    `${count} ${count === 1 ? 'actividad habilitada' : 'actividades habilitadas'}`;

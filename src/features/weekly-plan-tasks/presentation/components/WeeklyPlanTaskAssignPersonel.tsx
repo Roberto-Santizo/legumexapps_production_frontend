@@ -37,8 +37,8 @@ export function WeeklyPlanTaskAssignPersonel() {
             {mode === 'confirm' && showCandidates && canExecute && <ConfirmByPositionPanel taskId={id!} />}
 
             {mode === 'confirm'
-              ? <WeeklyPlanTaskEmployeesConfirm taskId={id!} lineSkuId={data.line_sku_id} showCandidates={showCandidates} allowUnassigned={isWildcard} />
-              : <WeeklyPlanTaskEmployeesRoster taskId={id!} lineSkuId={data.line_sku_id} editable={mode === 'edit' && canExecute} />}
+              ? <WeeklyPlanTaskEmployeesConfirm taskId={id!} lineCode={data.line_code} showCandidates={showCandidates} allowUnassigned={isWildcard} />
+              : <WeeklyPlanTaskEmployeesRoster taskId={id!} lineCode={data.line_code} editable={mode === 'edit' && canExecute} />}
           </FadeSwitch>
         </div>
       </MotionConfig>

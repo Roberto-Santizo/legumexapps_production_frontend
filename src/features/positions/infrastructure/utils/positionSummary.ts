@@ -8,11 +8,10 @@ export const positionsSummaryLabel = (count: number, active: number): string =>
     `${count} ${count === 1 ? 'posición' : 'posiciones'} · ${active} ${active === 1 ? 'activa' : 'activas'}`;
 
 export const positionBulkUploadColumns: BulkUploadColumn[] = [
-    { header: "Código", description: "Código del puesto, único dentro del SKU de la línea" },
-    { header: "Actividad", description: "Nombre de una actividad del catálogo asignada al SKU" },
+    { header: "Código", description: "Código del puesto, único en todo el catálogo de posiciones" },
+    { header: "Actividad", description: "Nombre de una actividad asignada a la línea" },
     { header: "Línea", description: "Código de una línea existente" },
-    { header: "SKU", description: "Código de un SKU configurado en la línea" },
 ];
 
-export const positionBulkUploadNote = (line: string, sku: string): string =>
-    `Usa el código de la línea ${line} en la columna Línea y ${sku} en la columna SKU. Las actividades deben estar asignadas al SKU antes de cargar las posiciones.`;
+export const positionBulkUploadNote = (lineCode: string): string =>
+    `Usa el código ${lineCode} en la columna Línea para cargar posiciones en esta línea. Las actividades deben estar asignadas a la línea antes de cargar las posiciones.`;

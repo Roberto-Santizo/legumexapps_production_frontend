@@ -11,7 +11,7 @@ export function LinePerformancesEmptyState({ onAdd }: Props) {
             <PackagePlusIcon className="size-6 text-ink-subtle" />
             <div>
                 <p className="text-sm font-medium text-ink">La línea no tiene SKUs configurados</p>
-                <p className="mt-1 text-sm text-ink-muted">Agrega un SKU con su rendimiento para definir sus actividades y posiciones.</p>
+                <p className="mt-1 text-sm text-ink-muted">Agrega un SKU con su rendimiento para poder planificarlo en esta línea.</p>
             </div>
             <Can permission="performances.manage">
                 <CustomFilledButton label="Agregar SKU" type="button" onClick={onAdd} />

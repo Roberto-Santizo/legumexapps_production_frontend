@@ -1,13 +1,13 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { invalidatePerformanceQueries } from "@/features/performances/performances";
+import { invalidateLineQueries } from "@/features/lines/lines";
 
-export const positionsByLineSkuQueryKey = (lineSkuId: number) => ['getPositionsByLineSku', lineSkuId];
+export const positionsByLineQueryKey = (lineId: number) => ['getPositionsByLine', lineId];
 
 export const positionByIdQueryKey = (id: string) => ['getPositionById', id];
 
-export function invalidatePositionQueries(queryClient: QueryClient, lineSkuId: number) {
-    queryClient.invalidateQueries({ queryKey: positionsByLineSkuQueryKey(lineSkuId) });
+export function invalidatePositionQueries(queryClient: QueryClient, lineId: number) {
+    queryClient.invalidateQueries({ queryKey: positionsByLineQueryKey(lineId) });
     queryClient.invalidateQueries({ queryKey: ['getPositionById'] });
     queryClient.invalidateQueries({ queryKey: ['getPositions'] });
-    invalidatePerformanceQueries(queryClient);
+    invalidateLineQueries(queryClient);
 }

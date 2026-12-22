@@ -31,7 +31,7 @@ export function CreateActivity() {
 
     return (
         <div className="space-y-5">
-            <Title title="Crear Actividad" subtitle="Registra una actividad para usarla en la dotación de las líneas" />
+            <Title title="Crear Actividad" subtitle="Registra una actividad para habilitarla en las líneas" />
 
             <CustomForm onSubmit={handleSubmit(onSubmit)}>
                 <ActivityFormComponent register={register} errors={errors} />

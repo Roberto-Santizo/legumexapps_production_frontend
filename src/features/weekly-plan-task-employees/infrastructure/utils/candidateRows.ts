@@ -1,4 +1,4 @@
-import { findEmployeeById, getOverbookedSlots, type ActivitySlot, type AddedEmployee, type AdditionRow, type CandidateRow, type CandidateRowChange, type ConfirmedWeeklyPlanTaskEmployee, type ConfirmSummary, type ConfirmWeeklyPlanTaskEmployeesForm, type WeeklyPlanEmployee } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
+import { findEmployeeById, type ActivitySlot, type AddedEmployee, type AdditionRow, type CandidateRow, type CandidateRowChange, type ConfirmedWeeklyPlanTaskEmployee, type ConfirmSummary, type ConfirmWeeklyPlanTaskEmployeesForm, type WeeklyPlanEmployee } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
 
 const KEEP_CHANGE: CandidateRowChange = { action: 'keep' };
 
@@ -12,7 +12,7 @@ export const toConfirmedEmployee = (employee: WeeklyPlanEmployee, lineActivityId
     code: employee.code,
     name: employee.name,
     position,
-    line_sku_activity_id: lineActivityId,
+    line_activity_id: lineActivityId,
 });
 
 const resolveLineActivityId = (lineActivityId: number | undefined, allowUnassigned: boolean): number | null | undefined =>
@@ -74,7 +74,6 @@ export const getConfirmBlockReason = (summary: ConfirmSummary, slots: ActivitySl
     if (slots.length === 0) return 'La línea no tiene actividades configuradas';
     if (summary.pendingReplacements > 0) return 'Elige quién entra en cada reemplazo pendiente';
     if (!allowUnassigned && summary.pendingActivities > 0) return `Asigna una actividad a cada empleado (${summary.pendingActivities} sin actividad)`;
-    if (getOverbookedSlots(slots).length > 0) return 'Hay actividades con más personas que lugares';
     if (summary.finalCount === 0) return 'La tarea debe quedar con al menos un empleado';
 
     return null;

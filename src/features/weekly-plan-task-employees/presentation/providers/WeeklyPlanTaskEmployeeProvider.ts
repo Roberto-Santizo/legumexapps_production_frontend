@@ -13,8 +13,8 @@ export class WeeklyPlanTaskEmployeeProvider {
         return this.repository.getEmployeesByTaskId(taskId);
     }
 
-    getLastEmployeesConfigurationByLineSkuId(lineSkuId: number): Promise<PreviousEmployeesConfiguration> {
-        return this.repository.getLastEmployeesConfigurationByLineSkuId(lineSkuId);
+    getLastEmployeesConfigurationByLineCode(lineCode: string): Promise<PreviousEmployeesConfiguration> {
+        return this.repository.getLastEmployeesConfigurationByLineCode(lineCode);
     }
 
     confirmEmployeesByTaskId(taskId: string, payload: ConfirmWeeklyPlanTaskEmployeesForm): Promise<string> {

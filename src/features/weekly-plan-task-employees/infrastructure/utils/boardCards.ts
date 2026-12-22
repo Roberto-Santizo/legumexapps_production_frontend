@@ -76,7 +76,7 @@ export const buildRosterBoardCards = (assignments: WeeklyPlanTaskEmployee[], pen
         name: assignment.name,
         code: assignment.code,
         position: assignment.position,
-        activityId: findPendingMove(pendingMoves, assignment.id)?.lineActivityId ?? assignment.line_sku_activity_id ?? undefined,
+        activityId: findPendingMove(pendingMoves, assignment.id)?.lineActivityId ?? assignment.line_activity_id ?? undefined,
         tag: toPositionTag(assignment),
     }));
 
@@ -98,14 +98,8 @@ export const countIncoming = (cards: BoardCard[], target: BoardTarget): number =
 export const areAllAt = (cards: BoardCard[], target: BoardTarget): boolean =>
     cards.length > 0 && countIncoming(cards, target) === 0;
 
-export const canDropOnSlot = (slot: ActivitySlot, cards: BoardCard[]): boolean => {
-    const incoming = countIncoming(cards, slot.id);
-
-    return incoming > 0 && incoming <= slot.remaining;
-};
-
-export const getMissingPlaces = (slot: ActivitySlot, cards: BoardCard[]): number =>
-    Math.max(countIncoming(cards, slot.id) - Math.max(slot.remaining, 0), 0);
+export const canDropOnSlot = (slot: ActivitySlot, cards: BoardCard[]): boolean =>
+    countIncoming(cards, slot.id) > 0;
 
 export const canDropOnPool = (allowUnassign: boolean, cards: BoardCard[]): boolean =>
     allowUnassign && countIncoming(cards, null) > 0;
@@ -126,11 +120,10 @@ export const getZoneTone = (hasActive: boolean, canDrop: boolean, isOver: boolea
     return isOver ? 'over' : 'eligible';
 };
 
-export const formatOccupancy = (cards: BoardCard[], slots: ActivitySlot[]): string => {
+export const formatPlacedCount = (cards: BoardCard[]): string => {
     const placed = cards.filter((card) => card.activityId !== undefined).length;
-    const capacity = slots.reduce((sum, slot) => sum + slot.quantity, 0);
 
-    return `${placed} de ${capacity} lugares ocupados`;
+    return `${placed} de ${cards.length} con actividad`;
 };
 
 const normalizeSearch = (value: string): string =>
@@ -147,6 +140,3 @@ export const filterBoardCards = (cards: BoardCard[], query: string): BoardCard[]
 
 export const formatBulkActivityMessage = (messages: string[]): string =>
     messages.length === 1 ? messages[0] : `Se cambió la actividad de ${messages.length} empleados`;
-
-export const formatMissingPlaces = (missing: number): string =>
-    `Faltan ${missing} ${missing === 1 ? 'lugar' : 'lugares'}`;

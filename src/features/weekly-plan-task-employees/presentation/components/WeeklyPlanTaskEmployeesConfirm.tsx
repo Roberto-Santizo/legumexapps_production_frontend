@@ -1,16 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNotification } from "@/features/shared/shared";
 import { biometricQueryProvider } from "@/features/biometric-queries/biometric-queries";
-import { ActivityCapacityAlert, buildActivitySlots, buildConfirmBoardCards, buildConfirmBody, ConfirmSummaryBubble, getCardOwnerId, getConfirmBlockReason, getConfirmQuestion, getConfirmSummary, getPreviousConfigurationQuestion, getRemovedCandidates, getSelectedActivityIds, getSlotsCapacity, getTakenEmployeeIds, LoadPreviousConfigurationPanel, RemovedCandidatesList, REPLACEMENT_LINE_CODE, StaffActivityBoard, taskAvailableEmployeesQueryKey, TaskEmployeeErrorList, toEmployeeOptions, useCandidateRows, useConfirmTaskEmployees, useLoadPreviousConfiguration, useTaskLineActivities, weeklyPlanTaskEmployeeProvider, type BoardCardActions } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
+import { buildActivitySlots, buildConfirmBoardCards, buildConfirmBody, ConfirmSummaryBubble, getCardOwnerId, getConfirmBlockReason, getConfirmQuestion, getConfirmSummary, getPreviousConfigurationQuestion, getRemovedCandidates, getSelectedActivityIds, getTakenEmployeeIds, LoadPreviousConfigurationPanel, RemovedCandidatesList, REPLACEMENT_LINE_CODE, StaffActivityBoard, taskAvailableEmployeesQueryKey, TaskEmployeeErrorList, toEmployeeOptions, useCandidateRows, useConfirmTaskEmployees, useLoadPreviousConfiguration, useTaskLineActivities, weeklyPlanTaskEmployeeProvider, type BoardCardActions } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
 
 type Props = {
     taskId: string;
-    lineSkuId: number;
+    lineCode: string;
     showCandidates: boolean;
     allowUnassigned?: boolean;
 }
 
-export function WeeklyPlanTaskEmployeesConfirm({ taskId, lineSkuId, showCandidates, allowUnassigned = false }: Props) {
+export function WeeklyPlanTaskEmployeesConfirm({ taskId, lineCode, showCandidates, allowUnassigned = false }: Props) {
     const notification = useNotification();
 
     const candidatesQuery = useQuery({
@@ -26,7 +26,7 @@ export function WeeklyPlanTaskEmployeesConfirm({ taskId, lineSkuId, showCandidat
         retry: false
     });
 
-    const activitiesQuery = useTaskLineActivities(lineSkuId);
+    const activitiesQuery = useTaskLineActivities(lineCode);
     const { confirm, isPending, errors, clearErrors } = useConfirmTaskEmployees(taskId);
 
     const replacementEmployees = replacementEmployeesQuery.data ?? [];
@@ -42,7 +42,7 @@ export function WeeklyPlanTaskEmployeesConfirm({ taskId, lineSkuId, showCandidat
     const canLoadPrevious = replacementEmployeesQuery.isSuccess && activitiesQuery.isSuccess && (!showCandidates || candidatesQuery.isSuccess);
 
     const previousConfiguration = useLoadPreviousConfiguration({
-        lineSkuId,
+        lineCode,
         sources: { candidates, replacementEmployees, activityIds: activities.map((activity) => activity.id) },
         onLoad: (distribution) => {
             clearErrors();
@@ -86,8 +86,6 @@ export function WeeklyPlanTaskEmployeesConfirm({ taskId, lineSkuId, showCandidat
             />
 
             <TaskEmployeeErrorList title="No se pudo confirmar el personal" errors={errors} />
-
-            {showCandidates && <ActivityCapacityAlert capacity={getSlotsCapacity(slots)} candidates={rows.length} />}
 
             <StaffActivityBoard
                 slots={slots}

@@ -1,6 +1,6 @@
 import type { KeyboardEvent, ReactNode } from "react";
 import { FadeSwitch } from "@/features/shared/shared";
-import { ActivityStation, BoardSelectionHint, formatOccupancy, getBoardView, getCardsAt, StaffListEmpty, StaffListError, StaffListLoading, UnassignedPool, useActivityBoard, type ActivitySlot, type BoardCard, type BoardCardActions, type BoardTarget, type StationAddConfig } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
+import { ActivityStation, BoardSelectionHint, formatPlacedCount, getBoardView, getCardsAt, StaffListEmpty, StaffListError, StaffListLoading, UnassignedPool, useActivityBoard, type ActivitySlot, type BoardCard, type BoardCardActions, type BoardTarget, type StationAddConfig } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
 
 type Props = {
     slots: ActivitySlot[];
@@ -39,7 +39,7 @@ export function StaffActivityBoard({ slots, cards, isLoading, errorMessage, desc
                     <p className="mt-0.5 text-xs text-ink-muted">{description}</p>
                 </div>
 
-                {ready && slots.length > 0 && <span className="font-mono text-xs text-ink-subtle">{formatOccupancy(cards, slots)}</span>}
+                {ready && slots.length > 0 && <span className="font-mono text-xs text-ink-subtle">{formatPlacedCount(cards)}</span>}
             </div>
 
             <BoardSelectionHint cards={board.selectedCards} isDragging={board.isDragging} onCancel={board.clear} />
@@ -56,7 +56,7 @@ export function StaffActivityBoard({ slots, cards, isLoading, errorMessage, desc
                     <div className="rounded-xl border border-line bg-surface">
                         <StaffListEmpty
                             title="La línea no tiene actividades"
-                            description="Configura las actividades y sus lugares en el detalle de la línea para poder asignar personal."
+                            description="Asigna sus actividades en el detalle de la línea para poder asignar personal."
                         />
                     </div>
                 )}

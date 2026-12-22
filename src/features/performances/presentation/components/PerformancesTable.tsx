@@ -19,7 +19,6 @@ export function PerformancesTable({ performances, hideLine = false, onShow, onEd
                 <Th text="Libras de Rendimiento" />
                 <Th text="Porcentaje Aceptado" />
                 <Th text="Método de Pago" />
-                <Th text="Posiciones / Cupo" />
                 <Th text="Estado" />
                 <Th text="Acciones" />
             </Thead>

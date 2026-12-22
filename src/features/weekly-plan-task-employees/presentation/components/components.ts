@@ -1,7 +1,6 @@
 export * from './EmployeeSelect';
 export * from './EmployeeIdentity';
 export * from './TaskEmployeeErrorList';
-export * from './ActivityCapacityAlert';
 export * from './MissingActivitiesAlert';
 export * from './StaffListStates';
 export * from './WeeklyPlanTaskStaffHeader';
@@ -12,7 +11,6 @@ export * from './BoardCardList';
 export * from './BoardDropZone';
 export * from './EmptyPlace';
 export * from './ActivityStation';
-export * from './SlotMeter';
 export * from './StationPlaceButton';
 export * from './UnassignedPool';
 export * from './BoardSelectionHint';

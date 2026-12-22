@@ -20,9 +20,8 @@ export const searchPerformanceOptions = async (sku: string): Promise<Option[]> =
     return peformancesOptions(data);
 }
 
-export * from './performanceCoverage';
 export * from './performanceQueries';
 export * from './performanceLabels';
 export * from './performanceMappers';
 export * from './performanceNavigation';
-export * from './performanceSectionTabs';
+

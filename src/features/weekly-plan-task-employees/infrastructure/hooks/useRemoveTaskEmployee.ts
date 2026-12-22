@@ -21,7 +21,7 @@ export function useRemoveTaskEmployee(taskId: string) {
     const handleRemove = (assignment: WeeklyPlanTaskEmployee) => notification.question(
         `¿Desea retirar a ${assignment.name} de la tarea?`,
         'Retirar',
-        'Su lugar en la actividad queda libre y la asignación pasa al historial de la tarea',
+        'La asignación pasa al historial de la tarea',
         () => mutate(assignment.id)
     );
 
