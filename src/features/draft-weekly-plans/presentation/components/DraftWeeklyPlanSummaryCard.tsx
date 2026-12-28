@@ -1,5 +1,6 @@
 import { CheckCircle2 } from "lucide-react";
-import { DraftPlanStatusTag, WeekDaysStrip, type DraftPlanSummaryItem, type DraftWeeklyPlan } from "@/features/draft-weekly-plans/draft-weekly-plans";
+import { Can } from "@/features/shared/shared";
+import { DraftPlanStatusTag, ExportDraftWeeklyPlanTasksButton, WeekDaysStrip, type DraftPlanSummaryItem, type DraftWeeklyPlan } from "@/features/draft-weekly-plans/draft-weekly-plans";
 
 type Props = {
     plan: DraftWeeklyPlan;
@@ -54,6 +55,10 @@ export function DraftWeeklyPlanSummaryCard({ plan, weekDates, today, firstDay, l
                         {isPending ? 'Confirmando…' : 'Confirmar plan'}
                     </button>
                 )}
+
+                <Can permission="draft-weekly-plans.view">
+                    <ExportDraftWeeklyPlanTasksButton plan={plan} />
+                </Can>
             </div>
         </aside>
     )

@@ -1,5 +1,5 @@
 import type { DraftWeeklyPlan, DraftWeeklyPlanForm, PaginatedDraftWeeklyPlans, DraftWeeklyPlanFilters } from "@/features/draft-weekly-plans/draft-weekly-plans";
-import type { BarChartDatum } from "@/features/shared/shared";
+import type { BarChartDatum, ExportedFile } from "@/features/shared/shared";
 
 export abstract class DraftWeeklyPlanRepository {
     abstract createDraftWeeklyPlan(payload: DraftWeeklyPlanForm): Promise<string>;
@@ -8,6 +8,7 @@ export abstract class DraftWeeklyPlanRepository {
     abstract updateDraftWeeklyPlanById(id: string, payload: DraftWeeklyPlanForm): Promise<string>;
     abstract deleteDraftWeeklyPlanById(id: string): Promise<string>;
     abstract confirmDraftWeeklyPlan(id: string): Promise<string>;
+    abstract exportDraftWeeklyPlanTasks(id: string): Promise<ExportedFile>;
 
     abstract getHoursPerLineByDraftWeeklyPlanId(id: string): Promise<BarChartDatum[]>;
     abstract getPackingMaterialNecessityById(id: string): Promise<BarChartDatum[]>;
