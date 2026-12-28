@@ -11,7 +11,7 @@ export const PackingMaterialTransactionSchema = z.object({
     type: z.number(),
     user_id: z.number(),
     user_name: z.string(),
-    weekly_plan_task_id: z.number()
+    weekly_plan_task_id: z.number().nullable()
 });
 
 export const PaginatedPackingMaterialTransactionsSchema = ApiPaginatedResponseSchema.extend({
