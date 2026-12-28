@@ -1,8 +1,8 @@
 import { useState, type DragEvent, type KeyboardEvent } from "react";
 import { motion } from "framer-motion";
 import { CheckIcon, GripVerticalIcon, LoaderCircleIcon } from "lucide-react";
-import { Collapse, EmployeePhoto } from "@/features/shared/shared";
-import { BoardCardActionsBar, BoardCardReplaceField, CARD_LAYOUT_TRANSITION, formatPosition, getCardOpacity, type BoardCard, type BoardCardActions } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
+import { Collapse } from "@/features/shared/shared";
+import { BoardCardActionsBar, BoardCardMissingPunch, BoardCardPhoto, BoardCardReplaceField, CARD_LAYOUT_TRANSITION, formatPosition, getBoardCardLabel, getCardOpacity, type BoardCard, type BoardCardActions } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
 
 type Props = {
     card: BoardCard;
@@ -48,7 +48,7 @@ export function BoardEmployeeCard({ card, selected, readonly, pending, actions, 
                     role={interactive ? 'button' : undefined}
                     tabIndex={interactive ? 0 : undefined}
                     aria-pressed={interactive ? selected : undefined}
-                    aria-label={interactive ? `${card.name}. ${selected ? 'Seleccionado' : 'Arrastra o selecciona para mover'}` : undefined}
+                    aria-label={interactive ? getBoardCardLabel(card, selected) : undefined}
                     draggable={interactive}
                     onDragStart={interactive ? onDragStart : undefined}
                     onDragEnd={interactive ? onDragEnd : undefined}
@@ -66,7 +66,7 @@ export function BoardEmployeeCard({ card, selected, readonly, pending, actions, 
 
                     {!interactive && <span className="w-4 shrink-0" aria-hidden="true" />}
 
-                    <EmployeePhoto code={card.code} name={card.name} className="pointer-events-none aspect-[3/4] w-14 shrink-0 rounded-md border border-line" />
+                    <BoardCardPhoto code={card.code} name={card.name} hasTransaction={card.hasTransaction} />
 
                     <span className="min-w-0 flex-1">
                         <span className="line-clamp-2 text-sm font-semibold leading-snug text-ink">{card.name}</span>
@@ -74,6 +74,7 @@ export function BoardEmployeeCard({ card, selected, readonly, pending, actions, 
                             <span className="font-mono text-xs tracking-wide text-ink-muted">{card.code}</span>
                             <span className="rounded border border-line bg-canvas px-1.5 py-px font-mono text-[10.5px] tracking-wide text-ink-muted">{formatPosition(card.position)}</span>
                         </span>
+                        {card.hasTransaction === false && <BoardCardMissingPunch />}
                         {card.tag && <span className="mt-1 block truncate text-xs text-ink-muted">{card.tag}</span>}
                     </span>
 

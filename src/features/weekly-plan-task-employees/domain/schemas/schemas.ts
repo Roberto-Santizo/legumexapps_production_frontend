@@ -5,6 +5,7 @@ export const WeeklyPlanEmployeeSchema = z.object({
     name: z.string(),
     code: z.string(),
     position: z.string(),
+    hasTransaction: z.boolean().optional(),
 });
 
 export const WeeklyPlanTaskEmployeeSchema = z.object({
@@ -17,6 +18,7 @@ export const WeeklyPlanTaskEmployeeSchema = z.object({
     line_activity_id: z.number().nullable(),
     activity: z.string().nullable(),
     unit: z.string().nullable(),
+    hasTransaction: z.boolean().optional(),
 });
 
 export const PreviousEmployeeSchema = z.object({

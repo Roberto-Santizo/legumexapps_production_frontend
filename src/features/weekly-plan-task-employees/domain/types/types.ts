@@ -95,6 +95,7 @@ export type BoardCard = {
     activityId?: number;
     tag?: string;
     replaced?: boolean;
+    hasTransaction?: boolean;
 }
 
 export type StationAddConfig = {

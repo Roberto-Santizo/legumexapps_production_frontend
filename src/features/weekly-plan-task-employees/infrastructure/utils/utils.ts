@@ -8,5 +8,6 @@ export * from './taskEmployeeQueries';
 export * from './boardCards';
 export * from './boardView';
 export * from './boardMotion';
+export * from './boardCardPunch';
 export * from './confirmByPosition';
 export * from './previousConfiguration';
