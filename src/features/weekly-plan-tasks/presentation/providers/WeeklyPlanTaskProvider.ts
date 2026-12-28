@@ -1,5 +1,5 @@
 import type { ExportedFile } from "@/features/shared/shared";
-import { type WeeklyPlanTask, type WeeklyPlanTaskCreateForm, type WeeklyPlanTaskUpdateForm, type WeeklyPlanTaskRepository, type PaginatedWeeklyPlanTasks, type AssignOperationDateForm, type SplitWeeklyPlanTaskForm, type WeeklyPlanTaskFilters, type WeeklyPlanTaskEndPayload, type PackingMaterialReturnForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { type WeeklyPlanTask, type WeeklyPlanTaskCreateForm, type WeeklyPlanTaskUpdateForm, type WeeklyPlanTaskRepository, type PaginatedWeeklyPlanTasks, type AssignOperationDateForm, type SplitWeeklyPlanTaskForm, type WeeklyPlanTaskFilters, type WeeklyPlanTaskEndPayload, type WeeklyPlanTaskStatusForm, type WeeklyPlanTaskStatusResult, type PackingMaterialReturnForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { WeeklyPlanTaskDatasourceImpl, WeeklyPlanTaskRepositoryImpl, } from "@/features/weekly-plan-tasks/infrastructure/infrastructure";
 import api from "@/config/http/axios";
 
@@ -52,6 +52,10 @@ export class WeeklyPlanTaskProvider {
 
     endWeeklyPlanTask(id: string, payload: WeeklyPlanTaskEndPayload) {
         return this.repository.endWeeklyPlanTask(id, payload);
+    }
+
+    updateWeeklyPlanTaskStatus(id: string, payload: WeeklyPlanTaskStatusForm): Promise<WeeklyPlanTaskStatusResult> {
+        return this.repository.updateWeeklyPlanTaskStatus(id, payload);
     }
 
     exportWeeklyPlanTaskTemplate(id: string): Promise<ExportedFile> {

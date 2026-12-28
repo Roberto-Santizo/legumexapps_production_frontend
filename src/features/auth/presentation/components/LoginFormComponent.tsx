@@ -23,7 +23,7 @@ export function LoginFormComponent({ register, errors }: Props) {
             <PasswordFormField<LoginForm>
                 name="password"
                 label="Contraseña"
-                placeholder="Tu contraseña"
+                placeholder="••••••••"
                 errorMessage={errors.password?.message}
                 register={register}
                 validation={{ required: 'La contraseña es requerida' }}

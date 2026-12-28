@@ -40,6 +40,10 @@ export class DraftWeeklyPlanProvider {
     confirmDraftWeeklyPlan(id: string){
         return this.repository.confirmDraftWeeklyPlan(id);
     }
+
+    exportDraftWeeklyPlanTasks(id: string){
+        return this.repository.exportDraftWeeklyPlanTasks(id);
+    }
 }
 
 const datasource = new DraftWeeklyPlanDatasourceImpl(api);

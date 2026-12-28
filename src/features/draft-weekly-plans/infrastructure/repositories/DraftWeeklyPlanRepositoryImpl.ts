@@ -1,11 +1,15 @@
 import type { DraftWeeklyPlan, DraftWeeklyPlanDatasource, DraftWeeklyPlanForm, DraftWeeklyPlanRepository, PaginatedDraftWeeklyPlans, DraftWeeklyPlanFilters } from "@/features/draft-weekly-plans/draft-weekly-plans";
-import type { BarChartDatum } from "@/features/shared/shared";
+import type { BarChartDatum, ExportedFile } from "@/features/shared/shared";
 
 export class DraftWeeklyPlanRepositoryImpl implements DraftWeeklyPlanRepository {
     constructor(private datasource: DraftWeeklyPlanDatasource) { }
 
     confirmDraftWeeklyPlan(id: string): Promise<string> {
         return this.datasource.confirmDraftWeeklyPlan(id);
+    }
+
+    exportDraftWeeklyPlanTasks(id: string): Promise<ExportedFile> {
+        return this.datasource.exportDraftWeeklyPlanTasks(id);
     }
 
     getPackingMaterialNecessityById(id: string): Promise<BarChartDatum[]> {

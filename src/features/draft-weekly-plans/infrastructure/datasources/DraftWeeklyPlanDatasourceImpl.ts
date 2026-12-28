@@ -1,10 +1,27 @@
-import { ApiResponseSchema, BarChartDatumSchema, type BarChartDatum, setQueryParams } from "@/features/shared/shared";
+import { ApiResponseSchema, BarChartDatumSchema, type BarChartDatum, setQueryParams, getFileNameFromDisposition, getBlobErrorMessage, type ExportedFile } from "@/features/shared/shared";
 import { isAxiosError, type AxiosInstance } from "axios";
 import { DraftWeeklyPlanSchema, PaginatedDraftWeeklyPlansSchema, type DraftWeeklyPlan, type DraftWeeklyPlanDatasource, type DraftWeeklyPlanForm, type PaginatedDraftWeeklyPlans, type DraftWeeklyPlanFilters } from "@/features/draft-weekly-plans/draft-weekly-plans";
 import { z } from "zod";
 
 export class DraftWeeklyPlanDatasourceImpl implements DraftWeeklyPlanDatasource {
     constructor(private api: AxiosInstance, private url = '/draft-weekly-plans') { }
+
+    async exportDraftWeeklyPlanTasks(id: string): Promise<ExportedFile> {
+        try {
+            const url = `${this.url}/${id}/exportTasks`;
+            const { data, headers } = await this.api.get<Blob>(url, { responseType: 'blob' });
+
+            if (data instanceof Blob) {
+                return { blob: data, fileName: getFileNameFromDisposition(headers['content-disposition']) };
+            }
+
+            throw new Error("Información no válida");
+        } catch (error) {
+            if (isAxiosError(error)) throw new Error(await getBlobErrorMessage(error.response?.data) ?? "No se pudo exportar el plan borrador", { cause: error });
+
+            throw new Error("Error no controlado", { cause: error });
+        }
+    }
 
     async confirmDraftWeeklyPlan(id: string): Promise<string> {
         try {

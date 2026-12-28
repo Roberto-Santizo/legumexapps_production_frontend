@@ -25,6 +25,8 @@ export function ModalAssignOperationDate({ modal, closeModal, tasksIds, callback
         onSuccess: (message) => {
             notification.success(message);
             callback?.();
+            reset();
+            closeModal();
         },
         onError: (err) => {
             notification.error(err.message);
@@ -34,8 +36,6 @@ export function ModalAssignOperationDate({ modal, closeModal, tasksIds, callback
     const onSubmit = (payload: AssignOperationDateForm) => {
         payload.tasksIds = tasksIds;
         mutate(payload);
-        reset();
-        closeModal();
     }
 
     return (
@@ -49,7 +49,7 @@ export function ModalAssignOperationDate({ modal, closeModal, tasksIds, callback
                     errorMessage={errors.operation_date?.message}
                 />
 
-                <CustomFilledButton type="submit" label="Asignar" disabled={isPending}/>
+                <CustomFilledButton type="submit" label="Asignar" disabled={isPending} />
             </CustomForm>
         </Modal>
     )

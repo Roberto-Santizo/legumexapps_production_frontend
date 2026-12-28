@@ -1,7 +1,7 @@
-import { ActionsMenu, formatNumber, handleSetQueryParam } from "@/features/shared/shared";
-import { EyeIcon, PersonStandingIcon, PlayIcon, StopCircleIcon, TableIcon, TimerIcon, TimerOffIcon } from "lucide-react";
+import { ActionsMenu, formatNumber, handleSetQueryParam, type ActionMenuItem } from "@/features/shared/shared";
+import { ArrowLeftRightIcon, EyeIcon, PersonStandingIcon, PlayIcon, StopCircleIcon, TableIcon, TimerIcon, TimerOffIcon } from "lucide-react";
 import { InformationField } from "@/features/shared/shared";
-import { getTaskCaptureAction, ModalEndWeeklyPlanTask, ModalUpdateWeeklyPlanTask, StatusMessageComponent, useStartWeeklyPlanTask, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { getTaskCaptureAction, ModalEndWeeklyPlanTask, ModalUpdateWeeklyPlanTask, ModalUpdateWeeklyPlanTaskStatus, StatusMessageComponent, useStartWeeklyPlanTask, WEEKLY_PLAN_TASK_UPDATE_STATUS_PERMISSION, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { RecordedPoundsLabel } from "@/features/weekly-plan-task-performance-records/weekly-plan-task-performance-records";
 import { StoppedLineTag } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -18,11 +18,18 @@ type Props = {
 export function WeeklyPlanTaskRowComponent({ task, captureType, refetch }: Props) {
     const [modal, setModal] = useState(false);
     const [endModal, setEndModal] = useState(false);
+    const [statusModal, setStatusModal] = useState(false);
     const { handleStartTask } = useStartWeeklyPlanTask(refetch);
     const navigate = useNavigate();
     const location = useLocation();
     const isStopped = task.open_timeout_id !== null;
     const captureAction = getTaskCaptureAction(captureType);
+    const statusAction: ActionMenuItem = {
+        label: "Cambiar Estado",
+        permission: WEEKLY_PLAN_TASK_UPDATE_STATUS_PERMISSION,
+        icon: <ArrowLeftRightIcon />,
+        onClick: () => setStatusModal(true)
+    };
 
     return (
         <article
@@ -63,10 +70,13 @@ export function WeeklyPlanTaskRowComponent({ task, captureType, refetch }: Props
             </div>
 
             <div className="flex items-center gap-1 justify-self-end">
+                {task.status == 1 && <ActionsMenu items={[statusAction]} />}
+
                 {task.status == 2 && (
                     <ActionsMenu
                         items={[
                             { label: "Asignar Personal", permission: "weekly-plan-tasks.execute", icon: <PersonStandingIcon />, onClick: () => navigate(`/planes-semanales/tareas/asignar-personal/${task.id}`) },
+                            statusAction,
                         ]}
                     />
                 )}
@@ -76,6 +86,7 @@ export function WeeklyPlanTaskRowComponent({ task, captureType, refetch }: Props
                         items={[
                             { label: "Ver Asignaciones", icon: <EyeIcon />, onClick: () => navigate(`/planes-semanales/tareas/asignar-personal/${task.id}`) },
                             { label: "Iniciar Tarea", permission: "weekly-plan-tasks.execute", icon: <PlayIcon />, onClick: () => handleStartTask(String(task.id)) },
+                            statusAction,
                         ]}
                     />
                 )}
@@ -91,6 +102,7 @@ export function WeeklyPlanTaskRowComponent({ task, captureType, refetch }: Props
                                     { label: "Abrir Tiempo Muerto", permission: "weekly-plan-tasks.execute" as const, icon: <TimerIcon />, onClick: () => handleSetQueryParam(location, navigate, 'startTimeout', String(task.id)) },
                                     { label: "Cerrar Tarea", permission: "weekly-plan-tasks.execute" as const, icon: <StopCircleIcon />, onClick: () => setEndModal(true) },
                                 ]),
+                            statusAction,
                         ]}
                     />
                 )}
@@ -99,6 +111,7 @@ export function WeeklyPlanTaskRowComponent({ task, captureType, refetch }: Props
                     <ActionsMenu
                         items={[
                             { label: "Ver Detalles", icon: <EyeIcon />, onClick: () => navigate(`/planes-semanales/tareas/${task.id}`) },
+                            statusAction,
                         ]}
                     />
                 )}
@@ -111,6 +124,8 @@ export function WeeklyPlanTaskRowComponent({ task, captureType, refetch }: Props
                 refetch={refetch}
                 taskId={String(task.id)}
             />
+
+            <ModalUpdateWeeklyPlanTaskStatus modal={statusModal} closeModal={() => setStatusModal(false)} task={task} />
 
             {task.status == 4 && (
                 <ModalEndWeeklyPlanTask

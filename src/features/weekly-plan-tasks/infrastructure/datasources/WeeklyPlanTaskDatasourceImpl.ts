@@ -1,6 +1,6 @@
 import { ApiResponseSchema, setQueryParams, getFileNameFromDisposition, getBlobErrorMessage, type ExportedFile } from "@/features/shared/shared";
 import { isAxiosError, type AxiosInstance } from "axios";
-import { WeeklyPlanTaskSchema, toEndTaskError, PaginatedWeeklyPlanTasksSchema, type WeeklyPlanTaskDatasource, type WeeklyPlanTask, type WeeklyPlanTaskCreateForm, type WeeklyPlanTaskUpdateForm, type PaginatedWeeklyPlanTasks, type AssignOperationDateForm, type SplitWeeklyPlanTaskForm, type WeeklyPlanTaskPackingMaterialItem, WeeklyPlanTaskPackingMaterialItemSchema, type WeeklyPlanTaskFilters, type WeeklyPlanTaskEndPayload, type WeeklyPlanTaskEndResult, PackingMaterialReturnItemSchema, buildPackingMaterialReturnFormData, type PackingMaterialReturnItem, type PackingMaterialReturnForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { WeeklyPlanTaskSchema, toEndTaskError, PaginatedWeeklyPlanTasksSchema, type WeeklyPlanTaskDatasource, type WeeklyPlanTask, type WeeklyPlanTaskCreateForm, type WeeklyPlanTaskUpdateForm, type PaginatedWeeklyPlanTasks, type AssignOperationDateForm, type SplitWeeklyPlanTaskForm, type WeeklyPlanTaskPackingMaterialItem, WeeklyPlanTaskPackingMaterialItemSchema, type WeeklyPlanTaskFilters, type WeeklyPlanTaskEndPayload, type WeeklyPlanTaskEndResult, type WeeklyPlanTaskStatusForm, type WeeklyPlanTaskStatusResult, PackingMaterialReturnItemSchema, buildPackingMaterialReturnFormData, type PackingMaterialReturnItem, type PackingMaterialReturnForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { z } from "zod";
 
 export class WeeklyPlanTaskDatasourceImpl implements WeeklyPlanTaskDatasource {
@@ -55,6 +55,25 @@ export class WeeklyPlanTaskDatasourceImpl implements WeeklyPlanTaskDatasource {
             throw new Error("Información no válida");
         } catch (error) {
             if (isAxiosError(error)) throw toEndTaskError(error);
+
+            throw new Error("Error no controlado");
+        }
+    }
+
+    async updateWeeklyPlanTaskStatus(id: string, payload: WeeklyPlanTaskStatusForm): Promise<WeeklyPlanTaskStatusResult> {
+        try {
+            const url = `${this.url}/${id}/status`;
+            const { data } = await this.api.patch(url, payload);
+            const response = ApiResponseSchema.safeParse(data);
+            const task = WeeklyPlanTaskSchema.safeParse(data['data']);
+
+            if (response.success && task.success) {
+                return { message: response.data.message, task: task.data };
+            }
+
+            throw new Error("Información no válida");
+        } catch (error) {
+            if (isAxiosError(error)) throw new Error(error.response?.data.message);
 
             throw new Error("Error no controlado");
         }
