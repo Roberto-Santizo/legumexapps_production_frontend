@@ -1,5 +1,5 @@
 import type { ExportedFile } from "@/features/shared/shared";
-import type { WeeklyPlanTaskDatasource, WeeklyPlanTask, WeeklyPlanTaskCreateForm, WeeklyPlanTaskUpdateForm, WeeklyPlanTaskRepository, PaginatedWeeklyPlanTasks, AssignOperationDateForm, SplitWeeklyPlanTaskForm, WeeklyPlanTaskPackingMaterialItem, WeeklyPlanTaskFilters, WeeklyPlanTaskEndPayload, WeeklyPlanTaskEndResult, PackingMaterialReturnItem, PackingMaterialReturnForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import type { WeeklyPlanTaskDatasource, WeeklyPlanTask, WeeklyPlanTaskCreateForm, WeeklyPlanTaskUpdateForm, WeeklyPlanTaskRepository, PaginatedWeeklyPlanTasks, AssignOperationDateForm, SplitWeeklyPlanTaskForm, WeeklyPlanTaskPackingMaterialItem, WeeklyPlanTaskFilters, WeeklyPlanTaskEndPayload, WeeklyPlanTaskEndResult, WeeklyPlanTaskStatusForm, WeeklyPlanTaskStatusResult, PackingMaterialReturnItem, PackingMaterialReturnForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 
 export class WeeklyPlanTaskRepositoryImpl implements WeeklyPlanTaskRepository {
     constructor(private datasource: WeeklyPlanTaskDatasource) { }
@@ -14,6 +14,10 @@ export class WeeklyPlanTaskRepositoryImpl implements WeeklyPlanTaskRepository {
 
     endWeeklyPlanTask(id: string, payload: WeeklyPlanTaskEndPayload): Promise<WeeklyPlanTaskEndResult> {
         return this.datasource.endWeeklyPlanTask(id, payload);
+    }
+
+    updateWeeklyPlanTaskStatus(id: string, payload: WeeklyPlanTaskStatusForm): Promise<WeeklyPlanTaskStatusResult> {
+        return this.datasource.updateWeeklyPlanTaskStatus(id, payload);
     }
 
     getPackingMaterialItemsByTaskId(id: string): Promise<WeeklyPlanTaskPackingMaterialItem[]> {

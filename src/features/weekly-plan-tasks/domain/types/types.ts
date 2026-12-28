@@ -58,6 +58,17 @@ export type WeeklyPlanTaskEndResult = {
     task: WeeklyPlanTask;
 }
 
+export type WeeklyPlanTaskStatus = 1 | 2 | 3 | 4 | 5;
+
+export type WeeklyPlanTaskStatusForm = {
+    status: WeeklyPlanTaskStatus;
+}
+
+export type WeeklyPlanTaskStatusResult = {
+    message: string;
+    task: WeeklyPlanTask;
+}
+
 export type WeeklyPlanTaskErrorResponse = {
     message: string;
     errors?: Record<string, string[]>;

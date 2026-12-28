@@ -1,6 +1,6 @@
 import { ActionsMenu, handleSetQueryParam, useNotification, usePermissions } from "@/features/shared/shared";
-import { EditIcon, EyeIcon, FileDownIcon, MessageSquareIcon, TrashIcon } from "lucide-react";
-import { canRequestPackingMaterialReturn, getMissingBoxes, ModalUpdateWeeklyPlanTask, useExportWeeklyPlanTaskTemplate, usePackingMaterialReturnItems, WEEKLY_PLAN_TASK_EDIT_PERMISSIONS, WEEKLY_PLAN_TASK_PRODUCTION_CONTROL_PERMISSION, weeklyPlanTaskProvider, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { ArrowLeftRightIcon, EditIcon, EyeIcon, FileDownIcon, MessageSquareIcon, TrashIcon } from "lucide-react";
+import { canRequestPackingMaterialReturn, getMissingBoxes, ModalUpdateWeeklyPlanTask, ModalUpdateWeeklyPlanTaskStatus, useExportWeeklyPlanTaskTemplate, usePackingMaterialReturnItems, WEEKLY_PLAN_TASK_EDIT_PERMISSIONS, WEEKLY_PLAN_TASK_PRODUCTION_CONTROL_PERMISSION, WEEKLY_PLAN_TASK_UPDATE_STATUS_PERMISSION, weeklyPlanTaskProvider, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
@@ -14,6 +14,7 @@ type Props = {
 export function WeeklyPlanTaskByDateComponent({ task, refetch }: Props) {
     const { hasPermission } = usePermissions();
     const [modal, setModal] = useState(false);
+    const [statusModal, setStatusModal] = useState(false);
     const notification = useNotification();
     const navigate = useNavigate();
     const location = useLocation();
@@ -64,6 +65,7 @@ export function WeeklyPlanTaskByDateComponent({ task, refetch }: Props) {
                     items={[
                             { label: "Ver Detalles", permission: "weekly-plan-tasks.view", icon: <EyeIcon />, onClick: () => navigate(`/planes-semanales/tareas/${task.id}`) },
                             { label: "Editar", permission: WEEKLY_PLAN_TASK_EDIT_PERMISSIONS,icon: <EditIcon />, onClick: () => setModal(true) },
+                            { label: "Cambiar Estado", permission: WEEKLY_PLAN_TASK_UPDATE_STATUS_PERMISSION, icon: <ArrowLeftRightIcon />, onClick: () => setStatusModal(true) },
                             { label: "Observaciones", permission: "weekly-plan-tasks.view", icon: <MessageSquareIcon />, onClick: handleOnObservationAction },
                             { label: "Control de Producción", permission: WEEKLY_PLAN_TASK_PRODUCTION_CONTROL_PERMISSION, icon: <FileDownIcon />, onClick: () => exportTemplate(task) },
                             { label: "Eliminar", permission: "weekly-plan-tasks.manage", icon: <TrashIcon />, onClick: handleDeleteItem, danger: true },
@@ -80,6 +82,7 @@ export function WeeklyPlanTaskByDateComponent({ task, refetch }: Props) {
                 <PendingPackingMaterialReturnFooter missingBoxes={getMissingBoxes(task)} onReturn={handleOnPackingMaterialReturnAction} />
             )}
             <ModalUpdateWeeklyPlanTask modal={modal} closeModal={() => setModal(false)} refetch={refetch} taskId={String(task.id)} />
+            <ModalUpdateWeeklyPlanTaskStatus modal={statusModal} closeModal={() => setStatusModal(false)} task={task} />
         </article>
     );
 }

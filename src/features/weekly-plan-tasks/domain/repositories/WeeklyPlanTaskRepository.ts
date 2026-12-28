@@ -1,5 +1,5 @@
 import type { ExportedFile } from "@/features/shared/shared";
-import type { WeeklyPlanTask, WeeklyPlanTaskCreateForm, WeeklyPlanTaskUpdateForm, PaginatedWeeklyPlanTasks, AssignOperationDateForm, SplitWeeklyPlanTaskForm, WeeklyPlanTaskPackingMaterialItem, WeeklyPlanTaskFilters, WeeklyPlanTaskEndPayload, WeeklyPlanTaskEndResult, PackingMaterialReturnItem, PackingMaterialReturnForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import type { WeeklyPlanTask, WeeklyPlanTaskCreateForm, WeeklyPlanTaskUpdateForm, PaginatedWeeklyPlanTasks, AssignOperationDateForm, SplitWeeklyPlanTaskForm, WeeklyPlanTaskPackingMaterialItem, WeeklyPlanTaskFilters, WeeklyPlanTaskEndPayload, WeeklyPlanTaskEndResult, WeeklyPlanTaskStatusForm, WeeklyPlanTaskStatusResult, PackingMaterialReturnItem, PackingMaterialReturnForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 
 export abstract class WeeklyPlanTaskRepository {
     abstract createWeeklyPlanTask(payload: WeeklyPlanTaskCreateForm): Promise<string>;
@@ -17,6 +17,7 @@ export abstract class WeeklyPlanTaskRepository {
 
     abstract startWeeklyPlanTask(id: string): Promise<string>;
     abstract endWeeklyPlanTask(id: string, payload: WeeklyPlanTaskEndPayload): Promise<WeeklyPlanTaskEndResult>;
+    abstract updateWeeklyPlanTaskStatus(id: string, payload: WeeklyPlanTaskStatusForm): Promise<WeeklyPlanTaskStatusResult>;
 
     abstract exportWeeklyPlanTaskTemplate(id: string): Promise<ExportedFile>;
 }
