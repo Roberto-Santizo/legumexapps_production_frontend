@@ -20,7 +20,7 @@ export function UpdatePermission() {
         handleSubmit,
         register,
         formState: { errors },
-        reset
+        setValues
     } = useForm<PermissionForm>();
 
     const { mutate, isPending } = useMutation({
@@ -38,9 +38,9 @@ export function UpdatePermission() {
 
     useEffect(() => {
         if (data) {
-            reset({ name: data.name });
+            setValues({ name: data.name });
         }
-    }, [data, reset]);
+    }, [data, setValues]);
 
     const onSubmit = (payload: PermissionForm) => mutate(payload);
     if (isLoading) return <Loading />

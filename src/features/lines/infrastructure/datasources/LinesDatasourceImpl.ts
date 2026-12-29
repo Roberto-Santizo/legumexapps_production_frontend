@@ -1,6 +1,6 @@
 import { ApiResponseSchema, setQueryParams } from "@/features/shared/shared";
 import { isAxiosError, type AxiosInstance } from "axios";
-import { LineSchema, PaginatedLinesSchema, type Line, type LineForm, type LinesDatasource, type PaginatedLines, type LineFilters } from "@/features/lines/lines";
+import { CopyLineConfigurationResponseSchema, LineSchema, PaginatedLinesSchema, type CopyLineConfigurationInput, type CopyLineConfigurationResponse, type Line, type LineForm, type LinesDatasource, type PaginatedLines, type LineFilters } from "@/features/lines/lines";
 
 export class LinesDatasourceImpl implements LinesDatasource {
     constructor(private api: AxiosInstance, private url = '/lines') { }
@@ -79,6 +79,23 @@ export class LinesDatasourceImpl implements LinesDatasource {
 
     deleteLineByCode(_: string): Promise<string> {
         throw new Error('Method not implemented.');
+    }
+
+    async copyLineConfiguration(payload: CopyLineConfigurationInput): Promise<CopyLineConfigurationResponse> {
+        try {
+            const { data } = await this.api.post(`${this.url}/copyConfiguration`, payload);
+            const response = CopyLineConfigurationResponseSchema.safeParse(data);
+
+            if (response.success) {
+                return response.data;
+            }
+
+            throw new Error("Información no válida");
+        } catch (error) {
+            if (isAxiosError(error)) throw new Error(error.response?.data.message);
+
+            throw new Error("Error no controlado");
+        }
     }
 
     async uploadFile(file: File): Promise<string> {

@@ -21,7 +21,7 @@ export function UpdateWeeklyPlanEmployee() {
         handleSubmit,
         register,
         control,
-        reset,
+        setValues,
         formState: { errors }
     } = useForm<WeeklyPlanEmployeeForm>();
 
@@ -41,8 +41,8 @@ export function UpdateWeeklyPlanEmployee() {
     });
 
     useEffect(() => {
-        if (data) reset(toWeeklyPlanEmployeeFormValues(data));
-    }, [data, reset]);
+        if (data) setValues(toWeeklyPlanEmployeeFormValues(data));
+    }, [data, setValues]);
 
     const onSubmit = (payload: WeeklyPlanEmployeeForm) => mutate(payload);
     if (isLoading) return <Loading />

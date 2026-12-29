@@ -26,6 +26,7 @@ export const searchLineNameOptions = async (name: string): Promise<Option[]> => 
     return data.map((line) => ({ value: line.name, label: line.name }));
 }
 
+export * from './copyLineConfiguration';
 export * from './lineSectionTabs';
 export * from './lineQueries';
 export * from './lineShift';

@@ -21,7 +21,7 @@ export function UpdateUser() {
         register,
         control,
         formState: { errors },
-        reset
+        setValues
     } = useForm<UserForm>();
 
     const { mutate, isPending } = useMutation({
@@ -38,9 +38,9 @@ export function UpdateUser() {
 
     useEffect(() => {
         if (data) {
-            reset({ name: data.name, username: data.username, role: data.role, password: '' });
+            setValues({ name: data.name, username: data.username, role: data.role, password: '' });
         }
-    }, [data, reset]);
+    }, [data, setValues]);
 
     const onSubmit = (payload: UserForm) => mutate(payload);
     if (isLoading) return <Loading />

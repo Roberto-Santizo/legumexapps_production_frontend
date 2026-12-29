@@ -33,13 +33,17 @@ export function ModalEndWeeklyPlanTaskTimeout() {
     const {
         handleSubmit,
         register,
-        reset,
+        setValues,
+        clearErrors,
         formState: { errors }
     } = useForm<WeeklyPlanTaskTimeoutEndForm>();
 
     useEffect(() => {
-        if (show && openTimeout) reset({ observation: openTimeout.observation ?? '' });
-    }, [show, openTimeout, reset]);
+        if (show && openTimeout) {
+            setValues({ observation: openTimeout.observation ?? '' });
+            clearErrors();
+        }
+    }, [show, openTimeout, setValues, clearErrors]);
 
     const { endTimeout, isEnding } = useEndWeeklyPlanTaskTimeout({
         timeoutId: String(openTimeout?.id ?? ''),

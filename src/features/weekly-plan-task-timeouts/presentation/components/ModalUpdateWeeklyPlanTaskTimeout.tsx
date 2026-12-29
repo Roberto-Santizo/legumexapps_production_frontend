@@ -29,14 +29,18 @@ export function ModalUpdateWeeklyPlanTaskTimeout({ weeklyPlanTaskId }: Props) {
     const {
         handleSubmit,
         register,
-        reset,
+        setValues,
+        clearErrors,
         control,
         formState: { errors }
     } = useForm<WeeklyPlanTaskTimeoutForm>();
 
     useEffect(() => {
-        if (show && timeout) reset({ timeout_id: timeout.timeout_id, observation: timeout.observation ?? '' });
-    }, [show, timeout, reset]);
+        if (show && timeout) {
+            setValues({ timeout_id: timeout.timeout_id, observation: timeout.observation ?? '' });
+            clearErrors();
+        }
+    }, [show, timeout, setValues, clearErrors]);
 
     const { updateTimeout, isUpdating } = useUpdateWeeklyPlanTaskTimeout({
         timeoutId,

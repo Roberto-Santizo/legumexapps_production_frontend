@@ -6,6 +6,6 @@ export type Position = z.infer<typeof PositionSchema>;
 
 export type PositionForm = {
     code: string;
-    activity_id: number;
+    activity_id: number | null;
     line_id: number;
 }

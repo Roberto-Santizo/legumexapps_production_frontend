@@ -1,4 +1,4 @@
-import { ApiPaginatedResponseSchema } from "@/features/shared/shared";
+import { ApiPaginatedResponseSchema, ApiResponseSchema } from "@/features/shared/shared";
 import { CaptureTypeSchema } from "@/features/capture-fields/capture-fields";
 import { z } from "zod";
 
@@ -16,4 +16,11 @@ export const LineSchema = z.object({
 
 export const PaginatedLinesSchema = ApiPaginatedResponseSchema.extend({
     data: z.array(LineSchema)
+});
+
+export const CopyLineConfigurationResponseSchema = ApiResponseSchema.extend({
+    data: z.object({
+        fields: z.number(),
+        activities: z.number()
+    })
 });

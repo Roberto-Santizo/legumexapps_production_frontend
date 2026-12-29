@@ -19,7 +19,7 @@ export function UpdatePerformance() {
         register,
         control,
         formState: { errors },
-        reset,
+        setValues,
     } = useForm<PerformanceForm>();
 
     const { mutate, isPending } = useMutation({
@@ -35,8 +35,8 @@ export function UpdatePerformance() {
     });
 
     useEffect(() => {
-        if (data) reset(toPerformanceForm(data));
-    }, [data, reset]);
+        if (data) setValues(toPerformanceForm(data));
+    }, [data, setValues]);
 
     const onSubmit = (payload: PerformanceForm) => mutate(payload);
     if (isLoading) return <Loading />

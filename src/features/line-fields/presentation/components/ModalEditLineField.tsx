@@ -24,13 +24,17 @@ export function ModalEditLineField({ lineCode, fields }: Props) {
     const {
         handleSubmit,
         register,
-        reset,
+        setValues,
+        clearErrors,
         formState: { errors }
     } = useForm<LineFieldForm>();
 
     useEffect(() => {
-        if (show && field) reset(toLineFieldForm(field));
-    }, [show, field, reset]);
+        if (show && field) {
+            setValues(toLineFieldForm(field));
+            clearErrors();
+        }
+    }, [show, field, setValues, clearErrors]);
 
     const onSubmit = (form: LineFieldForm) => {
         if (field) updateField(field.id, toUpdateLineFieldPayload(form, field));

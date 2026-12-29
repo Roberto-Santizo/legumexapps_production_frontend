@@ -2,7 +2,7 @@ import { ErrorComponent, Loading } from "@/features/shared/shared";
 import { LineActivitiesConfigurator } from "@/features/line-activities/line-activities";
 import { LineDependenciesByLine } from "@/features/line-dependencies/line-dependencies";
 import { LineFieldsConfigurator } from "@/features/line-fields/line-fields";
-import { hasLineSectionTab, LineHeader, LineSectionTabs, linesRepositoryProvider, useLineSectionTab } from "@/features/lines/lines";
+import { CopyLineConfigurationAction, hasLineSectionTab, LineHeader, LineSectionTabs, linesRepositoryProvider, useLineSectionTab } from "@/features/lines/lines";
 import { LinePerformances } from "@/features/performances/performances";
 import { PositionsByLine } from "@/features/positions/positions";
 import { useParams } from "react-router-dom";
@@ -26,7 +26,7 @@ export function ShowLine() {
             <div className="space-y-6">
                 <LineHeader line={data} />
 
-                <LineSectionTabs tabs={tabs} value={tab} onChange={changeTab} />
+                <LineSectionTabs tabs={tabs} value={tab} onChange={changeTab} action={<CopyLineConfigurationAction line={data} />} />
 
                 <div role="tabpanel">
                     {hasLineSectionTab(tabs, 'fields') && (

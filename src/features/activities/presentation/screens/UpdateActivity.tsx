@@ -14,7 +14,7 @@ export function UpdateActivity() {
     const {
         handleSubmit,
         register,
-        reset,
+        setValues,
         formState: { errors }
     } = useForm<ActivityForm>();
 
@@ -37,8 +37,8 @@ export function UpdateActivity() {
     });
 
     useEffect(() => {
-        if (data) reset(toActivityForm(data));
-    }, [data, reset]);
+        if (data) setValues(toActivityForm(data));
+    }, [data, setValues]);
 
     const onSubmit = (payload: ActivityForm) => mutate(payload);
 

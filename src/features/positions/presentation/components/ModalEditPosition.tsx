@@ -18,13 +18,17 @@ export function ModalEditPosition({ id, close, lineId, lineCode }: Props) {
         handleSubmit,
         register,
         control,
-        reset,
+        setValues,
+        clearErrors,
         formState: { errors }
     } = useForm<PositionForm>();
 
     useEffect(() => {
-        if (data) reset(toPositionForm(data));
-    }, [data, reset]);
+        if (data) {
+            setValues(toPositionForm(data));
+            clearErrors();
+        }
+    }, [data, setValues, clearErrors]);
 
     const onSubmit = (form: PositionForm) => updatePosition(id, form);
 

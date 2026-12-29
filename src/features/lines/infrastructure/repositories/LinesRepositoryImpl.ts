@@ -1,4 +1,4 @@
-import type { Line, LineForm, LinesDatasource, LinesRepository, PaginatedLines, LineFilters } from "@/features/lines/lines";
+import type { CopyLineConfigurationInput, CopyLineConfigurationResponse, Line, LineForm, LinesDatasource, LinesRepository, PaginatedLines, LineFilters } from "@/features/lines/lines";
 
 export class LinesRepositoryImpl implements LinesRepository {
     constructor(private datasource: LinesDatasource) { }
@@ -25,5 +25,9 @@ export class LinesRepositoryImpl implements LinesRepository {
 
     uploadFile(file: File): Promise<string> {
         return this.datasource.uploadFile(file);
+    }
+
+    copyLineConfiguration(payload: CopyLineConfigurationInput): Promise<CopyLineConfigurationResponse> {
+        return this.datasource.copyLineConfiguration(payload);
     }
 }

@@ -15,7 +15,8 @@ export function UpdateCaptureField() {
         handleSubmit,
         register,
         control,
-        reset,
+        setValue,
+        setValues,
         formState: { errors }
     } = useForm<CaptureFieldForm>();
 
@@ -38,8 +39,12 @@ export function UpdateCaptureField() {
     });
 
     useEffect(() => {
-        if (data) reset(toCaptureFieldForm(data));
-    }, [data, reset]);
+        if (data) {
+            const form = toCaptureFieldForm(data);
+            setValues(form);
+            setValue('options', form.options);
+        }
+    }, [data, setValue, setValues]);
 
     const onSubmit = (form: CaptureFieldForm) => mutate(form);
 

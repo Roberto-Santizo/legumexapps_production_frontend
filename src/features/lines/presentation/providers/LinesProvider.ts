@@ -1,6 +1,6 @@
 import { LinesDatasourceImpl, LinesRepositoryImpl } from "@/features/lines/infrastructure/infrastructure";
 import api from "@/config/http/axios";
-import type { Line, LineForm, LinesRepository, PaginatedLines, LineFilters } from "@/features/lines/lines";
+import type { CopyLineConfigurationInput, CopyLineConfigurationResponse, Line, LineForm, LinesRepository, PaginatedLines, LineFilters } from "@/features/lines/lines";
 
 export class LinesProvider {
     constructor(private repository: LinesRepository) { }
@@ -27,6 +27,10 @@ export class LinesProvider {
 
     uploadFile(file: File): Promise<string> {
         return this.repository.uploadFile(file);
+    }
+
+    copyLineConfiguration(payload: CopyLineConfigurationInput): Promise<CopyLineConfigurationResponse> {
+        return this.repository.copyLineConfiguration(payload);
     }
 }
 
