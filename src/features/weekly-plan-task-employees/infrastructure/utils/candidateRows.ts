@@ -8,10 +8,10 @@ export const buildCandidateRows = (candidates: WeeklyPlanEmployee[], changes: Re
 export const isFinalMember = (row: CandidateRow): boolean =>
     row.action === 'keep' || (row.action === 'replace' && row.replacementId !== undefined);
 
-export const toConfirmedEmployee = (employee: WeeklyPlanEmployee, lineActivityId: number | null, position = employee.position): ConfirmedWeeklyPlanTaskEmployee => ({
+export const toConfirmedEmployee = (employee: WeeklyPlanEmployee, lineActivityId: number | null): ConfirmedWeeklyPlanTaskEmployee => ({
     code: employee.code,
     name: employee.name,
-    position,
+    position: employee.position,
     line_activity_id: lineActivityId,
 });
 
@@ -26,7 +26,7 @@ const toConfirmedRowEmployee = (row: CandidateRow, replacementEmployees: WeeklyP
 
     const replacement = findEmployeeById(replacementEmployees, row.replacementId);
 
-    return replacement ? [toConfirmedEmployee(replacement, lineActivityId, row.candidate.position)] : [];
+    return replacement ? [toConfirmedEmployee(replacement, lineActivityId)] : [];
 };
 
 export const pickAddedEmployees = (employees: WeeklyPlanEmployee[], additions: AdditionRow[]): AddedEmployee[] =>

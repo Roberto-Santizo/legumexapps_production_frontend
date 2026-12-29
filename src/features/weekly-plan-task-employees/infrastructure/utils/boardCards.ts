@@ -36,7 +36,7 @@ const toRowCard = (row: CandidateRow, replacementEmployees: WeeklyPlanEmployee[]
         key,
         name: replacement.name,
         code: replacement.code,
-        position: row.candidate.position,
+        position: replacement.position,
         activityId: row.lineActivityId,
         tag: `Reemplaza a ${row.candidate.name}`,
         replaced: true,
