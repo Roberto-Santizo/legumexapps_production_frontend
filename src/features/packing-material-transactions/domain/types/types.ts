@@ -28,5 +28,5 @@ export type PackingMaterialTransactionUpdateForm = {
     observations: string;
     type: number;
     user_id: number;
-    weekly_plan_task_id: number;
+    weekly_plan_task_id: number | null;
 }

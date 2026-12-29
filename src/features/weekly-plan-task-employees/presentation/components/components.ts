@@ -16,6 +16,8 @@ export * from './UnassignedPool';
 export * from './BoardSelectionHint';
 export * from './StaffActivityBoard';
 export * from './BoardCardActionsBar';
+export * from './BoardCardPhoto';
+export * from './BoardCardMissingPunch';
 export * from './BoardCardReplaceField';
 export * from './RemovedCandidatesList';
 export * from './StationAddEmployee';

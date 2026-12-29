@@ -35,10 +35,10 @@ export function UpdatePackingMaterialTransaction() {
 
     useEffect(() => {
         if (data) {
-            const { id, user_name, responsable_signature, user_signature, ...rest } = data;
-            setValues(rest);
+            const { reference, responsable, observations, type, user_id, weekly_plan_task_id } = data;
+            setValues({ reference, responsable, observations, type, user_id, weekly_plan_task_id });
         }
-    }, [data]);
+    }, [data, setValues]);
 
     const onSubmit = (payload: PackingMaterialTransactionUpdateForm) => mutate(payload);
     if (isLoading) return <Loading />

@@ -22,9 +22,9 @@ export class WeeklyPlanTaskEmployeeDatasourceImpl implements WeeklyPlanTaskEmplo
 
             throw new Error("Información no válida");
         } catch (error) {
-            if (isAxiosError(error)) throw new Error(error.response?.data.message);
+            if (isAxiosError(error)) throw new Error(error.response?.data.message, { cause: error });
 
-            throw new Error("Error no controlado");
+            throw new Error("Error no controlado", { cause: error });
         }
     }
 
@@ -40,9 +40,9 @@ export class WeeklyPlanTaskEmployeeDatasourceImpl implements WeeklyPlanTaskEmplo
 
             throw new Error("Información no válida");
         } catch (error) {
-            if (isAxiosError(error)) throw new Error(error.response?.data.message);
+            if (isAxiosError(error)) throw new Error(error.response?.data.message, { cause: error });
 
-            throw new Error("Error no controlado");
+            throw new Error("Error no controlado", { cause: error });
         }
     }
 
@@ -58,9 +58,9 @@ export class WeeklyPlanTaskEmployeeDatasourceImpl implements WeeklyPlanTaskEmplo
 
             throw new Error("Información no válida");
         } catch (error) {
-            if (isAxiosError(error)) throw new Error(error.response?.data.message);
+            if (isAxiosError(error)) throw new Error(error.response?.data.message, { cause: error });
 
-            throw new Error("Error no controlado");
+            throw new Error("Error no controlado", { cause: error });
         }
     }
 
@@ -76,9 +76,9 @@ export class WeeklyPlanTaskEmployeeDatasourceImpl implements WeeklyPlanTaskEmplo
 
             throw new Error("Información no válida");
         } catch (error) {
-            if (isAxiosError(error)) throw new Error(error.response?.data.message);
+            if (isAxiosError(error)) throw new Error(error.response?.data.message, { cause: error });
 
-            throw new Error("Error no controlado");
+            throw new Error("Error no controlado", { cause: error });
         }
     }
 
@@ -94,9 +94,9 @@ export class WeeklyPlanTaskEmployeeDatasourceImpl implements WeeklyPlanTaskEmplo
 
             throw new Error("Información no válida");
         } catch (error) {
-            if (isAxiosError(error)) throw new Error(error.response?.data.message);
+            if (isAxiosError(error)) throw new Error(error.response?.data.message, { cause: error });
 
-            throw new Error("Error no controlado");
+            throw new Error("Error no controlado", { cause: error });
         }
     }
 
@@ -112,9 +112,9 @@ export class WeeklyPlanTaskEmployeeDatasourceImpl implements WeeklyPlanTaskEmplo
 
             throw new Error("Información no válida");
         } catch (error) {
-            if (isAxiosError(error)) throw new Error(error.response?.data.message);
+            if (isAxiosError(error)) throw new Error(error.response?.data.message, { cause: error });
 
-            throw new Error("Error no controlado");
+            throw new Error("Error no controlado", { cause: error });
         }
     }
 
@@ -130,9 +130,9 @@ export class WeeklyPlanTaskEmployeeDatasourceImpl implements WeeklyPlanTaskEmplo
 
             throw new Error("Información no válida");
         } catch (error) {
-            if (isAxiosError(error)) throw new Error(error.response?.data.message);
+            if (isAxiosError(error)) throw new Error(error.response?.data.message, { cause: error });
 
-            throw new Error("Error no controlado");
+            throw new Error("Error no controlado", { cause: error });
         }
     }
 }

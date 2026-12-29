@@ -40,7 +40,7 @@ export function WeeklyPlanTaskEmployeesRoster({ taskId, lineCode, editable }: Pr
             {view === 'board' ? (
                 <div className="space-y-6">
                     <MissingActivitiesAlert count={missing} editable={editable} />
-
+                
                     <StaffActivityBoard
                         slots={slots}
                         cards={cards}

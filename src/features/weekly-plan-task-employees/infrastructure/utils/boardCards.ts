@@ -25,8 +25,8 @@ const toRowCard = (row: CandidateRow, replacementEmployees: WeeklyPlanEmployee[]
     const key = toBoardCardKey('candidate', row.candidate.id);
 
     if (row.action === 'keep') {
-        const { name, code, position } = row.candidate;
-        return [{ key, name, code, position, activityId: row.lineActivityId }];
+        const { name, code, position, hasTransaction } = row.candidate;
+        return [{ key, name, code, position, hasTransaction, activityId: row.lineActivityId }];
     }
 
     const replacement = findEmployeeById(replacementEmployees, row.replacementId);
@@ -36,10 +36,11 @@ const toRowCard = (row: CandidateRow, replacementEmployees: WeeklyPlanEmployee[]
         key,
         name: replacement.name,
         code: replacement.code,
-        position: row.candidate.position,
+        position: replacement.position,
         activityId: row.lineActivityId,
         tag: `Reemplaza a ${row.candidate.name}`,
         replaced: true,
+        hasTransaction: replacement.hasTransaction,
     }];
 };
 
@@ -54,6 +55,7 @@ const toAdditionCard = (addition: AdditionRow, replacementEmployees: WeeklyPlanE
         position: employee.position,
         activityId: addition.lineActivityId,
         tag: 'Alta',
+        hasTransaction: employee.hasTransaction,
     }];
 };
 
@@ -78,6 +80,7 @@ export const buildRosterBoardCards = (assignments: WeeklyPlanTaskEmployee[], pen
         position: assignment.position,
         activityId: findPendingMove(pendingMoves, assignment.id)?.lineActivityId ?? assignment.line_activity_id ?? undefined,
         tag: toPositionTag(assignment),
+        hasTransaction: assignment.hasTransaction,
     }));
 
 export const getCardsAt = (cards: BoardCard[], target: BoardTarget): BoardCard[] =>

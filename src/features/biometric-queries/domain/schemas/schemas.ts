@@ -5,4 +5,5 @@ export const BiometricEmployeeSchema = z.object({
     name: z.string(),
     code: z.string(),
     position: z.string().nullish().transform((position) => position ?? ''),
+    hasTransaction: z.boolean().optional(),
 });
