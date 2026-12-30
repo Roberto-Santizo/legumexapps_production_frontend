@@ -1,5 +1,5 @@
 import type { TooltipContentProps } from "recharts";
-import { WEEK_DAY_BAR_COLOR, formatCount, formatInteger, formatWeekDayTooltip, type WeekDayDatum } from "@/features/dashboard/dashboard";
+import { WEEK_DAY_BAR_COLOR, formatCount, formatInteger, type WeekDayDatum } from "@/features/dashboard/dashboard";
 
 export function WeekDayTooltip({ active, payload }: TooltipContentProps) {
     if (!active || !payload?.length) return null;
@@ -8,7 +8,7 @@ export function WeekDayTooltip({ active, payload }: TooltipContentProps) {
 
     return (
         <div className="min-w-44 rounded-xl border border-line bg-surface px-3.5 py-3 text-xs shadow-md">
-            <p className="mb-2 font-medium capitalize text-ink">{formatWeekDayTooltip(datum.date)}</p>
+            <p className="mb-2 font-medium text-ink">{datum.date}</p>
             <dl className="space-y-1">
                 <div className="flex items-center justify-between gap-4">
                     <dt className="flex items-center gap-1.5 text-ink-muted">

@@ -1,4 +1,4 @@
-import { formatHours, formatSince, type DashboardTaskOpenTimeout } from "@/features/dashboard/dashboard";
+import { formatHours, type DashboardTaskOpenTimeout } from "@/features/dashboard/dashboard";
 
 type Props = {
     timeout: DashboardTaskOpenTimeout | null;
@@ -24,7 +24,7 @@ export function OpenTimeoutChip({ timeout }: Props) {
                 <span className="truncate">{timeout.timeout_name ?? 'Paro sin motivo'}</span>
             </span>
             <span className="mt-0.5 text-[11px] tabular-nums text-amber-700">
-                {formatHours(timeout.elapsed_hours)} · {formatSince(timeout.start_date)}
+                {formatHours(timeout.elapsed_hours)}{timeout.start_date && ` · desde ${timeout.start_date}`}
             </span>
         </div>
     );

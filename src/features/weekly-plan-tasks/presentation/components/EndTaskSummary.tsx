@@ -1,5 +1,5 @@
 import { InformationField } from "@/features/shared/shared";
-import { formatUtcDateTime, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import type { WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 
 type Props = {
     task: WeeklyPlanTask;
@@ -13,7 +13,7 @@ export function EndTaskSummary({ task }: Props) {
 
                 <dl className="mt-3 grid grid-cols-2 gap-x-8 gap-y-3">
                     <InformationField label="Código" value={task.sku_code} mono />
-                    <InformationField label="Inicio" value={formatUtcDateTime(task.start_date) ?? 'Sin registrar'} mono />
+                    <InformationField label="Inicio" value={task.start_date ?? 'Sin registrar'} mono />
                 </dl>
             </div>
         </div>

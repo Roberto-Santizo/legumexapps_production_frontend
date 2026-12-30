@@ -1,5 +1,5 @@
-import type { Permission } from "@/features/shared/shared";
-import { localDateTimeInputToUtc, utcToLocalDateTimeInput, type WeeklyPlanTask, type WeeklyPlanTaskUpdateForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { toDateTimeInputValue, toDateTimePayloadValue, type Permission } from "@/features/shared/shared";
+import type { WeeklyPlanTask, WeeklyPlanTaskUpdateForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 
 export const WEEKLY_PLAN_TASK_EDIT_PERMISSIONS: Permission[] = ['weekly-plan-tasks.manage', 'weekly-plan-tasks.execute'];
 
@@ -16,8 +16,8 @@ export function toWeeklyPlanTaskUpdateFormValues(task: WeeklyPlanTask): WeeklyPl
         waste_pounds,
         destination,
         operation_date,
-        start_date: utcToLocalDateTimeInput(start_date),
-        end_date: utcToLocalDateTimeInput(end_date),
+        start_date: toDateTimeInputValue(start_date),
+        end_date: toDateTimeInputValue(end_date),
         weekly_plan_id,
         line_sku_id
     };
@@ -26,7 +26,7 @@ export function toWeeklyPlanTaskUpdateFormValues(task: WeeklyPlanTask): WeeklyPl
 export function toWeeklyPlanTaskUpdatePayload(form: WeeklyPlanTaskUpdateForm): WeeklyPlanTaskUpdateForm {
     return {
         ...form,
-        start_date: localDateTimeInputToUtc(form.start_date),
-        end_date: localDateTimeInputToUtc(form.end_date)
+        start_date: toDateTimePayloadValue(form.start_date),
+        end_date: toDateTimePayloadValue(form.end_date)
     };
 }

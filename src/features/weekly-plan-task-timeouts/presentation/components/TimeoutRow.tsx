@@ -1,5 +1,5 @@
 import { ActionsMenu } from "@/features/shared/shared";
-import { formatDurationHours, formatTimeoutDateTime, StoppedLineChronometer, type TimeoutsAccess, type WeeklyPlanTaskTimeout } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
+import { formatDurationHours, StoppedLineChronometer, type TimeoutsAccess, type WeeklyPlanTaskTimeout } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
 import { PencilIcon, Trash2Icon } from "lucide-react";
 
 type Props = {
@@ -20,13 +20,12 @@ export function TimeoutRow({ timeout, access, onEdit, onDelete }: Props) {
             </td>
 
             <td className="px-5 py-3.5 font-mono text-sm tabular-nums text-ink-muted">
-                {formatTimeoutDateTime(timeout.start_date)}
+                {timeout.start_date}
             </td>
 
             <td className="px-5 py-3.5 font-mono text-sm tabular-nums text-ink-muted">
                 {timeout.end_date
-                    ? formatTimeoutDateTime(timeout.end_date)
-                    : <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#a3402f]">En curso</span>}
+                    ?? <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#a3402f]">En curso</span>}
             </td>
 
             <td className="px-5 py-3.5 text-right">

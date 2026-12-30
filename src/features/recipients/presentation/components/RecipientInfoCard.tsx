@@ -1,5 +1,5 @@
 import { Can, DetailRow } from "@/features/shared/shared";
-import { RecipientWeightValue, formatRecipientCreatedAt, type Recipient } from "@/features/recipients/recipients";
+import { RecipientWeightValue, type Recipient } from "@/features/recipients/recipients";
 import { CalendarClock, PencilLine, UserRound } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -8,8 +8,6 @@ type Props = {
 }
 
 export function RecipientInfoCard({ recipient }: Props) {
-    const createdAt = formatRecipientCreatedAt(recipient.createdAt);
-
     return (
         <aside className="flex w-full max-w-md flex-col overflow-hidden rounded-xl border border-line bg-surface">
             <div className="space-y-4 bg-brand px-5 pb-5 pt-4">
@@ -26,7 +24,7 @@ export function RecipientInfoCard({ recipient }: Props) {
 
             <dl className="divide-y divide-line px-5 text-[13px]">
                 <DetailRow icon={<UserRound />} label="Registrado por" value={recipient.createdBy ?? <span className="text-ink-subtle">Sin registrar</span>} />
-                <DetailRow icon={<CalendarClock />} label="Fecha de registro" value={createdAt ?? <span className="text-ink-subtle">Sin registrar</span>} />
+                <DetailRow icon={<CalendarClock />} label="Fecha de registro" value={recipient.createdAt ?? <span className="text-ink-subtle">Sin registrar</span>} />
             </dl>
 
             <Can permission="recipients.manage">

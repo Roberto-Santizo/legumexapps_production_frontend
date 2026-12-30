@@ -1,4 +1,4 @@
-import { LineCodeLabel, PercentValue, ProgressCell, TaskProductLabel, formatDateTime, formatHours, formatPounds, type DashboardFinishedTask } from "@/features/dashboard/dashboard";
+import { EMPTY_VALUE, LineCodeLabel, PercentValue, ProgressCell, TaskProductLabel, formatHours, formatPounds, type DashboardFinishedTask } from "@/features/dashboard/dashboard";
 
 type Props = {
     task: DashboardFinishedTask;
@@ -29,7 +29,7 @@ export function FinishedTaskRow({ task }: Props) {
                 {formatPounds(task.waste_pounds)}
             </td>
             <td className="tbody-td text-right text-xs tabular-nums text-ink-muted">
-                {formatDateTime(task.end_date)}
+                {task.end_date ?? EMPTY_VALUE}
             </td>
         </tr>
     );

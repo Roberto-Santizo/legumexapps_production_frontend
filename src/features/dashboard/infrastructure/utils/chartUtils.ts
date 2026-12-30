@@ -1,4 +1,3 @@
-import { parseDateValue } from "@/features/shared/shared";
 import type { DashboardCompliance, DashboardFinishedDay, DashboardWeekRef } from "@/features/dashboard/dashboard";
 import { getWeekDates } from "./weekUtils";
 
@@ -22,7 +21,6 @@ export type ComplianceSegment = {
 
 export type WeekDayDatum = {
     date: string;
-    label: string;
     boxes: number;
     tasks: number;
 };
@@ -62,22 +60,11 @@ export const buildComplianceSegments = (compliance: DashboardCompliance): Compli
     return segments.map(segment => ({ ...segment, width: toPercent(segment.count, total) }));
 };
 
-const weekdayFormatter = new Intl.DateTimeFormat('es-GT', { weekday: 'short' });
-
-export const formatWeekDayLabel = (date: string): string => {
-    const value = parseDateValue(date);
-    return `${weekdayFormatter.format(value).replace('.', '')} ${value.getDate()}`;
-};
-
-export const formatWeekDayTooltip = (date: string): string =>
-    new Intl.DateTimeFormat('es-GT', { weekday: 'long', day: 'numeric', month: 'long' }).format(parseDateValue(date));
-
 export const buildWeekDayChartData = (ref: Pick<DashboardWeekRef, 'week' | 'year'>, days: DashboardFinishedDay[]): WeekDayDatum[] => {
     const byDate = new Map(days.map(day => [day.date, day]));
 
     return getWeekDates(ref).map(date => ({
         date,
-        label: formatWeekDayLabel(date),
         boxes: byDate.get(date)?.produced_boxes ?? 0,
         tasks: byDate.get(date)?.finished_tasks ?? 0,
     }));

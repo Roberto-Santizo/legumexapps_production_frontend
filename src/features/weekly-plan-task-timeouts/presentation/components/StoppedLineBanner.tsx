@@ -1,4 +1,4 @@
-import { formatTimeoutTime, StoppedLineChronometer, StoppedLineTag, type WeeklyPlanTaskTimeout } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
+import { StoppedLineChronometer, StoppedLineTag, type WeeklyPlanTaskTimeout } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
 import type { ReactNode } from "react";
 
 type Props = {
@@ -14,7 +14,7 @@ export function StoppedLineBanner({ timeout, action }: Props) {
                     <StoppedLineTag />
                     <p className="truncate text-sm font-semibold text-ink" title={timeout.timeout_name}>{timeout.timeout_name}</p>
                     <p className="font-mono text-[11px] tabular-nums text-ink-subtle">
-                        Desde las {formatTimeoutTime(timeout.start_date)} · {timeout.user_name}
+                        Desde {timeout.start_date} · {timeout.user_name}
                     </p>
                 </div>
 

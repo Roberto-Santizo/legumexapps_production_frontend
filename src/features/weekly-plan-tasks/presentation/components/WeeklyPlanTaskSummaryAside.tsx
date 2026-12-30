@@ -1,6 +1,6 @@
 import { TimelineStep } from "@/features/shared/shared";
 import { TimeoutHoursStat } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
-import { formatUtcDateTime, PoundsStat, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { PoundsStat, type WeeklyPlanTask } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 
 type Props = {
     task: WeeklyPlanTask;
@@ -13,8 +13,8 @@ export function WeeklyPlanTaskSummaryAside({ task }: Props) {
                 <h2 className="text-[13px] font-semibold text-ink">Ejecución</h2>
                 <div className="flex flex-col divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
                     <TimelineStep label="Programada" date={task.operation_date_string} />
-                    <TimelineStep label="Inicio" date={formatUtcDateTime(task.start_date)} />
-                    <TimelineStep label="Fin" date={formatUtcDateTime(task.end_date)} />
+                    <TimelineStep label="Inicio" date={task.start_date} />
+                    <TimelineStep label="Fin" date={task.end_date} />
                 </div>
             </section>
 

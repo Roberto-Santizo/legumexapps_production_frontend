@@ -4,18 +4,6 @@ import { useQuery } from "@tanstack/react-query";
 import { PlusIcon } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-
-const formatTimestamp = (value: string) => {
-    const [year, month, day] = value.slice(0, 10).split('-');
-    if (!year || !month || !day) return value;
-
-    const time = value.match(/[T ](\d{2}:\d{2})/)?.[1];
-    const date = `${day} ${MONTHS[Number(month) - 1] ?? ''} ${year}`;
-
-    return time ? `${date} · ${time}` : date;
-}
-
 const getInitials = (name: string) => name
     .trim()
     .split(/\s+/)
@@ -39,7 +27,7 @@ function ObservationRow({ observation }: { observation: WeeklyPlanTaskObservatio
                 <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-ink-subtle">
                     <span className="font-medium text-ink-muted">{observation.user_name}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="font-mono">{formatTimestamp(observation.created_at)}</span>
+                    <span className="font-mono">{observation.created_at}</span>
 
                     {observation.was_edited && (
                         <span className="rounded-full border border-line px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-subtle">

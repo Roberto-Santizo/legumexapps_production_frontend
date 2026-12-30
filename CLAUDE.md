@@ -85,6 +85,10 @@ references/       @react-pdf/renderer documents (e.g. PackingMaterialTransaction
 
 `shared/infrastructure/utils/utils.ts`: query-param helpers (`getQueryParam`, `queryParamExists`, `handleSetQueryParam`, `handleDeleteQueryParam`, `setQueryParams`), date helpers (`formatDateValue`, `getCurrentDate`, `parseDateValue`, `getIsoWeekDates`), `downloadBase64File` (for base64 payloads returned by the API), `exportToExcel`, `downloadExcelTemplate`, `formatNumber` (`es-GT`), and signature-canvas helpers (`getCanvasPoint`, `resizeSignatureCanvas`, `canvasToPngFile`).
 
+### Dates
+
+Fechas del backend se muestran **tal y como vienen**: sin `Intl`, sin `toLocale*`, sin conversión de zona horaria; solo un fallback cuando son `null`. La única adaptación permitida es para inputs `datetime-local` (`toDateTimeInputValue` / `toDateTimePayloadValue` en `shared/infrastructure/utils/utils.ts`), que exigen `YYYY-MM-DDTHH:mm`. El backend trabaja en hora de Guatemala (`APP_TIMEZONE`).
+
 ### Auth
 
 JWT in `localStorage.AUTH_TOKEN`, injected by an axios request interceptor. `AppInitializer` (wrapping the router in `main.tsx`) calls `checkStatus()` on boot and dispatches `login`/`logout` into the Redux `auth` slice — the only Redux state. `ProtectedLayout` redirects to `/login` when `!isSignedIn`.

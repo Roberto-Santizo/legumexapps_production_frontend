@@ -46,6 +46,38 @@ export const parseDateValue = (value: string): Date => {
     return new Date(year, month - 1, day);
 }
 
+const dateTimeInputFormatter = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'America/Guatemala',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+});
+
+const OFFSET_DATE_TIME = /:\d{2}.*(Z|[+-]\d{2}:?\d{2})$/;
+
+const PLAIN_DATE_TIME = /^(\d{4}-\d{2}-\d{2}|\d{2}-\d{2}-\d{4})[ T](\d{2}:\d{2})/;
+
+export const formatDateTimeInput = (date: Date): string => dateTimeInputFormatter.format(date).replace(' ', 'T');
+
+export const toDateTimeInputValue = (value: string | null): string | null => {
+    if (!value) return null;
+    if (OFFSET_DATE_TIME.test(value)) return formatDateTimeInput(new Date(value));
+
+    const match = PLAIN_DATE_TIME.exec(value);
+    if (!match) return null;
+
+    const [, date, time] = match;
+    const isoDate = date[2] === '-' ? date.split('-').reverse().join('-') : date;
+
+    return `${isoDate}T${time}`;
+}
+
+export const toDateTimePayloadValue = (value: string | null): string | null =>
+    value ? `${value.replace('T', ' ')}:00` : null;
+
 export const getIsoWeekDates = (week: number, year: number): string[] => {
     const january4th = new Date(year, 0, 4);
     const weekDayOffset = (january4th.getDay() + 6) % 7;

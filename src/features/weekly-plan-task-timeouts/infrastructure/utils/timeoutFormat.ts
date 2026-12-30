@@ -1,37 +1,3 @@
-const dateTimeFormatter = new Intl.DateTimeFormat('es-GT', {
-    timeZone: 'America/Guatemala',
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false
-});
-
-const timeFormatter = new Intl.DateTimeFormat('es-GT', {
-    timeZone: 'America/Guatemala',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false
-});
-
-const parseDate = (value: string) => {
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? null : date;
-};
-
-export function formatTimeoutDateTime(value: string | null): string | null {
-    if (!value) return null;
-    const date = parseDate(value);
-    return date ? dateTimeFormatter.format(date) : value;
-}
-
-export function formatTimeoutTime(value: string | null): string | null {
-    if (!value) return null;
-    const date = parseDate(value);
-    return date ? timeFormatter.format(date) : value;
-}
-
 export function formatMinutes(totalMinutes: number): string {
     const hours = Math.floor(totalMinutes / 60);
     const minutes = totalMinutes % 60;

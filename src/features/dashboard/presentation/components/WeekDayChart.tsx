@@ -16,7 +16,7 @@ export function WeekDayChart({ data }: Props) {
                     <BarChart data={data} margin={{ top: 4, right: 12, left: 4, bottom: 0 }}>
                         <CartesianGrid vertical={false} stroke="var(--color-line)" />
                         <XAxis
-                            dataKey="label"
+                            dataKey="date"
                             axisLine={{ stroke: 'var(--color-line-strong)' }}
                             tickLine={false}
                             tick={AXIS_TICK}
