@@ -1,15 +1,15 @@
 import { ActionsMenu } from "@/features/shared/shared";
-import { formatDurationHours, formatTimeoutDateTime, StoppedLineChronometer, type WeeklyPlanTaskTimeout } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
+import { formatDurationHours, formatTimeoutDateTime, StoppedLineChronometer, type TimeoutsAccess, type WeeklyPlanTaskTimeout } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
 import { PencilIcon, Trash2Icon } from "lucide-react";
 
 type Props = {
     timeout: WeeklyPlanTaskTimeout;
-    editable: boolean;
+    access: TimeoutsAccess;
     onEdit: (timeout: WeeklyPlanTaskTimeout) => void;
     onDelete: (timeout: WeeklyPlanTaskTimeout) => void;
 }
 
-export function TimeoutRow({ timeout, editable, onEdit, onDelete }: Props) {
+export function TimeoutRow({ timeout, access, onEdit, onDelete }: Props) {
     return (
         <tr className={`tbody-tr ${timeout.is_open ? 'bg-[#a3402f]/4' : ''}`}>
             <td className="px-5 py-3.5">
@@ -39,12 +39,12 @@ export function TimeoutRow({ timeout, editable, onEdit, onDelete }: Props) {
                 <p className="truncate text-sm text-ink">{timeout.user_name}</p>
             </td>
 
-            {editable && (
+            {access !== 'none' && (
                 <td className="px-3 py-3.5 text-right">
                     <ActionsMenu
                         items={[
-                            { label: "Editar", permission: "weekly-plan-tasks.execute", icon: <PencilIcon />, onClick: () => onEdit(timeout) },
-                            { label: "Eliminar", permission: "weekly-plan-tasks.execute", icon: <Trash2Icon />, onClick: () => onDelete(timeout), danger: true },
+                            { label: access === 'dates' ? "Corregir fechas" : "Editar", permission: "weekly-plan-tasks.execute", icon: <PencilIcon />, onClick: () => onEdit(timeout) },
+                            ...(access === 'full' ? [{ label: "Eliminar", permission: "weekly-plan-tasks.execute" as const, icon: <Trash2Icon />, onClick: () => onDelete(timeout), danger: true }] : []),
                         ]}
                     />
                 </td>

@@ -8,6 +8,15 @@ export type WeeklyPlanTaskTimeoutForm = {
     observation: string | null;
 }
 
+export type WeeklyPlanTaskTimeoutUpdateForm = WeeklyPlanTaskTimeoutForm & {
+    start_date: string;
+    end_date: string | null;
+}
+
+export type WeeklyPlanTaskTimeoutUpdatePayload = Partial<WeeklyPlanTaskTimeoutUpdateForm>;
+
+export type TimeoutsAccess = 'full' | 'dates' | 'none';
+
 export type WeeklyPlanTaskTimeoutEndForm = {
     observation: string | null;
 }

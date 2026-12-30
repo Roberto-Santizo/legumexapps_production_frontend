@@ -1,6 +1,6 @@
 import { ApiResponseSchema } from "@/features/shared/shared";
 import { isAxiosError, type AxiosInstance } from "axios";
-import { WeeklyPlanTaskTimeoutsResponseSchema, type WeeklyPlanTaskTimeout, type WeeklyPlanTaskTimeoutDatasource, type WeeklyPlanTaskTimeoutEndForm, type WeeklyPlanTaskTimeoutForm } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
+import { WeeklyPlanTaskTimeoutsResponseSchema, type WeeklyPlanTaskTimeout, type WeeklyPlanTaskTimeoutDatasource, type WeeklyPlanTaskTimeoutEndForm, type WeeklyPlanTaskTimeoutForm, type WeeklyPlanTaskTimeoutUpdatePayload } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
 
 export class WeeklyPlanTaskTimeoutDatasourceImpl implements WeeklyPlanTaskTimeoutDatasource {
     constructor(private api: AxiosInstance, private url = '/weekly-plan-task-timeouts', private tasksUrl = '/weekly-plan-tasks') { }
@@ -59,7 +59,7 @@ export class WeeklyPlanTaskTimeoutDatasourceImpl implements WeeklyPlanTaskTimeou
         }
     }
 
-    async updateWeeklyPlanTaskTimeoutById(id: string, payload: WeeklyPlanTaskTimeoutForm): Promise<string> {
+    async updateWeeklyPlanTaskTimeoutById(id: string, payload: WeeklyPlanTaskTimeoutUpdatePayload): Promise<string> {
         try {
             const url = `${this.url}/${id}`;
             const { data } = await this.api.patch(url, payload);

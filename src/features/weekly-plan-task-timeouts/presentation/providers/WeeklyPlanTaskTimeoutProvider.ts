@@ -1,4 +1,4 @@
-import { type WeeklyPlanTaskTimeout, type WeeklyPlanTaskTimeoutEndForm, type WeeklyPlanTaskTimeoutForm, type WeeklyPlanTaskTimeoutRepository } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
+import { type WeeklyPlanTaskTimeout, type WeeklyPlanTaskTimeoutEndForm, type WeeklyPlanTaskTimeoutForm, type WeeklyPlanTaskTimeoutRepository, type WeeklyPlanTaskTimeoutUpdatePayload } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
 import { WeeklyPlanTaskTimeoutDatasourceImpl, WeeklyPlanTaskTimeoutRepositoryImpl } from "@/features/weekly-plan-task-timeouts/infrastructure/infrastructure";
 import api from "@/config/http/axios";
 
@@ -17,7 +17,7 @@ export class WeeklyPlanTaskTimeoutProvider {
         return this.repository.endWeeklyPlanTaskTimeout(id, payload);
     }
 
-    updateWeeklyPlanTaskTimeoutById(id: string, payload: WeeklyPlanTaskTimeoutForm): Promise<string> {
+    updateWeeklyPlanTaskTimeoutById(id: string, payload: WeeklyPlanTaskTimeoutUpdatePayload): Promise<string> {
         return this.repository.updateWeeklyPlanTaskTimeoutById(id, payload);
     }
 

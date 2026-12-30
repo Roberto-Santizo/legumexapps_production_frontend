@@ -7,7 +7,7 @@ export function useSearchableTaskFilters(onFiltersChange?: () => void) {
     const [selectedLine, setSelectedLine] = useState<Option | null>(null);
     const [selectedSku, setSelectedSku] = useState<Option | null>(null);
 
-    const hasFilters = selectedLine !== null || selectedSku !== null;
+    const hasFilters = selectedLine !== null || selectedSku !== null || filters.status !== '';
 
     const handleLineChange = (option: Option | null) => {
         setSelectedLine(option);
@@ -21,6 +21,11 @@ export function useSearchableTaskFilters(onFiltersChange?: () => void) {
         onFiltersChange?.();
     }
 
+    const handleStatusChange = (status: string) => {
+        setFilters({ status });
+        onFiltersChange?.();
+    }
+
     const handleClearFilters = () => {
         setSelectedLine(null);
         setSelectedSku(null);
@@ -28,5 +33,5 @@ export function useSearchableTaskFilters(onFiltersChange?: () => void) {
         onFiltersChange?.();
     }
 
-    return { filters, selectedLine, selectedSku, hasFilters, handleLineChange, handleSkuChange, handleClearFilters };
+    return { filters, selectedLine, selectedSku, hasFilters, handleLineChange, handleSkuChange, handleStatusChange, handleClearFilters };
 }

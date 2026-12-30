@@ -2,15 +2,15 @@ import { SelectFormField, TextAreaFormField, usePermissions } from "@/features/s
 import { timeoutOptions, timeoutProvider } from "@/features/timeouts/timeouts";
 import { toNullableText, type WeeklyPlanTaskTimeoutForm } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
 import { useQuery } from "@tanstack/react-query";
-import type { Control, FieldErrors, UseFormRegister } from "react-hook-form";
+import type { Control, Path, UseFormRegister } from "react-hook-form";
 
-type Props = {
-    register: UseFormRegister<WeeklyPlanTaskTimeoutForm>;
-    errors: FieldErrors<WeeklyPlanTaskTimeoutForm>;
-    control: Control<WeeklyPlanTaskTimeoutForm>;
+type Props<T extends WeeklyPlanTaskTimeoutForm> = {
+    register: UseFormRegister<T>;
+    errors: Partial<Record<keyof WeeklyPlanTaskTimeoutForm, { message?: string }>>;
+    control: Control<T>;
 }
 
-export function WeeklyPlanTaskTimeoutFormComponent({ register, errors, control }: Props) {
+export function WeeklyPlanTaskTimeoutFormComponent<T extends WeeklyPlanTaskTimeoutForm>({ register, errors, control }: Props<T>) {
     const { hasPermission } = usePermissions();
 
     const { data, isLoading } = useQuery({
@@ -25,8 +25,8 @@ export function WeeklyPlanTaskTimeoutFormComponent({ register, errors, control }
 
     return (
         <>
-            <SelectFormField<WeeklyPlanTaskTimeoutForm>
-                name="timeout_id"
+            <SelectFormField<T>
+                name={"timeout_id" as Path<T>}
                 label="Tipo de tiempo muerto"
                 control={control}
                 validation={{ required: 'El tipo de tiempo muerto es obligatorio' }}
@@ -35,9 +35,9 @@ export function WeeklyPlanTaskTimeoutFormComponent({ register, errors, control }
                 errorMessage={errors.timeout_id?.message}
             />
 
-            <TextAreaFormField<WeeklyPlanTaskTimeoutForm>
+            <TextAreaFormField<T>
                 label="Observación"
-                name="observation"
+                name={"observation" as Path<T>}
                 placeholder="Opcional. Ej. Se trabó la banda transportadora"
                 register={register}
                 validation={{

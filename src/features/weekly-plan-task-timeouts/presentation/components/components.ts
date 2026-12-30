@@ -11,5 +11,6 @@ export * from './EndTimeoutButton';
 export * from './TimeoutRow';
 export * from './TimeoutsTotalsRow';
 export * from './WeeklyPlanTaskTimeoutsPanel';
+export * from './WeeklyPlanTaskTimeoutDateFields';
 export * from './ModalUpdateWeeklyPlanTaskTimeout';
 export * from './TimeoutHoursStat';

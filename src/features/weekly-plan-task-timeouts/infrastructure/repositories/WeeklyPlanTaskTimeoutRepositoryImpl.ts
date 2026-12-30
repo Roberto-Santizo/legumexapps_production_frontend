@@ -1,4 +1,4 @@
-import type { WeeklyPlanTaskTimeout, WeeklyPlanTaskTimeoutDatasource, WeeklyPlanTaskTimeoutEndForm, WeeklyPlanTaskTimeoutForm, WeeklyPlanTaskTimeoutRepository } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
+import type { WeeklyPlanTaskTimeout, WeeklyPlanTaskTimeoutDatasource, WeeklyPlanTaskTimeoutEndForm, WeeklyPlanTaskTimeoutForm, WeeklyPlanTaskTimeoutRepository, WeeklyPlanTaskTimeoutUpdatePayload } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
 
 export class WeeklyPlanTaskTimeoutRepositoryImpl implements WeeklyPlanTaskTimeoutRepository {
     constructor(private datasource: WeeklyPlanTaskTimeoutDatasource) { }
@@ -15,7 +15,7 @@ export class WeeklyPlanTaskTimeoutRepositoryImpl implements WeeklyPlanTaskTimeou
         return this.datasource.endWeeklyPlanTaskTimeout(id, payload);
     }
 
-    updateWeeklyPlanTaskTimeoutById(id: string, payload: WeeklyPlanTaskTimeoutForm): Promise<string> {
+    updateWeeklyPlanTaskTimeoutById(id: string, payload: WeeklyPlanTaskTimeoutUpdatePayload): Promise<string> {
         return this.datasource.updateWeeklyPlanTaskTimeoutById(id, payload);
     }
 

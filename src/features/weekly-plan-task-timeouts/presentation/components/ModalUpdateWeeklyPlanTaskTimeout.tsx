@@ -1,5 +1,5 @@
 import { CustomFilledButton, CustomForm, getQueryParam, handleDeleteQueryParam, InformationField, Modal, queryParamExists } from "@/features/shared/shared";
-import { formatTimeoutDateTime, TimeoutNotice, useUpdateWeeklyPlanTaskTimeout, weeklyPlanTaskTimeoutProvider, weeklyPlanTaskTimeoutsQueryKey, WeeklyPlanTaskTimeoutFormComponent, type WeeklyPlanTaskTimeoutForm } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
+import { formatDurationHours, TimeoutNotice, toTimeoutUpdateForm, useUpdateWeeklyPlanTaskTimeout, weeklyPlanTaskTimeoutProvider, weeklyPlanTaskTimeoutsQueryKey, WeeklyPlanTaskTimeoutDateFields, WeeklyPlanTaskTimeoutFormComponent, type WeeklyPlanTaskTimeoutUpdateForm } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -7,9 +7,10 @@ import { useEffect } from "react";
 
 type Props = {
     weeklyPlanTaskId: string;
+    datesOnly: boolean;
 }
 
-export function ModalUpdateWeeklyPlanTaskTimeout({ weeklyPlanTaskId }: Props) {
+export function ModalUpdateWeeklyPlanTaskTimeout({ weeklyPlanTaskId, datesOnly }: Props) {
     const location = useLocation();
     const navigate = useNavigate();
     const timeoutId = getQueryParam(location, 'editTaskTimeout') ?? '';
@@ -33,25 +34,26 @@ export function ModalUpdateWeeklyPlanTaskTimeout({ weeklyPlanTaskId }: Props) {
         clearErrors,
         control,
         formState: { errors }
-    } = useForm<WeeklyPlanTaskTimeoutForm>();
+    } = useForm<WeeklyPlanTaskTimeoutUpdateForm>();
 
     useEffect(() => {
         if (show && timeout) {
-            setValues({ timeout_id: timeout.timeout_id, observation: timeout.observation ?? '' });
+            setValues(toTimeoutUpdateForm(timeout));
             clearErrors();
         }
     }, [show, timeout, setValues, clearErrors]);
 
     const { updateTimeout, isUpdating } = useUpdateWeeklyPlanTaskTimeout({
-        timeoutId,
+        timeout,
         weeklyPlanTaskId,
+        datesOnly,
         onSuccess: closeModal
     });
 
-    const onSubmit = (form: WeeklyPlanTaskTimeoutForm) => updateTimeout(form);
+    const onSubmit = (form: WeeklyPlanTaskTimeoutUpdateForm) => updateTimeout(form);
 
     return (
-        <Modal modal={show} closeModal={closeModal} title="Editar tiempo muerto" width="sm:max-w-lg">
+        <Modal modal={show} closeModal={closeModal} title={datesOnly ? 'Corregir fechas del tiempo muerto' : 'Editar tiempo muerto'} width="sm:max-w-lg">
             {isLoading && (
                 <div className="h-40 animate-pulse rounded-xl bg-canvas motion-reduce:animate-none" />
             )}
@@ -67,15 +69,15 @@ export function ModalUpdateWeeklyPlanTaskTimeout({ weeklyPlanTaskId }: Props) {
             {timeout && (
                 <div className="space-y-5">
                     <dl className="grid grid-cols-2 gap-x-8 gap-y-3 rounded-xl border border-line bg-surface px-5 py-4">
-                        <InformationField label="Inicio" value={formatTimeoutDateTime(timeout.start_date) ?? '—'} mono />
-                        <InformationField label="Fin" value={formatTimeoutDateTime(timeout.end_date) ?? 'En curso'} mono />
+                        {datesOnly && <InformationField label="Tipo" value={timeout.timeout_name} />}
                         <InformationField label="Registró" value={timeout.user_name} />
+                        <InformationField label="Duración" value={timeout.duration_hours === null ? 'En curso' : formatDurationHours(timeout.duration_hours)} mono />
                     </dl>
 
                     <CustomForm onSubmit={handleSubmit(onSubmit)} className="border-none p-0 shadow-none">
-                        <WeeklyPlanTaskTimeoutFormComponent register={register} errors={errors} control={control} />
+                        {!datesOnly && <WeeklyPlanTaskTimeoutFormComponent register={register} errors={errors} control={control} />}
 
-                        <p className="text-xs text-ink-subtle">Las horas de inicio y fin no se modifican.</p>
+                        <WeeklyPlanTaskTimeoutDateFields register={register} errors={errors} isOpen={timeout.is_open} />
 
                         <CustomFilledButton type="submit" label="Guardar cambios" disabled={isUpdating} fullWitdh />
                     </CustomForm>

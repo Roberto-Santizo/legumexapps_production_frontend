@@ -1,5 +1,5 @@
 import { handleSetQueryParam } from "@/features/shared/shared";
-import { EndTimeoutButton, findOpenTimeout, StoppedLineBanner, sumClosedTimeoutHours, TimeoutRow, TimeoutsTotalsRow, useDeleteWeeklyPlanTaskTimeout, weeklyPlanTaskTimeoutProvider, weeklyPlanTaskTimeoutsQueryKey, type WeeklyPlanTaskTimeout } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
+import { EndTimeoutButton, findOpenTimeout, StoppedLineBanner, sumClosedTimeoutHours, TimeoutRow, TimeoutsTotalsRow, useDeleteWeeklyPlanTaskTimeout, weeklyPlanTaskTimeoutProvider, weeklyPlanTaskTimeoutsQueryKey, type TimeoutsAccess, type WeeklyPlanTaskTimeout } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -13,10 +13,12 @@ const HEADERS = [
 
 type Props = {
     weeklyPlanTaskId: string;
-    editable: boolean;
+    access: TimeoutsAccess;
 }
 
-export function WeeklyPlanTaskTimeoutsPanel({ weeklyPlanTaskId, editable }: Props) {
+export function WeeklyPlanTaskTimeoutsPanel({ weeklyPlanTaskId, access }: Props) {
+    const editable = access === 'full';
+    const hasActions = access !== 'none';
     const navigate = useNavigate();
     const location = useLocation();
     const { handleDeleteTimeout } = useDeleteWeeklyPlanTaskTimeout(weeklyPlanTaskId);
@@ -39,7 +41,7 @@ export function WeeklyPlanTaskTimeoutsPanel({ weeklyPlanTaskId, editable }: Prop
             <div className="flex items-baseline justify-between gap-4">
                 <h2 className="text-sm font-semibold text-ink">Tiempos muertos</h2>
                 {!editable && (
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-subtle">Solo lectura</p>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-subtle">{hasActions ? 'Solo fechas' : 'Solo lectura'}</p>
                 )}
             </div>
 
@@ -86,7 +88,7 @@ export function WeeklyPlanTaskTimeoutsPanel({ weeklyPlanTaskId, editable }: Prop
                                         {header.label}
                                     </th>
                                 ))}
-                                {editable && <th className="px-3 py-3"><span className="sr-only">Acciones</span></th>}
+                                {hasActions && <th className="px-3 py-3"><span className="sr-only">Acciones</span></th>}
                             </tr>
                         </thead>
 
@@ -95,7 +97,7 @@ export function WeeklyPlanTaskTimeoutsPanel({ weeklyPlanTaskId, editable }: Prop
                                 <TimeoutRow
                                     key={timeout.id}
                                     timeout={timeout}
-                                    editable={editable}
+                                    access={access}
                                     onEdit={handleEdit}
                                     onDelete={(item) => handleDeleteTimeout(String(item.id))}
                                 />
@@ -103,7 +105,7 @@ export function WeeklyPlanTaskTimeoutsPanel({ weeklyPlanTaskId, editable }: Prop
                         </tbody>
 
                         <tfoot>
-                            <TimeoutsTotalsRow count={data.length} closedHours={sumClosedTimeoutHours(data)} editable={editable} />
+                            <TimeoutsTotalsRow count={data.length} closedHours={sumClosedTimeoutHours(data)} editable={hasActions} />
                         </tfoot>
                     </table>
                 </div>

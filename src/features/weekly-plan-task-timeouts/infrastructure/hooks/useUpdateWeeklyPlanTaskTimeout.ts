@@ -1,20 +1,21 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNotification } from "@/features/shared/shared";
-import { invalidateWeeklyPlanTaskTimeoutQueries, useWeeklyPlanTaskTimeoutErrorHandler, weeklyPlanTaskTimeoutProvider, type WeeklyPlanTaskTimeoutForm } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
+import { invalidateWeeklyPlanTaskTimeoutQueries, useWeeklyPlanTaskTimeoutErrorHandler, toTimeoutDatesPayload, toTimeoutUpdatePayload, weeklyPlanTaskTimeoutProvider, type WeeklyPlanTaskTimeout, type WeeklyPlanTaskTimeoutUpdateForm, type WeeklyPlanTaskTimeoutUpdatePayload } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
 
 type Options = {
-    timeoutId: string;
+    timeout: WeeklyPlanTaskTimeout | null;
     weeklyPlanTaskId: string;
+    datesOnly: boolean;
     onSuccess: () => void;
 }
 
-export function useUpdateWeeklyPlanTaskTimeout({ timeoutId, weeklyPlanTaskId, onSuccess }: Options) {
+export function useUpdateWeeklyPlanTaskTimeout({ timeout, weeklyPlanTaskId, datesOnly, onSuccess }: Options) {
     const notification = useNotification();
     const queryClient = useQueryClient();
     const handleError = useWeeklyPlanTaskTimeoutErrorHandler(weeklyPlanTaskId);
 
     const { mutate, isPending } = useMutation({
-        mutationFn: (payload: WeeklyPlanTaskTimeoutForm) => weeklyPlanTaskTimeoutProvider.updateWeeklyPlanTaskTimeoutById(timeoutId, payload),
+        mutationFn: ({ id, payload }: { id: string; payload: WeeklyPlanTaskTimeoutUpdatePayload }) => weeklyPlanTaskTimeoutProvider.updateWeeklyPlanTaskTimeoutById(id, payload),
         onSuccess: (message) => {
             notification.success(message);
             invalidateWeeklyPlanTaskTimeoutQueries(queryClient, weeklyPlanTaskId);
@@ -23,5 +24,18 @@ export function useUpdateWeeklyPlanTaskTimeout({ timeoutId, weeklyPlanTaskId, on
         onError: (err) => handleError(err.message)
     });
 
-    return { updateTimeout: mutate, isUpdating: isPending };
+    const updateTimeout = (form: WeeklyPlanTaskTimeoutUpdateForm) => {
+        if (!timeout) return;
+
+        const payload = datesOnly ? toTimeoutDatesPayload(timeout, form) : toTimeoutUpdatePayload(timeout, form);
+
+        if (Object.keys(payload).length === 0) {
+            notification.information('No hay cambios para guardar');
+            return;
+        }
+
+        mutate({ id: String(timeout.id), payload });
+    };
+
+    return { updateTimeout, isUpdating: isPending };
 }

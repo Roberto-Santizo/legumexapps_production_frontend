@@ -6,7 +6,7 @@ import { ModalUpdateWeeklyPlanTaskProductRecord } from "@/features/weekly-plan-t
 import { WeeklyPlanTaskGrnRecordsPanel } from "@/features/weekly-plan-task-grn-records/weekly-plan-task-grn-records";
 import { useLineByCode } from "@/features/lines/lines";
 import { WeeklyPlanTaskEmployeesRoster } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
-import { ModalEndWeeklyPlanTaskTimeout, ModalUpdateWeeklyPlanTaskTimeout, WeeklyPlanTaskTimeoutsPanel } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
+import { getTimeoutsAccess, ModalEndWeeklyPlanTaskTimeout, ModalUpdateWeeklyPlanTaskTimeout, WeeklyPlanTaskTimeoutsPanel } from "@/features/weekly-plan-task-timeouts/weekly-plan-task-timeouts";
 import { WeeklyPlanTaskCaptureRecordsPanel, WeeklyPlanTaskHeader, WeeklyPlanTaskProductionProgress, weeklyPlanTaskProvider, WeeklyPlanTaskSummaryAside } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -23,6 +23,7 @@ export function ShowWeeklyPlanTask() {
 
     const line = useLineByCode(data?.line_code ?? '');
     const captureType = line.data?.capture_type;
+    const timeoutsAccess = getTimeoutsAccess(data?.status ?? 0, hasPermission('weekly-plan-tasks.execute'));
 
     if (isLoading) return <Loading />
     if (isError) return <ErrorComponent message={error.message} />
@@ -38,7 +39,7 @@ export function ShowWeeklyPlanTask() {
                     {captureType === 'product' && <WeeklyPlanTaskGrnRecordsPanel weeklyPlanTaskId={id!} />}
                     <WeeklyPlanTaskCaptureRecordsPanel task={data} captureType={captureType} isLoading={line.isLoading} />
                     <WeeklyPlanTaskEmployeesRoster taskId={id!} lineCode={data.line_code} editable={false} />
-                    <WeeklyPlanTaskTimeoutsPanel weeklyPlanTaskId={id!} editable={data.status === 4 && hasPermission('weekly-plan-tasks.execute')} />
+                    <WeeklyPlanTaskTimeoutsPanel weeklyPlanTaskId={id!} access={timeoutsAccess} />
                     <WeeklyPlanTaskObservationsPanel weeklyPlanTaskId={id!} />
                 </div>
             </div>
@@ -48,7 +49,7 @@ export function ShowWeeklyPlanTask() {
             <ModalUpdateWeeklyPlanTaskLotRecord />
             <ModalUpdateWeeklyPlanTaskProductRecord />
             <ModalEndWeeklyPlanTaskTimeout />
-            <ModalUpdateWeeklyPlanTaskTimeout weeklyPlanTaskId={id!} />
+            <ModalUpdateWeeklyPlanTaskTimeout weeklyPlanTaskId={id!} datesOnly={timeoutsAccess === 'dates'} />
         </div>
     )
 }

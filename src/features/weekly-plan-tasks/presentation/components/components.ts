@@ -19,6 +19,7 @@ export * from './DrawerTasksLoadingState';
 export * from './DrawerTasksEmptyState';
 export * from './TasksFiltersFooter';
 export * from './TasksSearchableFilters';
+export * from './TaskStatusFilter';
 export * from './WeeklyPlanTaskLineGroup';
 export * from './WeeklyPlanTasksSelectionBar';
 export * from './SplitTaskSummary';

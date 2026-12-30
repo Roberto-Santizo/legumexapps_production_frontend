@@ -13,7 +13,7 @@ export function DrawerTasksEmptyState({ filtered, onClear }: Props) {
             </span>
             <div className="space-y-1">
                 <p className="text-sm font-semibold text-ink">Ninguna tarea coincide con los filtros</p>
-                <p className="text-xs text-ink-muted">Prueba con otra línea u otro código de SKU.</p>
+                <p className="text-xs text-ink-muted">Prueba con otra combinación de filtros.</p>
             </div>
             <button
                 type="button"

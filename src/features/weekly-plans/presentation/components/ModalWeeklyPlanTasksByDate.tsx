@@ -10,7 +10,7 @@ export function ModalWeeklyPlanTasksByDate() {
     const navigate = useNavigate();
     const show = queryParamExists(location, 'date');
     const date = getQueryParam(location, 'date')!;
-    const { filters, selectedLine, selectedSku, hasFilters, handleLineChange, handleSkuChange, handleClearFilters } = useSearchableTaskFilters();
+    const { filters, selectedLine, selectedSku, hasFilters, handleLineChange, handleSkuChange, handleStatusChange, handleClearFilters } = useSearchableTaskFilters();
 
     const handleCloseModal = () => {
         handleClearFilters();
@@ -32,10 +32,12 @@ export function ModalWeeklyPlanTasksByDate() {
                 <TasksSearchableFilters
                     selectedLine={selectedLine}
                     selectedSku={selectedSku}
+                    selectedStatus={filters.status}
                     hasFilters={hasFilters}
                     searching={isFetching && !isLoading}
                     onLineChange={handleLineChange}
                     onSkuChange={handleSkuChange}
+                    onStatusChange={handleStatusChange}
                     onClear={handleClearFilters}
                 />
 
