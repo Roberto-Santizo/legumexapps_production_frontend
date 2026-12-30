@@ -40,6 +40,7 @@ export * from './TimelineStep';
 export * from './BulkUploadModal';
 
 export * from './FiltersDrawer';
+export * from './FiltersForm';
 export * from './SignatureFormField';
 export * from './EmployeePhotoLightbox';
 export * from './EmployeePhoto';

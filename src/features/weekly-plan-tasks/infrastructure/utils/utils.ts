@@ -11,5 +11,6 @@ export * from './taskCaptureAction';
 export * from './taskDateTime';
 export * from './weeklyPlanTaskUpdateForm';
 export * from './productionControlExport';
+export * from './packingMaterialDelivery';
 export * from './packingMaterialReturn';
 export * from './taskStatusChange';

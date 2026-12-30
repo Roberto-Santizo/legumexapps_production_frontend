@@ -1,4 +1,4 @@
-import type { WeeklyPlanTask, PackingMaterialReturnForm, PackingMaterialReturnItem, PackingMaterialReturnItemForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { emptyPackingMaterialReturnForm, type PackingMaterialReturnForm, type WeeklyPlanTask, type PackingMaterialReturnItem, type PackingMaterialReturnItemForm } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 
 export const toPackingMaterialReturnItemForms = (items: PackingMaterialReturnItem[]): PackingMaterialReturnItemForm[] =>
     items.map(({ quantity, lote, destination, packing_material_id }) => ({
@@ -7,6 +7,14 @@ export const toPackingMaterialReturnItemForms = (items: PackingMaterialReturnIte
         destination,
         packing_material_id
     }));
+
+export const toPackingMaterialReturnForm = (items: PackingMaterialReturnItem[]): PackingMaterialReturnForm => ({
+    ...emptyPackingMaterialReturnForm,
+    items: toPackingMaterialReturnItemForms(items)
+});
+
+export const getPackingMaterialReturnFormKey = (taskId: string, items: PackingMaterialReturnItem[]): string =>
+    JSON.stringify([taskId, items]);
 
 export const getReturnableItems = (items: PackingMaterialReturnItemForm[]): PackingMaterialReturnItemForm[] =>
     items.filter(item => Number(item.quantity) > 0);
