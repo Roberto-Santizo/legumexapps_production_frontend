@@ -20,7 +20,7 @@ export function AssignDock({ slots, board, allowUnassign, actions }: Props) {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={DOCK_TRANSITION}
-            className="rounded-t-2xl border-t-2 border-brand bg-surface px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_32px_-12px_rgba(35,60,56,0.35)]"
+            className="rounded-t-2xl border border-b-0 border-line-strong bg-surface px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_32px_-12px_rgba(35,60,56,0.35)]"
         >
             <header className="flex flex-wrap items-center gap-2">
                 <p aria-live="polite" className="min-w-40 flex-1 text-sm text-ink-muted">
