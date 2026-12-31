@@ -16,7 +16,6 @@ export function useActivityBoard({ cards, onMove }: Options) {
     const isDragging = draggingKeys.length > 0;
     const activeKeys = isDragging ? draggingKeys : selectedKeys;
     const movingCards = cards.filter((card) => activeKeys.includes(card.key));
-    const selectedCards = cards.filter((card) => selectedKeys.includes(card.key));
 
     const endDrag = () => {
         setDraggingKeys([]);
@@ -56,18 +55,20 @@ export function useActivityBoard({ cards, onMove }: Options) {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOverTarget(undefined);
     };
 
-    const place = (target: BoardTarget) => {
-        const keys = movingCards.filter((card) => !isCardAt(card, target)).map((card) => card.key);
+    const placeKeys = (keys: string[], target: BoardTarget) => {
         if (keys.length > 0) onMove(keys, target);
         clear();
     };
+
+    const place = (target: BoardTarget) =>
+        placeKeys(movingCards.filter((card) => !isCardAt(card, target)).map((card) => card.key), target);
 
     const drop = (event: DragEvent, target: BoardTarget) => {
         event.preventDefault();
         place(target);
     };
 
-    return { movingCards, selectedCards, overTarget, isDragging, isSelected, startDrag, endDrag, toggleSelect, selectMany, unselectMany, hover, leave, drop, place, clear };
+    return { movingCards, overTarget, isDragging, isSelected, startDrag, endDrag, toggleSelect, selectMany, unselectMany, hover, leave, drop, place, placeKeys, clear };
 }
 
 export type ActivityBoardControls = ReturnType<typeof useActivityBoard>;

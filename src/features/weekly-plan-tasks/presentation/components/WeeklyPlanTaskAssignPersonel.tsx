@@ -2,9 +2,9 @@ import { MotionConfig } from "framer-motion";
 import { ErrorComponent, FadeSwitch, Loading, usePermissions } from "@/features/shared/shared";
 import { useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { WeeklyPlanTaskHeader, weeklyPlanTaskProvider } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
+import { AssignPersonelHeader, TaskBackButton, weeklyPlanTaskProvider } from "@/features/weekly-plan-tasks/weekly-plan-tasks";
 import { useLineByCode } from "@/features/lines/lines";
-import { ConfirmByPositionPanel, getStaffMode, hasTaskPositions, WeeklyPlanTaskEmployeesConfirm, WeeklyPlanTaskEmployeesRoster, WeeklyPlanTaskStaffHeader } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
+import { getStaffMode, hasTaskPositions, WeeklyPlanTaskEmployeesConfirm, WeeklyPlanTaskEmployeesRoster, WeeklyPlanTaskStaffHeader } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
 
 export function WeeklyPlanTaskAssignPersonel() {
   const { id } = useParams();
@@ -20,7 +20,12 @@ export function WeeklyPlanTaskAssignPersonel() {
   const lineQuery = useLineByCode(data?.line_code ?? '', Boolean(data));
 
   if (isLoading || lineQuery.isLoading) return <Loading />
-  if (isError) return <ErrorComponent message={error.message} />
+  if (isError) return (
+    <>
+      <TaskBackButton fallback="/planes-semanales" />
+      <ErrorComponent message={error.message} />
+    </>
+  )
   if (data) {
     const mode = getStaffMode(data.status);
     const isWildcard = lineQuery.data?.is_wildcard ?? false;
@@ -28,16 +33,14 @@ export function WeeklyPlanTaskAssignPersonel() {
 
     return (
       <MotionConfig reducedMotion="user">
-        <div className="space-y-6">
-          <WeeklyPlanTaskHeader task={data} />
+        <div className="space-y-4">
+          <AssignPersonelHeader task={data} />
 
-          <FadeSwitch switchKey={mode} className="space-y-6">
+          <FadeSwitch switchKey={mode} className="space-y-4">
             <WeeklyPlanTaskStaffHeader status={data.status} />
 
-            {mode === 'confirm' && showCandidates && canExecute && <ConfirmByPositionPanel taskId={id!} />}
-
             {mode === 'confirm'
-              ? <WeeklyPlanTaskEmployeesConfirm taskId={id!} lineCode={data.line_code} showCandidates={showCandidates} allowUnassigned={isWildcard} />
+              ? <WeeklyPlanTaskEmployeesConfirm taskId={id!} lineCode={data.line_code} showCandidates={showCandidates} canConfirmByPosition={showCandidates && canExecute} allowUnassigned={isWildcard} />
               : <WeeklyPlanTaskEmployeesRoster taskId={id!} lineCode={data.line_code} editable={mode === 'edit' && canExecute} />}
           </FadeSwitch>
         </div>

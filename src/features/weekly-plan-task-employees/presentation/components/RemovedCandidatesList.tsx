@@ -10,29 +10,30 @@ type Props = {
 export function RemovedCandidatesList({ rows, onRestore }: Props) {
     return (
         <Collapse show={rows.length > 0}>
-            <div className="border-t border-line px-3.5 py-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-subtle">Bajas · {rows.length}</p>
+            <section className="rounded-xl border border-line bg-surface px-4 py-3">
+                <h3 className="text-sm font-semibold text-ink">Bajas <span className="font-mono text-ink-muted">{rows.length}</span></h3>
 
-                <ul className="mt-2 space-y-1">
+                <ul className="mt-1 divide-y divide-line">
                     {rows.map(({ candidate }) => (
-                        <li key={candidate.id} className="flex items-center justify-between gap-2">
+                        <li key={candidate.id} className="flex items-center justify-between gap-3 py-1.5">
                             <span className="min-w-0">
-                                <span className="block truncate text-xs text-ink-muted line-through decoration-ink-subtle">{candidate.name}</span>
-                                <span className="block font-mono text-[10.5px] text-ink-subtle">{candidate.code}</span>
+                                <span className="block truncate text-sm text-ink-muted line-through">{candidate.name}</span>
+                                <span className="block font-mono text-xs text-ink-muted">{candidate.code}</span>
                             </span>
 
                             <button
                                 type="button"
                                 onClick={() => onRestore(candidate.id)}
-                                className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-ink-muted transition-colors hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
+                                aria-label={`Restaurar a ${candidate.name}`}
+                                className="inline-flex min-h-11 shrink-0 cursor-pointer touch-manipulation items-center gap-2 rounded-xl px-3 text-sm font-semibold text-brand-ink active:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand"
                             >
-                                <RotateCcwIcon className="size-3" aria-hidden="true" />
+                                <RotateCcwIcon className="size-4" aria-hidden="true" />
                                 Restaurar
                             </button>
                         </li>
                     ))}
                 </ul>
-            </div>
+            </section>
         </Collapse>
     )
 }

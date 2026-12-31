@@ -1,16 +1,17 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNotification } from "@/features/shared/shared";
 import { biometricQueryProvider } from "@/features/biometric-queries/biometric-queries";
-import { buildActivitySlots, buildConfirmBoardCards, buildConfirmBody, ConfirmSummaryBubble, getCardOwnerId, getConfirmBlockReason, getConfirmQuestion, getConfirmSummary, getPreviousConfigurationQuestion, getRemovedCandidates, getSelectedActivityIds, getTakenEmployeeIds, LoadPreviousConfigurationPanel, RemovedCandidatesList, REPLACEMENT_LINE_CODE, StaffActivityBoard, taskAvailableEmployeesQueryKey, TaskEmployeeErrorList, toEmployeeOptions, useCandidateRows, useConfirmTaskEmployees, useLoadPreviousConfiguration, useTaskLineActivities, weeklyPlanTaskEmployeeProvider, type BoardCardActions } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
+import { buildActivitySlots, buildConfirmBoardCards, buildConfirmBody, ConfirmByPositionPanel, ConfirmSummaryBar, getCardOwnerId, getConfirmBlockReason, getConfirmQuestion, getConfirmSummary, getDiscardQuestion, getPreviousConfigurationQuestion, getRemovedCandidates, getSelectedActivityIds, getTakenEmployeeIds, LoadPreviousConfigurationPanel, RemovedCandidatesList, REPLACEMENT_LINE_CODE, StaffActivityBoard, taskAvailableEmployeesQueryKey, TaskEmployeeErrorList, toEmployeeOptions, UnavailableEmployeesAlert, useCandidateRows, useConfirmTaskEmployees, useLoadPreviousConfiguration, useTaskLineActivities, weeklyPlanTaskEmployeeProvider, type BoardCardActions } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
 
 type Props = {
     taskId: string;
     lineCode: string;
     showCandidates: boolean;
+    canConfirmByPosition: boolean;
     allowUnassigned?: boolean;
 }
 
-export function WeeklyPlanTaskEmployeesConfirm({ taskId, lineCode, showCandidates, allowUnassigned = false }: Props) {
+export function WeeklyPlanTaskEmployeesConfirm({ taskId, lineCode, showCandidates, canConfirmByPosition, allowUnassigned = false }: Props) {
     const notification = useNotification();
 
     const candidatesQuery = useQuery({
@@ -63,10 +64,15 @@ export function WeeklyPlanTaskEmployeesConfirm({ taskId, lineCode, showCandidate
         notification.question(title, 'Confirmar', description, () => confirm(buildConfirmBody(rows, additions, replacementEmployees, allowUnassigned)));
     };
 
-    const handleReset = () => {
+    const discardChanges = () => {
         reset();
         clearErrors();
         previousConfiguration.clearUnavailable();
+    };
+
+    const handleReset = () => {
+        const { title, description } = getDiscardQuestion();
+        notification.question(title, 'Descartar', description, discardChanges);
     };
 
     const handleLoadPrevious = () => {
@@ -77,13 +83,18 @@ export function WeeklyPlanTaskEmployeesConfirm({ taskId, lineCode, showCandidate
     };
 
     return (
-        <div className="space-y-6 pb-20">
-            <LoadPreviousConfigurationPanel
-                isPending={previousConfiguration.isPending}
-                disabled={!canLoadPrevious || isPending}
-                unavailable={previousConfiguration.unavailable}
-                onLoad={handleLoadPrevious}
-            />
+        <div className="space-y-4">
+            <div className="flex flex-wrap items-start gap-3">
+                <LoadPreviousConfigurationPanel
+                    isPending={previousConfiguration.isPending}
+                    disabled={!canLoadPrevious || isPending}
+                    onLoad={handleLoadPrevious}
+                />
+
+                {canConfirmByPosition && <ConfirmByPositionPanel taskId={taskId} />}
+            </div>
+
+            <UnavailableEmployeesAlert employees={previousConfiguration.unavailable} />
 
             <TaskEmployeeErrorList title="No se pudo confirmar el personal" errors={errors} />
 
@@ -92,11 +103,10 @@ export function WeeklyPlanTaskEmployeesConfirm({ taskId, lineCode, showCandidate
                 cards={cards}
                 isLoading={isLoadingData}
                 errorMessage={activitiesQuery.error?.message ?? candidatesQuery.error?.message}
-                description="Toca a una o varias personas y pulsa «Colocar aquí» en su actividad, o arrástralas. Para sumar un alta, búscala en la actividad donde trabajará."
                 poolTitle="Por asignar"
                 poolDescription={allowUnassigned
                     ? "Empleados sin actividad. En líneas de comodines pueden confirmarse sin actividad asignada."
-                    : "Candidatos de la línea que aún no tienen actividad. Reemplázalos o dalos de baja desde su tarjeta."}
+                    : "Candidatos de la línea que aún no tienen actividad. Toca a una persona para asignarla, reemplazarla o quitarla."}
                 showPool
                 allowUnassign
                 onMove={assignCards}
@@ -107,15 +117,16 @@ export function WeeklyPlanTaskEmployeesConfirm({ taskId, lineCode, showCandidate
                     onAdd: addAddition,
                 }}
                 poolFooter={<RemovedCandidatesList rows={getRemovedCandidates(rows)} onRestore={restoreCandidate} />}
-            />
-
-            <ConfirmSummaryBubble
-                summary={summary}
-                blockReason={blockReason}
-                hasChanges={hasChanges}
-                isPending={isPending}
-                onConfirm={handleConfirm}
-                onReset={handleReset}
+                summaryBar={
+                    <ConfirmSummaryBar
+                        summary={summary}
+                        blockReason={blockReason}
+                        hasChanges={hasChanges}
+                        isPending={isPending}
+                        onConfirm={handleConfirm}
+                        onReset={handleReset}
+                    />
+                }
             />
         </div>
     )

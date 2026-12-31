@@ -14,6 +14,8 @@ export * from './WeeklyPlanTaskRowComponent';
 export * from './WeeklyPlanTaskAssignPersonel';
 export * from './StatusMessageComponent';
 export * from './WeeklyPlanTaskHeader';
+export * from './TaskBackButton';
+export * from './AssignPersonelHeader';
 export * from './ProductionMeter';
 export * from './DrawerTasksLoadingState';
 export * from './DrawerTasksEmptyState';

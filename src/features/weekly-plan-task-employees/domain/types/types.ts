@@ -67,6 +67,13 @@ export type EmployeeOption = {
     name: string;
     code: string;
     position: string;
+    hasTransaction?: boolean;
+}
+
+export type EmployeePickerGroup = {
+    id: string;
+    label: string;
+    options: EmployeeOption[];
 }
 
 export type ConfirmSummary = {
@@ -114,7 +121,9 @@ export type BoardCardActions = {
 
 export type BoardCardKind = 'candidate' | 'addition';
 
-export type ZoneTone = 'idle' | 'eligible' | 'over' | 'blocked';
+export type TargetTone = 'current' | 'available' | 'over';
+
+export type StaffBoardTab = 'pool' | 'activities';
 
 export type PendingActivityMove = {
     id: number;

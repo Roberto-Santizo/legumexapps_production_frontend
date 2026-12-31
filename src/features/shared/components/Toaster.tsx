@@ -67,7 +67,7 @@ function ToastCard({ toast }: { toast: ToastItem }) {
                                 toast.action?.onClick();
                                 toastStore.dismiss(toast.id);
                             }}
-                            className="mt-2 cursor-pointer rounded-md bg-brand px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-strong"
+                            className="mt-2 min-h-11 cursor-pointer touch-manipulation rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-strong"
                         >
                             {toast.action.label}
                         </button>

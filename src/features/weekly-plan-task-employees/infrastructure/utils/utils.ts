@@ -11,3 +11,4 @@ export * from './boardMotion';
 export * from './boardCardPunch';
 export * from './confirmByPosition';
 export * from './previousConfiguration';
+export * from './employeePicker';

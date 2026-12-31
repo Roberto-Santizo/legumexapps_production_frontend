@@ -1,4 +1,4 @@
-import { findEmployeeById, isFinalMember, type ActivitySlot, type AdditionRow, type BoardCard, type BoardCardKind, type BoardTarget, type CandidateRow, type PendingActivityMove, type WeeklyPlanEmployee, type WeeklyPlanTaskEmployee, type ZoneTone } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
+import { findEmployeeById, isFinalMember, type ActivitySlot, type AdditionRow, type BoardCard, type BoardCardKind, type BoardTarget, type CandidateRow, type PendingActivityMove, type TargetTone, type WeeklyPlanEmployee, type WeeklyPlanTaskEmployee } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
 
 const KEY_SEPARATOR = ':';
 
@@ -98,17 +98,17 @@ export const getMovingKeys = (selectedKeys: string[], key: string): string[] =>
 export const countIncoming = (cards: BoardCard[], target: BoardTarget): number =>
     cards.filter((card) => !isCardAt(card, target)).length;
 
-export const areAllAt = (cards: BoardCard[], target: BoardTarget): boolean =>
-    cards.length > 0 && countIncoming(cards, target) === 0;
+export const canPlaceAt = (cards: BoardCard[], target: BoardTarget): boolean =>
+    countIncoming(cards, target) > 0;
 
-export const canDropOnSlot = (slot: ActivitySlot, cards: BoardCard[]): boolean =>
-    countIncoming(cards, slot.id) > 0;
+export const getTargetTone = (available: boolean, isOver: boolean): TargetTone => {
+    if (!available) return 'current';
 
-export const canDropOnPool = (allowUnassign: boolean, cards: BoardCard[]): boolean =>
-    allowUnassign && countIncoming(cards, null) > 0;
+    return isOver ? 'over' : 'available';
+};
 
-export const formatSelectionCount = (count: number): string =>
-    `${count} ${count === 1 ? 'seleccionado' : 'seleccionados'}`;
+export const formatSelection = (cards: BoardCard[]): string =>
+    cards.length === 1 ? cards[0].name : `${cards.length} personas`;
 
 export const getPendingKeys = (pendingMoves: PendingActivityMove[]): string[] =>
     pendingMoves.map((move) => `${move.id}`);
@@ -116,20 +116,13 @@ export const getPendingKeys = (pendingMoves: PendingActivityMove[]): string[] =>
 export const toPendingMoves = (keys: string[], lineActivityId: number): PendingActivityMove[] =>
     keys.map((key) => ({ id: Number(key), lineActivityId }));
 
-export const getZoneTone = (hasActive: boolean, canDrop: boolean, isOver: boolean, isOrigin: boolean): ZoneTone => {
-    if (!hasActive || isOrigin) return 'idle';
-    if (!canDrop) return 'blocked';
+export const countPlaced = (cards: BoardCard[]): number =>
+    cards.filter((card) => card.activityId !== undefined).length;
 
-    return isOver ? 'over' : 'eligible';
-};
+export const formatPlacedCount = (cards: BoardCard[]): string =>
+    `${countPlaced(cards)} de ${cards.length} con actividad`;
 
-export const formatPlacedCount = (cards: BoardCard[]): string => {
-    const placed = cards.filter((card) => card.activityId !== undefined).length;
-
-    return `${placed} de ${cards.length} con actividad`;
-};
-
-const normalizeSearch = (value: string): string =>
+export const normalizeSearch = (value: string): string =>
     value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
 
 export const filterBoardCards = (cards: BoardCard[], query: string): BoardCard[] => {
@@ -140,6 +133,9 @@ export const filterBoardCards = (cards: BoardCard[], query: string): BoardCard[]
         [card.name, card.code, card.position ?? '', card.tag ?? ''].some((field) => normalizeSearch(field).includes(needle))
     );
 };
+
+export const filterSlotsByCards = (slots: ActivitySlot[], cards: BoardCard[], query: string): ActivitySlot[] =>
+    normalizeSearch(query) === '' ? slots : slots.filter((slot) => cards.some((card) => isCardAt(card, slot.id)));
 
 export const formatBulkActivityMessage = (messages: string[]): string =>
     messages.length === 1 ? messages[0] : `Se cambió la actividad de ${messages.length} empleados`;

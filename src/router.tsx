@@ -30,6 +30,12 @@ export default function AppRouter() {
                     <Route path="/login" element={<Login />} />
                 </Route>
 
+                <Route element={<ProtectedLayout focused />}>
+                    <Route element={<RequirePermission permission="weekly-plan-tasks.view" />}>
+                        <Route path="/planes-semanales/tareas/asignar-personal/:id" element={<WeeklyPlanTaskAssignPersonel />} />
+                    </Route>
+                </Route>
+
                 <Route element={<ProtectedLayout />}>
                     <Route path="/dashboard" element={<Dashboard />} />
 
@@ -137,7 +143,6 @@ export default function AppRouter() {
                     <Route element={<RequirePermission permission="weekly-plan-tasks.view" />}>
                         <Route path="/planes-semanales/tareas/:id" element={<ShowWeeklyPlanTask />} />
                         <Route path="/planes-semanales/tareas/:lineCode/:date" element={<WeeklyPlanTasksDetailsByLineDate />} />
-                        <Route path="/planes-semanales/tareas/asignar-personal/:id" element={<WeeklyPlanTaskAssignPersonel />} />
                     </Route>
 
                     <Route element={<RequirePermission permission="draft-weekly-plans.view" />}>

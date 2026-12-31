@@ -38,17 +38,14 @@ export function WeeklyPlanTaskEmployeesRoster({ taskId, lineCode, editable }: Pr
     return (
         <FadeSwitch switchKey={view}>
             {view === 'board' ? (
-                <div className="space-y-6">
+                <div className="space-y-4">
                     <MissingActivitiesAlert count={missing} editable={editable} />
-                
+
                     <StaffActivityBoard
                         slots={slots}
                         cards={cards}
                         isLoading={activitiesQuery.isLoading}
                         errorMessage={activitiesQuery.error?.message}
-                        description={editable
-                            ? 'Para cambiar de actividad, toca a una o varias personas y pulsa «Colocar aquí» en la nueva actividad, o arrástralas.'
-                            : 'Personal de la tarea en cada actividad de la línea.'}
                         poolTitle="Sin actividad"
                         poolDescription="Asignados antes de las actividades por línea."
                         showPool={missing > 0}

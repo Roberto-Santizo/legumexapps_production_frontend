@@ -1,13 +1,12 @@
-import type { KeyboardEvent, ReactNode } from "react";
+import { useState, type KeyboardEvent, type ReactNode } from "react";
 import { FadeSwitch } from "@/features/shared/shared";
-import { ActivityStation, BoardSelectionHint, formatPlacedCount, getBoardView, getCardsAt, StaffListEmpty, StaffListError, StaffListLoading, UnassignedPool, useActivityBoard, type ActivitySlot, type BoardCard, type BoardCardActions, type BoardTarget, type StationAddConfig } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
+import { ActivityStationList, AssignDock, BoardToolbar, countPlaced, filterBoardCards, formatPlacedCount, getBoardView, getCardsAt, StaffListEmpty, StaffListError, StaffListLoading, UnassignedPool, useActivityBoard, type ActivitySlot, type BoardCard, type BoardCardActions, type BoardTarget, type StaffBoardTab, type StationAddConfig } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
 
 type Props = {
     slots: ActivitySlot[];
     cards: BoardCard[];
     isLoading: boolean;
     errorMessage?: string;
-    description: string;
     poolTitle: string;
     poolDescription: string;
     showPool: boolean;
@@ -18,33 +17,56 @@ type Props = {
     actions?: BoardCardActions;
     addEmployee?: StationAddConfig;
     poolFooter?: ReactNode;
+    summaryBar?: ReactNode;
 }
 
 const NO_ACTIONS: BoardCardActions = {};
 
-export function StaffActivityBoard({ slots, cards, isLoading, errorMessage, description, poolTitle, poolDescription, showPool, allowUnassign = false, readonly = false, pendingKeys, onMove, actions = NO_ACTIONS, addEmployee, poolFooter }: Props) {
-    const board = useActivityBoard({ cards, onMove });
+export function StaffActivityBoard({ slots, cards, isLoading, errorMessage, poolTitle, poolDescription, showPool, allowUnassign = false, readonly = false, pendingKeys, onMove, actions = NO_ACTIONS, addEmployee, poolFooter, summaryBar }: Props) {
+    const [tab, setTab] = useState<StaffBoardTab>('pool');
+    const [query, setQuery] = useState('');
+
+    const handleMove = (keys: string[], target: BoardTarget) => {
+        setQuery('');
+        onMove(keys, target);
+    };
+
+    const board = useActivityBoard({ cards, onMove: handleMove });
     const view = getBoardView(isLoading, errorMessage, slots.length, showPool);
     const ready = view === 'board' || view === 'board-pool';
+    const activeTab = showPool ? tab : 'activities';
+    const isMoving = ready && board.movingCards.length > 0;
+
+    const visibleCards = filterBoardCards(cards, query);
+    const visiblePool = getCardsAt(visibleCards, null);
 
     const handleKeyDown = (event: KeyboardEvent) => {
         if (event.key === 'Escape') board.clear();
     };
 
     return (
-        <section className="space-y-3" onKeyDown={handleKeyDown}>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                <div>
-                    <h3 className="text-sm font-semibold text-ink">Actividades de la línea</h3>
-                    <p className="mt-0.5 text-xs text-ink-muted">{description}</p>
+        <section aria-label="Personal por actividad" onKeyDown={handleKeyDown} className={readonly ? '' : isMoving ? 'pb-[60dvh]' : 'pb-32'}>
+            {ready && readonly && (
+                <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <h2 className="text-base font-semibold text-ink">Personal por actividad</h2>
+                    <span className="font-mono text-sm text-ink-muted">{formatPlacedCount(cards)}</span>
                 </div>
+            )}
 
-                {ready && slots.length > 0 && <span className="font-mono text-xs text-ink-subtle">{formatPlacedCount(cards)}</span>}
-            </div>
+            {ready && !readonly && (
+                <BoardToolbar
+                    tab={activeTab}
+                    onTabChange={setTab}
+                    showPool={showPool}
+                    poolTitle={poolTitle}
+                    poolCount={getCardsAt(cards, null).length}
+                    placedCount={countPlaced(cards)}
+                    query={query}
+                    onQueryChange={setQuery}
+                />
+            )}
 
-            <BoardSelectionHint cards={board.selectedCards} isDragging={board.isDragging} onCancel={board.clear} />
-
-            <FadeSwitch switchKey={view}>
+            <FadeSwitch switchKey={view} className="@container mt-2">
                 {(view === 'loading' || view === 'error') && (
                     <div className="overflow-hidden rounded-xl border border-line bg-surface">
                         {view === 'loading' && <StaffListLoading />}
@@ -61,40 +83,46 @@ export function StaffActivityBoard({ slots, cards, isLoading, errorMessage, desc
                     </div>
                 )}
 
-                {ready && slots.length > 0 && (
-                    <div className={showPool ? 'grid gap-3 lg:grid-cols-[21rem_minmax(0,1fr)] xl:grid-cols-[24rem_minmax(0,1fr)] lg:items-start' : ''}>
-                        {showPool && (
+                {ready && (
+                    <div className="space-y-3">
+                        {showPool && (readonly || activeTab === 'pool') && (
                             <UnassignedPool
-                                cards={getCardsAt(cards, null)}
+                                cards={visiblePool}
+                                query={query}
+                                matchesElsewhere={countPlaced(visibleCards)}
                                 board={board}
-                                title={poolTitle}
                                 description={poolDescription}
-                                allowUnassign={allowUnassign}
                                 readonly={readonly}
                                 pendingKeys={pendingKeys}
-                                actions={actions}
+                                onShowActivities={() => setTab('activities')}
                                 footer={poolFooter}
-                                className="lg:sticky lg:top-4"
                             />
                         )}
 
-                        <ul className="space-y-2">
-                            {slots.map((slot) => (
-                                <ActivityStation
-                                    key={slot.id}
-                                    slot={slot}
-                                    cards={getCardsAt(cards, slot.id)}
-                                    board={board}
-                                    readonly={readonly}
-                                    pendingKeys={pendingKeys}
-                                    actions={actions}
-                                    addEmployee={addEmployee}
-                                />
-                            ))}
-                        </ul>
+                        {(readonly || activeTab === 'activities') && (
+                            <ActivityStationList
+                                slots={slots}
+                                cards={visibleCards}
+                                poolCards={getCardsAt(cards, null)}
+                                poolTitle={poolTitle}
+                                query={query}
+                                board={board}
+                                readonly={readonly}
+                                pendingKeys={pendingKeys}
+                                addEmployee={addEmployee}
+                            />
+                        )}
                     </div>
                 )}
             </FadeSwitch>
+
+            {!readonly && (
+                <div className="fixed inset-x-0 bottom-0 z-30">
+                    {isMoving
+                        ? <AssignDock slots={slots} board={board} allowUnassign={allowUnassign} actions={actions} />
+                        : summaryBar}
+                </div>
+            )}
         </section>
     )
 }

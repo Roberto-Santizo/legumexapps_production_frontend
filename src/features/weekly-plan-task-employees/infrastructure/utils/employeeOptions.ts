@@ -8,6 +8,7 @@ export const toEmployeeOption = (employee: WeeklyPlanEmployee): EmployeeOption =
     name: employee.name,
     code: employee.code,
     position: employee.position,
+    hasTransaction: employee.hasTransaction,
 });
 
 export const toEmployeeOptions = (employees: WeeklyPlanEmployee[], takenIds: Set<string>): EmployeeOption[] =>

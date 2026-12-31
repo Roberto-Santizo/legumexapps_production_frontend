@@ -1,33 +1,34 @@
-import { BoardEmployeeCard, type ActivityBoardControls, type BoardCard, type BoardCardActions } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
+import { EmployeeTile, type ActivityBoardControls, type BoardCard } from "@/features/weekly-plan-task-employees/weekly-plan-task-employees";
 
 type Props = {
     cards: BoardCard[];
     board: ActivityBoardControls;
     readonly: boolean;
     pendingKeys?: string[];
-    actions: BoardCardActions;
-    className?: string;
 }
 
 const NO_KEYS: string[] = [];
 
-export function BoardCardList({ cards, board, readonly, pendingKeys = NO_KEYS, actions, className = 'space-y-1.5' }: Props) {
+export function BoardCardList({ cards, board, readonly, pendingKeys = NO_KEYS }: Props) {
     if (cards.length === 0) return null;
 
     return (
-        <ul className={className}>
-            {cards.map((card) => (
-                <BoardEmployeeCard
-                    key={card.key}
-                    card={card}
-                    selected={board.isSelected(card.key)}
-                    readonly={readonly}
-                    pending={pendingKeys.includes(card.key)}
-                    actions={actions}
-                    onDragStart={(event) => board.startDrag(event, card.key)}
-                    onDragEnd={board.endDrag}
-                    onSelect={() => board.toggleSelect(card.key)}
-                />
+        <ul className="grid gap-2 @lg:grid-cols-2 @4xl:grid-cols-3">
+            {cards.map(({ key, name, code, position, hasTransaction, tag }) => (
+                <li key={key}>
+                    <EmployeeTile
+                        name={name}
+                        code={code}
+                        position={position}
+                        hasTransaction={hasTransaction}
+                        tag={tag}
+                        selected={board.isSelected(key)}
+                        pending={pendingKeys.includes(key)}
+                        onPress={readonly ? undefined : () => board.toggleSelect(key)}
+                        onDragStart={readonly ? undefined : (event) => board.startDrag(event, key)}
+                        onDragEnd={board.endDrag}
+                    />
+                </li>
             ))}
         </ul>
     )
