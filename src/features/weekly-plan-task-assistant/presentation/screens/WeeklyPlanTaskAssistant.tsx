@@ -14,7 +14,7 @@ export function WeeklyPlanTaskAssistant() {
     }
 
     return (
-        <div className="-mx-8 -my-6 flex h-[calc(100%+3rem)] min-h-[32rem] flex-col md:flex-row">
+        <div className="-mx-4 -my-4 flex h-[calc(100%+2rem)] min-h-[24rem] flex-col sm:-mx-6 lg:-mx-8 lg:-my-6 lg:h-[calc(100%+3rem)] lg:min-h-[32rem] md:flex-row">
             <AssistantConversationList
                 conversations={conversations}
                 activeId={activeId}

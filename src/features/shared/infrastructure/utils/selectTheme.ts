@@ -2,7 +2,7 @@ import type { GroupBase, StylesConfig, Theme } from "react-select";
 import type { Option } from "@/features/shared/shared";
 
 export const compactSelectStyles: StylesConfig<Option, false, GroupBase<Option>> = {
-    control: (base) => ({ ...base, minHeight: 34, fontSize: 14 }),
+    control: (base) => ({ ...base, minHeight: 34, fontSize: 14, '@media (max-width: 639px)': { minHeight: 44, fontSize: 16 } }),
     valueContainer: (base) => ({ ...base, paddingTop: 0, paddingBottom: 0 }),
     dropdownIndicator: (base) => ({ ...base, padding: 6 }),
     clearIndicator: (base) => ({ ...base, padding: 6 }),

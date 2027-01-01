@@ -17,7 +17,7 @@ export function DashboardHeader({ weeklyPlanId, canView, onChange }: Props) {
                 <p className="text-xs font-medium uppercase tracking-[0.08em] text-ink-subtle">
                     Operación de planta{isCurrentWeek ? ' · semana en curso' : ''}
                 </p>
-                <h1 className="mt-1 text-[26px] font-semibold tracking-tight text-ink">
+                <h1 className="mt-1 text-[22px] sm:text-[26px] font-semibold tracking-tight text-ink">
                     {data ? formatWeekTitle(data) : 'Semana actual'}
                 </h1>
                 <p className="mt-1 text-sm text-ink-muted">

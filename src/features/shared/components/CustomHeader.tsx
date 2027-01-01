@@ -1,16 +1,16 @@
 import { Fragment } from "react";
 import { Menu, Transition } from "@headlessui/react";
-import { Bell, LogOut, PanelLeft } from "lucide-react";
+import { LogOut, MenuIcon } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { getBreadcrumb, useLogout } from "@/features/shared/shared";
 import type { RootState } from "@/config/config";
 
 type Props = {
-    onToggleSidebar: () => void;
+    onOpenMenu: () => void;
 }
 
-export function CustomHeader({ onToggleSidebar }: Props) {
+export function CustomHeader({ onOpenMenu }: Props) {
     const { pathname } = useLocation();
     const user = useSelector((state: RootState) => state.auth.user);
     const onLogout = useLogout();
@@ -18,20 +18,22 @@ export function CustomHeader({ onToggleSidebar }: Props) {
     const crumbs = getBreadcrumb(pathname);
 
     return (
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-line bg-surface px-4">
+        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-line bg-surface pl-2 pr-4">
             <button
                 type="button"
-                onClick={onToggleSidebar}
-                className="flex shrink-0 items-center justify-center rounded-md p-1.5 text-ink-muted transition-colors hover:bg-brand-soft hover:text-brand-ink"
+                onClick={onOpenMenu}
+                aria-label="Abrir menú"
+                aria-haspopup="dialog"
+                className="flex size-11 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-brand-soft hover:text-brand-ink focus-visible:outline-2 focus-visible:outline-brand"
             >
-                <PanelLeft className="size-4" />
+                <MenuIcon className="size-5" />
             </button>
 
-            <nav className="flex min-w-0 items-center gap-1.5 text-[13px]">
+            <nav aria-label="Ubicación actual" className="flex min-w-0 flex-1 items-center gap-1.5 text-sm">
                 {crumbs.map((crumb, index) => (
-                    <span key={crumb} className="flex items-center gap-1.5">
+                    <span key={crumb} className={`flex items-center gap-1.5 ${index > 0 ? "shrink-0" : "min-w-0"}`}>
                         {index > 0 && <span className="text-ink-subtle">/</span>}
-                        <span className={index === crumbs.length - 1 ? "font-medium text-ink" : "text-ink-subtle"}>
+                        <span className={`truncate ${index === crumbs.length - 1 ? "font-medium text-ink" : "text-ink-subtle"}`}>
                             {crumb}
                         </span>
                     </span>
@@ -39,16 +41,9 @@ export function CustomHeader({ onToggleSidebar }: Props) {
             </nav>
 
             <div className="ml-auto flex shrink-0 items-center gap-1">
-                <button
-                    type="button"
-                    className="flex items-center justify-center rounded-md p-1.5 text-ink-muted transition-colors hover:bg-brand-soft hover:text-brand-ink"
-                >
-                    <Bell className="size-4" />
-                </button>
-
                 {user && (
                     <Menu as="div" className="relative">
-                        <Menu.Button className="flex size-8 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white ring-2 ring-brand-soft transition-colors hover:bg-brand-strong">
+                        <Menu.Button aria-label="Cuenta" className="flex size-9 cursor-pointer touch-manipulation items-center justify-center rounded-full bg-brand text-xs font-semibold text-white ring-2 ring-brand-soft transition-colors hover:bg-brand-strong">
                             {user.name[0]}
                         </Menu.Button>
 

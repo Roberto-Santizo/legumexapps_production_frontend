@@ -14,11 +14,11 @@ type Props<T extends CapturedRecordMeta> = {
 export function PerformanceRecordRow<T extends CapturedRecordMeta>({ record, editable, onEdit, onDelete, children }: Props<T>) {
     return (
         <tr className="tbody-tr">
-            <td className="whitespace-nowrap px-5 py-3.5 font-mono text-sm tabular-nums text-ink">{record.recorded_at ?? '—'}</td>
+            <td data-label="Hora" className="whitespace-nowrap px-5 py-3.5 font-mono text-sm tabular-nums text-ink">{record.recorded_at ?? '—'}</td>
 
             {children}
 
-            <td className="px-5 py-3.5">
+            <td data-label="Registró" className="px-5 py-3.5">
                 <p className="truncate text-sm text-ink">{record.user_name}</p>
                 <p className="font-mono text-[11px] tabular-nums text-ink-subtle">{record.created_at}</p>
             </td>

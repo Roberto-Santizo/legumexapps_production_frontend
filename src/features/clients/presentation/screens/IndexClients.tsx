@@ -27,9 +27,9 @@ export function IndexClients() {
     if (isLoading) return <Loading />
     if (data) return (
         <div className="space-y-5">
-            <div className="flex justify-between items-center">
+            <div className="screen-header">
                 <Title title="Clientes" subtitle="Listado de clientes registrados" />
-                <div className="flex gap-3">
+                <div className="screen-actions">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
                     <Can permission="clients.manage">
                         <CustomFilledButton

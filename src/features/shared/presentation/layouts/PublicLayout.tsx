@@ -10,7 +10,7 @@ export function PublicLayout() {
   }
 
   return (
-    <main className="print:p-0 print:text-black h-screen bg-linear-to-br from-slate-900 via-blue-900 to-slate-800">
+    <main className="print:p-0 print:text-black min-h-dvh bg-linear-to-br from-slate-900 via-blue-900 to-slate-800">
       <Outlet />
     </main>
   );

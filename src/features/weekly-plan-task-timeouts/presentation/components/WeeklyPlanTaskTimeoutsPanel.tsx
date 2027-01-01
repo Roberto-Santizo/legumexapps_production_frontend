@@ -80,7 +80,7 @@ export function WeeklyPlanTaskTimeoutsPanel({ weeklyPlanTaskId, access }: Props)
 
             {data && data.length > 0 && (
                 <div className="table-wrapper">
-                    <table className="table">
+                    <table className="table stacked-table">
                         <thead className="thead">
                             <tr>
                                 {HEADERS.map(header => (

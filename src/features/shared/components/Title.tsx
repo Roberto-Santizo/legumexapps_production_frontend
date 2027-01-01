@@ -6,7 +6,7 @@ type Props = {
 export function Title({ title, subtitle }: Props) {
     return (
         <div>
-            <h1 className="text-[26px] font-semibold tracking-tight text-ink">
+            <h1 className="text-[22px] sm:text-[26px] font-semibold tracking-tight text-ink">
                 {title}
             </h1>
             <p className="mt-1 text-sm text-ink-muted">

@@ -20,7 +20,7 @@ export function LotRecordsTotalsRow({ summary, columns, editable }: Props) {
                 if (total === undefined) return <td key={column.key} />;
 
                 if (column.key === 'recovery_pct') return (
-                    <td key={column.key} className="whitespace-nowrap px-5 py-3.5">
+                    <td key={column.key} data-label={column.label} className="whitespace-nowrap px-5 py-3.5">
                         <LotRecoveryValue percent={total} emphasis />
                     </td>
                 );
@@ -28,6 +28,7 @@ export function LotRecordsTotalsRow({ summary, columns, editable }: Props) {
                 return (
                     <td
                         key={column.key}
+                        data-label={column.label}
                         className={`whitespace-nowrap px-5 py-3.5 text-right font-mono text-sm tabular-nums ${column.key === 'trimmed_lbs' ? 'font-semibold text-ink' : 'text-ink-muted'}`}
                     >
                         {formatLotRecordValue(column, total)}

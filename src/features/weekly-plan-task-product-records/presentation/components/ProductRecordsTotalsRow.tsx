@@ -22,6 +22,7 @@ export function ProductRecordsTotalsRow({ summary, columns, editable }: Props) {
                 return (
                     <td
                         key={column.key}
+                        data-label={column.label}
                         className={`whitespace-nowrap px-5 py-3.5 text-right font-mono text-sm tabular-nums ${column.key === NET_WEIGHT_FIELD_KEY ? 'font-semibold text-ink' : 'text-ink-muted'}`}
                     >
                         {formatRecordValue(column, total)}

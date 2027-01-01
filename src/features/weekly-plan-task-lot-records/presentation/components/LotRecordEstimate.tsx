@@ -26,14 +26,14 @@ export function LotRecordEstimate({ control, calculatedFields }: Props) {
     return (
         <div className="space-y-3 rounded-xl border border-line bg-canvas/60 p-4">
             {calculatedFields.length > 0 && (
-                <div className="flex divide-x divide-line">
+                <div className="flex flex-col divide-y divide-line sm:flex-row sm:divide-x sm:divide-y-0">
                     {calculatedFields.map(field => {
                         const value = getLotEstimateValue(estimate, field.key);
 
                         return (
-                            <div key={field.id} className="min-w-0 flex-1 px-3 first:pl-0 last:pr-0">
+                            <div key={field.id} className="flex min-w-0 items-center justify-between gap-3 py-2 sm:block sm:flex-1 sm:px-3 sm:py-0 sm:first:pl-0 sm:last:pr-0">
                                 <p className="truncate font-mono text-[10px] uppercase tracking-[0.18em] text-ink-subtle">{field.label}</p>
-                                <p className={`mt-1 font-mono text-lg tabular-nums ${value !== null ? 'text-ink' : 'text-ink-subtle'}`}>
+                                <p className={`font-mono text-lg sm:mt-1 tabular-nums ${value !== null ? 'text-ink' : 'text-ink-subtle'}`}>
                                     {value === null ? '—' : isLotPercentKey(field.key) ? formatPercent(value) : formatPounds(value)}
                                 </p>
                             </div>

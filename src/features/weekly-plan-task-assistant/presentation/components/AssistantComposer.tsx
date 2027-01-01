@@ -34,7 +34,7 @@ export function AssistantComposer({ busy, onSend, onStop }: Props) {
     }
 
     return (
-        <form onSubmit={onSubmit} className="mx-auto w-full max-w-3xl px-6 pb-4">
+        <form onSubmit={onSubmit} className="mx-auto w-full max-w-3xl px-4 pb-4 sm:px-6">
             <div className={`flex items-end gap-2 rounded-2xl border bg-surface p-2 pl-4 transition-colors focus-within:border-brand ${tooLong ? 'border-red-300' : 'border-line-strong'}`}>
                 <label htmlFor="assistant-message" className="sr-only">Pregunta para el asistente</label>
                 <textarea
@@ -44,7 +44,7 @@ export function AssistantComposer({ busy, onSend, onStop }: Props) {
                     onChange={(event) => setText(event.target.value)}
                     onKeyDown={onKeyDown}
                     placeholder="Pregunta por una tarea, un plan, una semana o un rango de fechas"
-                    className="max-h-40 min-h-9 flex-1 resize-none bg-transparent py-1.5 text-[14px] text-ink outline-none field-sizing-content placeholder:text-ink-subtle"
+                    className="max-h-40 min-h-9 min-w-0 flex-1 resize-none bg-transparent py-1.5 text-[14px] text-ink outline-none field-sizing-content placeholder:text-ink-subtle"
                 />
                 {busy ? (
                     <button

@@ -46,7 +46,7 @@ export function WeeklyPlanTaskLotRecordsPanel({ weeklyPlanTaskId, lineCode, edit
 
             {!isLoadingColumns && data && data.length > 0 && (
                 <div className="table-wrapper">
-                    <table className="table">
+                    <table className="table stacked-table">
                         <PerformanceRecordsTableHead columns={columns} editable={editable} />
 
                         <tbody className="tbody">

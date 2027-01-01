@@ -23,9 +23,9 @@ export function IndexCaptureFields() {
     if (isError) return <ErrorComponent message={error.message} />
     if (data) return (
         <div className="space-y-5">
-            <div className="flex items-center justify-between">
+            <div className="screen-header">
                 <Title title="Campos de Captura" subtitle="Catálogo de datos que las líneas pueden registrar" />
-                <div className="flex gap-3">
+                <div className="screen-actions">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
                     <Can permission="capture-fields.manage">
                         <CustomFilledButton

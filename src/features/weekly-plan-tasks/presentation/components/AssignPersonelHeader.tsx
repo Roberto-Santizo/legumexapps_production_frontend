@@ -22,7 +22,7 @@ export function AssignPersonelHeader({ task }: Props) {
             <div className="flex flex-wrap items-center gap-3">
                 <TaskBackButton fallback={`/planes-semanales/${task.weekly_plan_id}`} />
 
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 basis-40">
                     <h1 className="text-xl font-semibold tracking-tight text-ink">Personal de la tarea</h1>
                     <p className="text-sm text-ink-muted">{task.status_message}</p>
                 </div>

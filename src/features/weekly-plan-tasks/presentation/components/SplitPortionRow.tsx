@@ -22,7 +22,7 @@ export function SplitPortionRow({ index, register, errors, canRemove, onRemove }
                 <span className="font-mono text-xs font-semibold tabular-nums text-ink-muted">P{index + 1}</span>
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="flex min-w-0 flex-col gap-1.5">
                 <label htmlFor={boxesId} className="text-xs font-medium text-ink-muted">Cajas</label>
                 <input
                     id={boxesId}
@@ -41,7 +41,7 @@ export function SplitPortionRow({ index, register, errors, canRemove, onRemove }
                 {portionErrors?.boxes && <p className="text-xs text-red-600">{portionErrors.boxes.message}</p>}
             </div>
 
-            <div className="col-start-2 flex flex-col gap-1.5 sm:col-start-auto">
+            <div className="col-start-2 flex min-w-0 flex-col gap-1.5 sm:col-start-auto">
                 <label htmlFor={dateId} className="text-xs font-medium text-ink-muted">Fecha de operación</label>
                 <input
                     id={dateId}

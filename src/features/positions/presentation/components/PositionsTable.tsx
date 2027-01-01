@@ -11,8 +11,8 @@ const headCell = "sticky top-0 z-[1] border-b border-line bg-canvas px-5 py-2.5 
 
 export function PositionsTable({ positions, onShow, onEdit, onRemove }: Props) {
     return (
-        <div className="max-h-[480px] overflow-y-auto overscroll-contain">
-            <table className="w-full border-separate border-spacing-0 text-sm [&_tbody_tr:last-child_td]:border-b-0">
+        <div className="max-h-[480px] overflow-y-auto sm:overscroll-contain">
+            <table className="stacked-table w-full border-separate border-spacing-0 text-sm [&_tbody_tr:last-child_td]:border-b-0">
                 <thead>
                     <tr>
                         <th scope="col" className={headCell}>Código</th>

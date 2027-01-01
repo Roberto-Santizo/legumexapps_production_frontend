@@ -22,7 +22,7 @@ export function DonutSummaryCard({ title, value, total, valueLegend, totalLegend
     ];
 
     return (
-        <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+        <div className="rounded-3xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
             <div className="mb-5">
                 <h3 className="text-lg font-bold text-gray-800">
                     {title}

@@ -23,13 +23,13 @@ export function AssistantChatLoader({ conversationId, onConversationId, onFinish
     )
 
     if (isLoading) return (
-        <div className="flex flex-1 items-start justify-center px-6 py-10">
+        <div className="flex flex-1 items-start justify-center px-4 py-8 sm:px-6 sm:py-10">
             <AssistantThinking />
         </div>
     )
 
     if (isError) return (
-        <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-start gap-3 px-6 py-10">
+        <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-start gap-3 px-4 py-8 sm:px-6 sm:py-10">
             <p className="text-sm text-ink">{error.message || 'No se pudo abrir la conversación'}</p>
             <button
                 type="button"

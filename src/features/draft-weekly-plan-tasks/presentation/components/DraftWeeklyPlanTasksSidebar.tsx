@@ -43,7 +43,7 @@ export function DraftWeeklyPlanTasksSidebar() {
     const closeUpdateModal = () => setTaskId('');
 
     return (
-        <aside className="flex w-full h-dvh hrink-0 flex-col space-y-3 lg:w-80 shadow-xl p-5">
+        <aside className="flex w-full shrink-0 flex-col space-y-3 max-lg:rounded-xl max-lg:border max-lg:border-line max-lg:bg-surface max-lg:p-4 lg:h-dvh lg:w-80 lg:p-5 lg:shadow-xl">
             <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-ink">Tareas</h3>
                 <Can permission="draft-weekly-plans.manage">
@@ -68,7 +68,7 @@ export function DraftWeeklyPlanTasksSidebar() {
                 onClear={handleClearFilters}
             />
 
-            <div className="space-y-3 overflow-y-auto">
+            <div className="space-y-3 lg:overflow-y-auto">
                 {isLoading && (
                     <div className="flex h-40 items-center justify-center">
                         <div className="h-8 w-8 animate-spin rounded-full border-2 border-line border-t-ink" />

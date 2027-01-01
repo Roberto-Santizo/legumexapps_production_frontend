@@ -23,7 +23,7 @@ export function CalendarWeeklyPlan() {
   if (isLoading) return <Loading />
   if (data) return (
     <div className="space-y-5">
-      <div className="flex justify-between items-center">
+      <div className="screen-header">
         <Title title="Calendario" subtitle="Calendario de planificación" />
         <div className="flex items-center gap-3">
           <Can permission="weekly-plan-tasks.manage">

@@ -23,7 +23,7 @@ export function LineFieldsConfiguratorHeader({ captureType, count, onPreview, on
             </div>
 
             {count > 0 && (
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                     <button
                         type="button"
                         onClick={onPreview}

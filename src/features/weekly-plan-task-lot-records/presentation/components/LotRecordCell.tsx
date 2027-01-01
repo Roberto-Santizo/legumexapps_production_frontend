@@ -8,13 +8,13 @@ type Props = {
 
 export function LotRecordCell({ column, record }: Props) {
     if (column.key === 'recovery_pct') return (
-        <td className="whitespace-nowrap px-5 py-3.5">
+        <td data-label={column.label} className="whitespace-nowrap px-5 py-3.5">
             <LotRecoveryValue percent={record.recovery_pct} />
         </td>
     );
 
     if (column.key === 'lot') return (
-        <td className="whitespace-nowrap px-5 py-3.5">
+        <td data-label={column.label} className="whitespace-nowrap px-5 py-3.5">
             {record.lot !== null
                 ? <span className="font-mono text-sm font-semibold text-ink">{record.lot}</span>
                 : <span className="font-mono text-sm text-ink-subtle">—</span>}
@@ -25,13 +25,13 @@ export function LotRecordCell({ column, record }: Props) {
     const tone = value === null ? 'text-ink-subtle' : column.key === 'trimmed_lbs' ? 'text-ink' : 'text-ink-muted';
 
     if (isNumericRecordColumn(column)) return (
-        <td className={`whitespace-nowrap px-5 py-3.5 text-right font-mono text-sm tabular-nums ${tone}`}>
+        <td data-label={column.label} className={`whitespace-nowrap px-5 py-3.5 text-right font-mono text-sm tabular-nums ${tone}`}>
             {formatLotRecordValue(column, value)}
         </td>
     );
 
     return (
-        <td className={`px-5 py-3.5 text-sm ${tone}`}>
+        <td data-label={column.label} className={`px-5 py-3.5 text-sm ${tone}`}>
             <span className="block max-w-56 truncate" title={typeof value === 'string' ? value : undefined}>
                 {formatLotRecordValue(column, value)}
             </span>

@@ -22,7 +22,7 @@ export function ShowActivity() {
             <div className="flex flex-wrap items-start justify-between gap-4">
                 <Title title={data.name} subtitle="Actividad del catálogo" />
 
-                <div className="flex gap-3">
+                <div className="screen-actions">
                     <Can permission="activities.manage">
                         <CustomFilledButton
                             label="Editar"

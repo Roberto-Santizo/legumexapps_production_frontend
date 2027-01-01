@@ -2,7 +2,7 @@ import { Megaphone } from "lucide-react";
 
 export function OutOfPlanTaskNotice() {
     return (
-        <div role="note" className="flex items-center gap-3 border-b border-amber-200 bg-amber-50 px-6 py-3">
+        <div role="note" className="flex items-center gap-3 border-b border-amber-200 bg-amber-50 px-4 py-3 sm:px-6">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
                 <Megaphone className="size-4" />
             </span>

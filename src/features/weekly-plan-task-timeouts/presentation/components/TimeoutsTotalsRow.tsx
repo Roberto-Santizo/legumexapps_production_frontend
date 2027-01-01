@@ -13,7 +13,7 @@ export function TimeoutsTotalsRow({ count, closedHours, editable }: Props) {
                 Total detenido · {count} {count === 1 ? 'tiempo muerto' : 'tiempos muertos'}
             </td>
 
-            <td className="px-5 py-3.5 text-right font-mono text-sm font-semibold tabular-nums text-ink">
+            <td data-label="Duración" className="px-5 py-3.5 text-right font-mono text-sm font-semibold tabular-nums text-ink">
                 {formatDurationHours(closedHours)}
             </td>
 

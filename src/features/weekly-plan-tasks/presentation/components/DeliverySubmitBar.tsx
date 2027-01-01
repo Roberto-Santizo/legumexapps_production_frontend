@@ -8,7 +8,7 @@ type Props = {
 
 export function DeliverySubmitBar({ isPending, disabled, label = "Registrar entrega", pendingLabel = "Registrando…", hint = "Al registrar se genera la boleta de la transacción." }: Props) {
     return (
-        <div className="sticky bottom-0 -mx-6 -mb-6 flex items-center justify-between gap-3 border-t border-line bg-surface px-6 py-4">
+        <div className="sticky bottom-0 -mx-4 -mb-4 flex flex-col gap-3 border-t border-line bg-surface px-4 py-3 sm:-mx-6 sm:-mb-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4">
             <p className="text-[12.5px] text-ink-muted">{hint}</p>
 
             <button

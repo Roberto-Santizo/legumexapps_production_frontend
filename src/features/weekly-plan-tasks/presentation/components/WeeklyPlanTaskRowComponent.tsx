@@ -33,22 +33,22 @@ export function WeeklyPlanTaskRowComponent({ task, captureType, refetch }: Props
 
     return (
         <article
-            className={`grid gap-5 border-l-[3px] px-5 py-5 transition-colors motion-reduce:transition-none sm:grid-cols-[minmax(0,1fr)_13rem_auto] sm:items-center sm:gap-8 `}
+            className={`relative grid gap-4 border-l-[3px] px-4 py-4 sm:px-5 sm:py-5 transition-colors motion-reduce:transition-none sm:grid-cols-[minmax(0,1fr)_13rem_auto] sm:items-center sm:gap-8 `}
         >
             <div className="min-w-0">
-                <div className="flex justify-between items-center">
+                <div className="flex flex-col items-start gap-2 max-sm:pr-10 sm:flex-row sm:items-center sm:justify-between">
 
-                    <h3 className="truncate text-base font-semibold leading-tight tracking-tight text-ink" title={task.sku_name}>
+                    <h3 className="min-w-0 max-w-full text-base sm:truncate font-semibold leading-tight tracking-tight text-ink" title={task.sku_name}>
                         {task.sku_name}
                     </h3>
 
-                    <div className="flex shrink-0 items-center gap-2">
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
                         {isStopped && <StoppedLineTag />}
                         <StatusMessageComponent message={task.status_message} status={task.status} />
                     </div>
                 </div>
 
-                <dl className="mt-3 grid grid-cols-2 gap-x-8 gap-y-3">
+                <dl className="mt-3 grid grid-cols-2 gap-x-4 sm:gap-x-8 gap-y-3">
                     <InformationField label="Código" value={task.sku_code} mono />
                     <InformationField label="Cajas" value={formatNumber(task.boxes)} mono />
                     <InformationField label="Cliente" value={task.sku_client} />
@@ -58,7 +58,7 @@ export function WeeklyPlanTaskRowComponent({ task, captureType, refetch }: Props
             </div>
 
             <div className="sm:text-right">
-                <p className="mt-2 font-mono text-xs tabular-nums text-ink-muted">
+                <p className="font-mono sm:mt-2 text-xs tabular-nums text-ink-muted">
                     {formatNumber(task.produced_boxes)}
                     <span className="text-ink-subtle"> / {formatNumber(task.boxes)} cajas</span>
                 </p>
@@ -69,7 +69,7 @@ export function WeeklyPlanTaskRowComponent({ task, captureType, refetch }: Props
 
             </div>
 
-            <div className="flex items-center gap-1 justify-self-end">
+            <div className="flex items-center gap-1 justify-self-end max-sm:absolute max-sm:right-2 max-sm:top-2">
                 {task.status == 1 && <ActionsMenu items={[statusAction]} />}
 
                 {task.status == 2 && (

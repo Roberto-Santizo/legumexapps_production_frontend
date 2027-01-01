@@ -46,7 +46,7 @@ export function CreateWeeklyPlanTask() {
                 <CustomForm onSubmit={handleSubmit(onSubmit)}>
                     <WeeklyPlanTaskFormComponent register={register} errors={errors} control={control} />
 
-                    <footer className="-mx-8 -mb-8 flex flex-col-reverse gap-3 border-t border-line bg-canvas/60 px-8 py-4 sm:flex-row sm:items-center sm:justify-end">
+                    <footer className="-mx-4 -mb-4 flex flex-col-reverse gap-3 border-t border-line bg-canvas/60 px-4 py-4 sm:-mx-8 sm:-mb-8 sm:px-8 sm:flex-row sm:items-center sm:justify-end">
                         <button
                             type="button"
                             onClick={() => navigate(-1)}

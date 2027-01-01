@@ -31,7 +31,7 @@ export function IndexSkuRawMaterials() {
     if (isLoading) return <Loading />
     if (data) return (
         <div className="space-y-5">
-            <div className="flex justify-between items-center">
+            <div className="screen-header">
                 <Title title="Materias Primas por SKU" subtitle="Listado de materias primas por SKU registradas" />
                 <CustomFilledButton
                     label="Crear Item"

@@ -9,14 +9,14 @@ type Props = {
 
 export function ProductRecordCell({ column, record }: Props) {
     if (column.key === RAW_MATERIAL_FIELD_KEY) return (
-        <td className="px-5 py-3.5">
+        <td data-label={column.label} className="px-5 py-3.5">
             <span className="block max-w-56 truncate text-sm font-semibold text-ink" title={record.raw_material_name}>{record.raw_material_name}</span>
             <span className="block font-mono text-xs text-ink-subtle">{record.raw_material_code}</span>
         </td>
     );
 
     if (column.key === RECIPIENT_FIELD_KEY) return (
-        <td className="px-5 py-3.5">
+        <td data-label={column.label} className="px-5 py-3.5">
             {record.recipient_name === null ? (
                 <span className="text-sm text-ink-subtle">—</span>
             ) : (
@@ -34,13 +34,13 @@ export function ProductRecordCell({ column, record }: Props) {
     const tone = value === null ? 'text-ink-subtle' : column.key === NET_WEIGHT_FIELD_KEY ? 'font-semibold text-ink' : 'text-ink-muted';
 
     if (isNumericRecordColumn(column)) return (
-        <td className={`whitespace-nowrap px-5 py-3.5 text-right font-mono text-sm tabular-nums ${tone}`}>
+        <td data-label={column.label} className={`whitespace-nowrap px-5 py-3.5 text-right font-mono text-sm tabular-nums ${tone}`}>
             {formatRecordValue(column, value)}
         </td>
     );
 
     return (
-        <td className={`px-5 py-3.5 text-sm ${tone}`}>
+        <td data-label={column.label} className={`px-5 py-3.5 text-sm ${tone}`}>
             <span className="block max-w-56 truncate" title={typeof value === 'string' ? value : undefined}>
                 {formatRecordValue(column, value)}
             </span>

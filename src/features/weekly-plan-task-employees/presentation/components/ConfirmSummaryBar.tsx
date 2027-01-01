@@ -17,8 +17,8 @@ export function ConfirmSummaryBar({ summary, blockReason, hasChanges, isPending,
 
     return (
         <section aria-label="Resumen del personal" className="border-t border-line-strong bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
-            <div className="flex items-center gap-3">
-                <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap">
+                <div className="min-w-0 flex-1 basis-full sm:basis-0">
                     <p className="truncate text-sm text-ink-muted">
                         <span className="font-mono text-lg font-semibold tabular-nums text-ink">{summary.finalCount - summary.pendingActivities}</span>
                         {' '}de <span className="font-mono tabular-nums">{summary.finalCount}</span> con actividad
@@ -53,7 +53,7 @@ export function ConfirmSummaryBar({ summary, blockReason, hasChanges, isPending,
                         onClick={onConfirm}
                         disabled={isPending || !ready}
                         isLoading={isPending}
-                        className="min-h-13 shrink-0"
+                        className="min-h-13 shrink-0 max-sm:flex-1"
                     />
                 </Can>
             </div>

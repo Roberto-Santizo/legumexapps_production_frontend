@@ -16,9 +16,9 @@ export function PerformanceHeader({ performance }: Props) {
                 <StatusTag flag={performance.status} />
             </div>
             <dl className="grid grid-cols-3 border-t border-line text-sm [&>div+div]:border-l [&>div+div]:border-line">
-                <div className="flex flex-col justify-center gap-0.5 px-5 py-3.5"><dt className="text-[11px] text-ink-subtle">Rendimiento</dt><dd className="font-mono font-medium tabular-nums text-ink">{formatPerformanceLbs(performance.lbs_performance)}</dd></div>
-                <div className="flex flex-col justify-center gap-0.5 px-5 py-3.5"><dt className="text-[11px] text-ink-subtle">Aceptado</dt><dd className="font-mono font-medium tabular-nums text-ink">{formatAcceptedPercentage(performance.accepted_percentage)}</dd></div>
-                <div className="flex flex-col justify-center gap-0.5 px-5 py-3.5"><dt className="text-[11px] text-ink-subtle">Método de pago</dt><dd className="font-medium text-ink">{paymentMethodLabel(performance.payment_method)}</dd></div>
+                <div className="flex flex-col justify-center gap-0.5 px-3 py-3.5 sm:px-5"><dt className="text-[11px] text-ink-subtle">Rendimiento</dt><dd className="font-mono font-medium tabular-nums text-ink">{formatPerformanceLbs(performance.lbs_performance)}</dd></div>
+                <div className="flex flex-col justify-center gap-0.5 px-3 py-3.5 sm:px-5"><dt className="text-[11px] text-ink-subtle">Aceptado</dt><dd className="font-mono font-medium tabular-nums text-ink">{formatAcceptedPercentage(performance.accepted_percentage)}</dd></div>
+                <div className="flex flex-col justify-center gap-0.5 px-3 py-3.5 sm:px-5"><dt className="text-[11px] text-ink-subtle">Método de pago</dt><dd className="font-medium text-ink">{paymentMethodLabel(performance.payment_method)}</dd></div>
             </dl>
         </header>
     )

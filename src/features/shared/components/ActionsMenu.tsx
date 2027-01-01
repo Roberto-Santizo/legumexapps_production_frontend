@@ -22,10 +22,10 @@ export function ActionsMenu({ items }: Props) {
     if (visibleItems.length === 0) return null;
 
     return (
-        <Menu as="div" className="relative inline-block text-left">
+        <Menu as="div" data-actions-menu className="relative inline-block text-left">
             <MenuButton
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center justify-center rounded-lg p-2 text-ink-muted transition-colors duration-150 hover:bg-canvas hover:text-ink focus:outline-none focus:ring-2 focus:ring-brand/10"
+                className="inline-flex items-center justify-center rounded-lg p-3 text-ink-muted sm:p-2 transition-colors duration-150 hover:bg-canvas hover:text-ink focus:outline-none focus:ring-2 focus:ring-brand/10"
             >
                 <EllipsisVertical size={18} />
             </MenuButton>
@@ -34,7 +34,7 @@ export function ActionsMenu({ items }: Props) {
                 anchor="bottom end"
                 portal
                 transition
-                className="z-20 w-44 origin-top-right rounded-xl border border-line bg-surface p-1 shadow-lg transition duration-150 ease-out [--anchor-gap:6px] focus:outline-none data-closed:scale-95 data-closed:opacity-0"
+                className="z-20 w-52 sm:w-44 origin-top-right rounded-xl border border-line bg-surface p-1 shadow-lg transition duration-150 ease-out [--anchor-gap:6px] focus:outline-none data-closed:scale-95 data-closed:opacity-0"
             >
                 {visibleItems.map((item, index) => (
                     <MenuItem key={index}>
@@ -44,7 +44,7 @@ export function ActionsMenu({ items }: Props) {
                                 e.stopPropagation();
                                 item.onClick();
                             }}
-                            className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors duration-100 [&>svg]:h-4 [&>svg]:w-4 data-focus:outline-none ${item.danger ? "text-red-600 data-focus:bg-red-50" : "text-ink data-focus:bg-canvas"
+                            className={`flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm transition-colors sm:py-2 duration-100 [&>svg]:h-4 [&>svg]:w-4 data-focus:outline-none ${item.danger ? "text-red-600 data-focus:bg-red-50" : "text-ink data-focus:bg-canvas"
                                 }`}
                         >
                             {item.icon}

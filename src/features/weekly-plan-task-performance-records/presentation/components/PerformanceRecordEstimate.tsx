@@ -23,14 +23,14 @@ export function PerformanceRecordEstimate({ control, calculatedFields, poundsPer
 
     return (
         <div className="space-y-2">
-            <div className="flex divide-x divide-line overflow-hidden rounded-xl border border-line bg-canvas/60">
+            <div className="flex flex-col divide-y divide-line overflow-hidden sm:flex-row sm:divide-x sm:divide-y-0 rounded-xl border border-line bg-canvas/60">
                 {calculatedFields.map(field => {
                     const value = getEstimateValue(estimate, field.key);
 
                     return (
-                        <div key={field.id} className="min-w-0 flex-1 px-4 py-3">
+                        <div key={field.id} className="flex min-w-0 items-center justify-between gap-3 px-4 py-2.5 sm:block sm:flex-1 sm:py-3">
                             <p className="truncate font-mono text-[10px] uppercase tracking-[0.18em] text-ink-subtle">{field.label}</p>
-                            <p className="mt-1 text-lg">
+                            <p className="text-lg sm:mt-1">
                                 {field.key === 'difference'
                                     ? <DifferenceValue difference={value} />
                                     : <span className={`font-mono tabular-nums ${value !== null ? 'text-ink' : 'text-ink-subtle'}`}>{value !== null ? formatPounds(value) : '—'}</span>}

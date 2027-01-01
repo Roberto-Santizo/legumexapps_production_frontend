@@ -15,7 +15,7 @@ export function PerformanceRecordsTotalsRow({ summary, columns, editable }: Prop
 
             {columns.map(column => {
                 if (column.key === 'difference') return (
-                    <td key={column.key} className="px-5 py-3.5">
+                    <td key={column.key} data-label={column.label} className="px-5 py-3.5">
                         <DeviationCell difference={summary.totals.difference ?? null} base={summary.comparableTicketWeight} />
                     </td>
                 );
@@ -25,6 +25,7 @@ export function PerformanceRecordsTotalsRow({ summary, columns, editable }: Prop
                 return (
                     <td
                         key={column.key}
+                        data-label={column.label}
                         className={`whitespace-nowrap px-5 py-3.5 text-right font-mono text-sm tabular-nums ${column.key === 'net_weight' ? 'font-semibold text-ink' : 'text-ink-muted'}`}
                     >
                         {formatRecordValue(column, summary.totals[column.key] ?? null)}

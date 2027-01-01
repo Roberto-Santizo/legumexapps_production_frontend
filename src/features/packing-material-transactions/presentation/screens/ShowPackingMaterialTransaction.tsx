@@ -1,6 +1,5 @@
 import { Loading, useNotification } from "@/features/shared/shared";
-import { PackingMaterialTransactionDocument, PackingMaterialTransactionInfoCard, PackingMaterialTransactionItemsTable, packingMaterialTransactionProvider } from "@/features/packing-material-transactions/packing-material-transactions";
-import { PDFViewer } from "@react-pdf/renderer";
+import { PackingMaterialTransactionInfoCard, PackingMaterialTransactionItemsTable, packingMaterialTransactionProvider, TransactionDocumentPreview } from "@/features/packing-material-transactions/packing-material-transactions";
 import { useParams, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { ModalUpdatePackingMaterialTransactionItem, packingMaterialTransactionItemProvider } from "@/features/packing-material-transaction-items/packing-material-transaction-items";
@@ -71,11 +70,7 @@ export function ShowPackingMaterialTransaction() {
                     />
                 </section>
 
-                <section className="h-[calc(100vh-10rem)] overflow-hidden rounded-xl border border-line">
-                    <PDFViewer width="100%" height="100%" showToolbar={false} className="border-0">
-                        <PackingMaterialTransactionDocument transaction={data} items={items.data} />
-                    </PDFViewer>
-                </section>
+                <TransactionDocumentPreview transaction={data} items={items.data} />
             </div>
         </div>
     )

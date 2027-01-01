@@ -41,7 +41,7 @@ export function RawMaterialsBySku() {
 
     if (data) return (
         <section className="space-y-3">
-            <div className="flex justify-between items-center">
+            <div className="flex items-center justify-between gap-3">
                 <h2 className="text-sm font-semibold text-ink">Receta de Materia Prima</h2>
                 <Can permission="sku-raw-materials.manage">
                     <CustomFilledButton
@@ -92,7 +92,7 @@ export function RawMaterialsBySku() {
                     </Tbody>
                 </Table>
             ) : (
-                <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-surface py-10 text-center">
+                <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-surface px-4 py-10 text-center">
                     <PackageSearch className="size-6 text-ink-subtle" />
                     <p className="text-sm text-ink-muted">No hay materias primas registradas</p>
                 </div>

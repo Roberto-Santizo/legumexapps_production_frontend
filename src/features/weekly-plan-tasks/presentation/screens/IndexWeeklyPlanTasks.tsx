@@ -32,7 +32,7 @@ export function IndexWeeklyPlanTasks() {
     if (isLoading) return <Loading />
     if (data) return (
         <div className="space-y-5">
-            <div className="flex justify-between items-center">
+            <div className="screen-header">
                 <Title title="Tareas de Planes Semanales" subtitle="Listado de tareas de planes semanales registradas" />
                 <CustomFilledButton
                     label="Crear Tarea"

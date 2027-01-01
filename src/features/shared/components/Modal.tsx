@@ -37,7 +37,7 @@ export function Modal({
         </Transition.Child>
 
         <div className="fixed inset-0 overflow-y-auto">
-          <div className="flex min-h-full items-center justify-center p-4">
+          <div className="flex min-h-full items-center justify-center p-3 sm:p-4">
 
             <Transition.Child
               as={Fragment}
@@ -49,13 +49,13 @@ export function Modal({
               leaveTo="opacity-0 scale-95 translate-y-2"
             >
               <Dialog.Panel className={`w-full ${width} transform overflow-hidden rounded-xl bg-surface shadow-[0_24px_48px_-12px_rgba(35,60,56,0.28)] ring-1 ring-line transition-all`}>
-                <div className="flex items-center justify-between gap-4 px-6 pb-4 pt-5">
+                <div className="flex items-center justify-between gap-4 px-4 pb-3 pt-4 sm:px-6 sm:pb-4 sm:pt-5">
                   <Dialog.Title className="text-[18px] font-semibold tracking-tight text-ink">{title}</Dialog.Title>
                   <button type="button" onClick={closeModal} aria-label="Cerrar" className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line text-ink-muted transition-colors hover:border-line-strong hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-brand">
                     <XIcon className="size-[18px]" />
                   </button>
                 </div>
-                <div className="max-h-[78vh] overflow-y-auto border-t border-line bg-canvas/50 p-6">
+                <div className="max-h-[78dvh] overflow-y-auto border-t border-line bg-canvas/50 p-4 sm:p-6">
                   {children}
                 </div>
               </Dialog.Panel>

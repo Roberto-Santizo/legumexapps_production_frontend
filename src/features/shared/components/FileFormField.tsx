@@ -37,7 +37,7 @@ export function FileFormField<T extends FieldValues>({ name, control, accept, mu
       {...getRootProps()}
       className={`
         group relative overflow-hidden rounded-2xl border
-        bg-white px-6 py-8
+        bg-white px-4 py-6 sm:px-6 sm:py-8
         transition-all duration-200
         flex flex-col items-center justify-center gap-3
         cursor-pointer

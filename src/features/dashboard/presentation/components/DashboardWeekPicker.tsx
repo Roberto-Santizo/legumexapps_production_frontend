@@ -27,13 +27,13 @@ export function DashboardWeekPicker({ value, isCurrentWeek, onChange }: Props) {
                 </button>
             )}
 
-            <div className="flex items-center gap-1 rounded-xl border border-line bg-surface p-1 shadow-sm">
+            <div className="flex items-center min-w-0 max-w-full gap-1 rounded-xl border border-line bg-surface p-1 max-sm:w-full shadow-sm">
                 <WeekStepButton step="previous" disabled={!previous} onClick={() => previous && onChange(previous.value)} />
                 <select
                     aria-label="Semana del plan"
                     value={hasValue ? value : ''}
                     onChange={event => onChange(event.target.value)}
-                    className="rounded-lg bg-transparent px-2 py-1 text-[13px] font-medium tabular-nums text-ink transition-colors hover:bg-canvas focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
+                    className="min-w-0 rounded-lg bg-transparent max-sm:flex-1 px-2 py-1 text-[13px] font-medium tabular-nums text-ink transition-colors hover:bg-canvas focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
                 >
                     {!hasValue && <option value="" disabled>Selecciona una semana</option>}
                     {options.map(option => (

@@ -31,7 +31,7 @@ export function GrnRecordOption({ grnRecord, access, isDeleting, actions }: Prop
                             <p className="font-mono text-xs tabular-nums text-ink-muted">{grnRecord.entry_date ?? '—'} · {grnRecord.start_time}</p>
                         </div>
 
-                        <dl className="grid grid-cols-3 gap-3 text-xs">
+                        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 text-xs">
                             {grnRecordStats(grnRecord).map(stat => (
                                 <div key={stat.label}>
                                     <dt className="text-ink-subtle">{stat.label}</dt>

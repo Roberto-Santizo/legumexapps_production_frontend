@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { getColumnLabelVars } from "@/features/shared/shared";
 
 export type DashboardTableHeader = {
     label: string;
@@ -13,7 +14,7 @@ type Props = {
 export function DashboardTable({ headers, children }: Props) {
     return (
         <div className="overflow-x-auto">
-            <table className="table">
+            <table className="table stacked-table" style={getColumnLabelVars(headers.map(header => header.label))}>
                 <thead className="thead">
                     <tr>
                         {headers.map(header => (

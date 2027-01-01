@@ -31,10 +31,10 @@ export function IndexLines() {
     if (isError) return <ErrorComponent message={error.message} />
     if (data) return (
         <div className="space-y-5">
-            <div className="flex justify-between items-center">
+            <div className="screen-header">
 
                 <Title title="Líneas" subtitle="Listado de líneas registradas" />
-                <div className="flex gap-3">
+                <div className="screen-actions">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
                     <Can permission="lines.manage">
                         <CustomFilledButton

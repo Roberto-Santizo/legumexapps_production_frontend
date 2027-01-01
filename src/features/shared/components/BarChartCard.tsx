@@ -46,7 +46,7 @@ export function BarChartCard({ title, data, excelColumns = DEFAULT_EXCEL_COLUMNS
 
     return (
         <div className="overflow-hidden rounded-3xl border border-line/70 bg-surface shadow-sm transition-all duration-300 hover:shadow-md">
-            <div className="flex items-center justify-between border-b border-line/70 bg-canvas/30 px-6 py-5">
+            <div className="flex items-center justify-between gap-4 border-b border-line/70 bg-canvas/30 px-4 py-4 sm:px-6 sm:py-5">
                 <div>
                     <h3 className="text-lg font-semibold tracking-tight text-ink">
                         {title}
@@ -63,7 +63,7 @@ export function BarChartCard({ title, data, excelColumns = DEFAULT_EXCEL_COLUMNS
                 />
             </div>
 
-            <div className="p-6">
+            <div className="p-4 sm:p-6">
                 <div className="h-72">
                     <ResponsiveContainer>
                         <BarChart

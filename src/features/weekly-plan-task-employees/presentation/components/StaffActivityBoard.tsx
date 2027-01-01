@@ -45,7 +45,7 @@ export function StaffActivityBoard({ slots, cards, isLoading, errorMessage, pool
     };
 
     return (
-        <section aria-label="Personal por actividad" onKeyDown={handleKeyDown} className={readonly ? '' : isMoving ? 'pb-[60dvh]' : 'pb-32'}>
+        <section aria-label="Personal por actividad" onKeyDown={handleKeyDown} className={readonly ? '' : isMoving ? 'pb-[60dvh]' : 'pb-44 sm:pb-32'}>
             {ready && readonly && (
                 <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                     <h2 className="text-base font-semibold text-ink">Personal por actividad</h2>

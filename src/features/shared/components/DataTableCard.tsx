@@ -24,7 +24,7 @@ export function DataTableCard({ title, data, labelHeader, valueHeader, emptyMess
 
     return (
         <div className="overflow-hidden rounded-3xl border border-line/70 bg-surface shadow-sm transition-all duration-300 hover:shadow-md">
-            <div className="flex items-center justify-between gap-4 border-b border-line/70 bg-canvas/30 px-6 py-5">
+            <div className="flex items-center justify-between gap-4 border-b border-line/70 bg-canvas/30 px-4 py-4 sm:px-6 sm:py-5">
                 <div>
                     <h3 className="text-lg font-semibold tracking-tight text-ink">
                         {title}

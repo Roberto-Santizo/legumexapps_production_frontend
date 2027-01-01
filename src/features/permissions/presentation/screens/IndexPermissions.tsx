@@ -41,7 +41,7 @@ export function IndexPermissions() {
     if (isLoading) return <Loading />
     if (data) return (
         <div className="space-y-5">
-            <div className="flex justify-between items-center">
+            <div className="screen-header">
                 <Title title="Permisos" subtitle="Accesos que se pueden asignar a usuarios con rol Usuario" />
                 <CustomFilledButton
                     label="Crear Permiso"

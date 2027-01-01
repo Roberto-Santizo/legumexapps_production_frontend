@@ -32,7 +32,7 @@ export function AssistantConversationItem({ conversation, active, onSelect, onDe
                 onClick={() => onDelete(conversation)}
                 aria-label="Eliminar conversación"
                 title="Eliminar conversación"
-                className={`absolute top-2 right-1.5 flex size-7 cursor-pointer items-center justify-center rounded-md text-ink-subtle transition hover:bg-red-50 hover:text-red-600 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-brand group-hover:opacity-100 ${active ? 'opacity-100' : 'opacity-0'}`}
+                className={`absolute top-1 right-0.5 flex size-10 md:top-2 md:right-1.5 md:size-7 cursor-pointer items-center justify-center rounded-md text-ink-subtle transition hover:bg-red-50 hover:text-red-600 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-brand group-hover:opacity-100 ${active ? 'opacity-100' : 'opacity-0 pointer-coarse:opacity-100'}`}
             >
                 <Trash2 className="size-3.5" />
             </button>

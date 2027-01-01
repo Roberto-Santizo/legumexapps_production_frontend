@@ -36,7 +36,7 @@ export function LineDependenciesByLine({ id }: Props) {
             {data.length ? (
                 <div className="overflow-hidden rounded-2xl border border-line bg-surface">
                     <div className="border-b border-line px-5 py-4">
-                        <div className="flex items-center gap-2 justify-between">
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div className="flex gap-5 items-center">
 
                                 <WorkflowIcon className="size-4 text-ink-subtle" />
@@ -103,7 +103,7 @@ export function LineDependenciesByLine({ id }: Props) {
                     </ul>
                 </div>
             ) : (
-                <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-line bg-surface py-10 text-center">
+                <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-line bg-surface px-4 py-10 text-center">
                     <WorkflowIcon className="size-6 text-ink-subtle" />
                     <p className="text-sm text-ink-muted">Esta línea no tiene líneas dependientes registradas</p>
                     <Can permission="line-dependencies.manage">

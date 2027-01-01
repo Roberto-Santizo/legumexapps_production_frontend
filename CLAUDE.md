@@ -26,6 +26,15 @@ Path alias: `@/*` → `./src/*` (configured in both `vite.config.ts` and `tsconf
 
 Tailwind v4 CSS-first: design tokens live in `@theme` in `src/index.css` — `canvas` / `surface` / `line` / `line-strong` / `ink` / `ink-muted` / `ink-subtle` (cool neutrals) plus the teal accent `brand` / `brand-strong` (hover) / `brand-soft` (active/selected tint) / `brand-ink` (text on `brand-soft`). `ink` is for text; fills, primary buttons, focus rings/outlines, selected states and meters use `brand`. react-select fields take `theme={brandSelectTheme}` (`shared/infrastructure/utils/selectTheme.ts`). Same file defines the reusable component classes used across screens: `.text_form_field(_error)`, `.form`, `.title` / `.title-2` / `.main_title`, `.table-wrapper` / `.table` / `.thead` / `.thead-th` / `.tbody` / `.tbody-tr` / `.tbody-td`, `.input-filter`, `.loading-sweep`. Prefer these tokens/classes over ad-hoc hex colors.
 
+### Responsive
+
+Every screen must work from 360px. Below `lg` (1024px, `DESKTOP_QUERY` + `useMediaQuery` in `shared/hooks`) `ProtectedLayout` swaps `CustomSideBar` for `MobileNavigation` (`CustomHeader` bar + `SidebarDrawer`); both render `SidebarContent`. `main` padding is `p-4 sm:px-6 lg:px-8 lg:py-6`, `Modal`/`Drawer` bodies are `p-4 sm:p-6` and `CustomForm` is `p-4 sm:p-8`: negative margins that bleed to the edge must use the same breakpoints.
+
+- Screen headers: `.screen-header` wrapping `Title` + `.screen-actions` (stacked on phones).
+- Tables: `.stacked-table` turns each row into a card below `sm`. `Table` and `DashboardTable` label the cells from their headers (up to 10 columns); raw tables add the class and `data-label` on each `<td>`. A cell whose direct child is `ActionsMenu` moves to the top-right corner of the card.
+- Inputs are 16px below `sm` so iOS does not zoom in. Controls revealed on hover also need `pointer-coarse:opacity-100`.
+- PDFs: inline `PDFViewer` only on desktop, `PDFDownloadLink` below `lg` (`TransactionDocumentPreview`).
+
 ## Architecture
 
 Feature-sliced clean architecture. Each feature under `src/features/<kebab-name>/` has three layers:

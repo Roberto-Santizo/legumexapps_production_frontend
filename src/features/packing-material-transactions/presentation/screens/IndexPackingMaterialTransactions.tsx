@@ -21,9 +21,9 @@ export function IndexPackingMaterialTransactions() {
     if (isLoading) return <Loading />
     if (data) return (
         <div className="space-y-5">
-            <div className="flex justify-between items-center">
+            <div className="screen-header">
                 <Title title="Transacciones de Material de Empaque" subtitle="Listado de transacciones de material de empaque registradas" />
-                <div className="flex gap-3">
+                <div className="screen-actions">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
                 </div>
             </div>

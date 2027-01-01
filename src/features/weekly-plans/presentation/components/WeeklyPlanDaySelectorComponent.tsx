@@ -19,7 +19,7 @@ export function WeeklyPlanDaySelectorComponent({ dates, selectedDate, onSelectDa
             aria-label="Días de la semana"
             className="overflow-hidden rounded-2xl border border-line bg-surface"
         >
-            <div className="flex w-full min-w-140 divide-x divide-line overflow-x-auto">
+            <div className="flex w-full divide-x divide-line">
                 {dates.map((date, index) => {
                     const day = parseDateValue(date);
                     const isSelected = date === selectedDate;
@@ -32,7 +32,7 @@ export function WeeklyPlanDaySelectorComponent({ dates, selectedDate, onSelectDa
                             onClick={() => onSelectDate(date)}
                             aria-pressed={isSelected}
                             aria-label={`${WEEK_DAY_LABELS[index]} ${day.getDate()}`}
-                            className="relative flex-1 px-4 py-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/25"
+                            className="relative min-w-0 flex-1 touch-manipulation px-0.5 py-3 sm:px-4 sm:py-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/25"
                         >
                             {isSelected && (
                                 <motion.span
@@ -43,11 +43,11 @@ export function WeeklyPlanDaySelectorComponent({ dates, selectedDate, onSelectDa
                                 />
                             )}
 
-                            <span className={`relative block font-mono text-[10px] uppercase tracking-[0.22em] ${isSelected ? 'text-canvas/70' : 'text-ink-subtle'}`}>
+                            <span className={`relative block font-mono text-[10px] uppercase tracking-[0.06em] sm:tracking-[0.22em] ${isSelected ? 'text-canvas/70' : 'text-ink-subtle'}`}>
                                 {WEEK_DAY_LABELS[index]}
                             </span>
 
-                            <span className={`relative mt-2 block text-2xl font-semibold leading-none tabular-nums ${isSelected ? 'text-canvas' : 'text-ink'}`}>
+                            <span className={`relative mt-2 block text-xl sm:text-2xl font-semibold leading-none tabular-nums ${isSelected ? 'text-canvas' : 'text-ink'}`}>
                                 {`${day.getDate()}`.padStart(2, '0')}
                             </span>
 

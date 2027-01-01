@@ -2,7 +2,7 @@
 import { Box, ButtonBase, Paper, Typography } from "@mui/material";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { CalendarCell, CalendarEventItem } from "@/features/weekly-plans/weekly-plans";
+import { CalendarDayEvents, type CalendarCell, type CalendarEventItem } from "@/features/weekly-plans/weekly-plans";
 
 interface CalendarWeeklyPlanProps {
   events?: CalendarEventItem[];
@@ -92,8 +92,8 @@ export function Calendar({ events, onDateClick }: CalendarWeeklyPlanProps) {
 
   return (
     <div className="space-y-5">
-      <Paper elevation={0} className="rounded-2xl border border-line bg-surface p-6">
-        <Box className="mb-5 flex items-center justify-between">
+      <Paper elevation={0} className="rounded-2xl border border-line bg-surface p-2 sm:p-6">
+        <Box className="mb-4 flex flex-wrap items-center justify-between gap-2 max-sm:px-1 sm:mb-5">
           <Typography className="text-[18px] font-semibold text-ink">
             {MONTH_NAMES[currentMonth.getMonth()]} {currentMonth.getFullYear()}
           </Typography>
@@ -102,7 +102,7 @@ export function Calendar({ events, onDateClick }: CalendarWeeklyPlanProps) {
             <button
               type="button"
               onClick={handleToday}
-              className="rounded-lg border border-line px-3 py-1 text-sm text-ink-muted transition-colors hover:bg-canvas"
+              className="rounded-lg border border-line px-3 py-2 text-sm sm:py-1 text-ink-muted transition-colors hover:bg-canvas"
             >
               Hoy
             </button>
@@ -110,7 +110,7 @@ export function Calendar({ events, onDateClick }: CalendarWeeklyPlanProps) {
               type="button"
               onClick={handlePrevMonth}
               aria-label="Mes anterior"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-line text-ink-muted transition-colors hover:bg-canvas"
+              className="flex size-10 sm:size-8 items-center justify-center rounded-lg border border-line text-ink-muted transition-colors hover:bg-canvas"
             >
               <ChevronLeft size={18} />
             </button>
@@ -118,19 +118,19 @@ export function Calendar({ events, onDateClick }: CalendarWeeklyPlanProps) {
               type="button"
               onClick={handleNextMonth}
               aria-label="Mes siguiente"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-line text-ink-muted transition-colors hover:bg-canvas"
+              className="flex size-10 sm:size-8 items-center justify-center rounded-lg border border-line text-ink-muted transition-colors hover:bg-canvas"
             >
               <ChevronRight size={18} />
             </button>
           </Box>
         </Box>
 
-        <Box className="grid grid-cols-7 gap-1 mb-2">
+        <Box className="mb-2 grid grid-cols-7 gap-1">
           {WEEKDAYS.map((day) => (
             <Typography
               key={day}
               align="center"
-              className="text-[12px] font-semibold uppercase tracking-wider text-ink-subtle"
+              className="text-[12px] max-sm:text-[10px]! max-sm:tracking-normal! font-semibold uppercase tracking-wider text-ink-subtle"
             >
               {day}
             </Typography>
@@ -148,7 +148,7 @@ export function Calendar({ events, onDateClick }: CalendarWeeklyPlanProps) {
               <ButtonBase
                 key={key}
                 onClick={() => handleDayClick(date)}
-                className={`flex min-h-23 flex-col items-start justify-start rounded-xl border p-2 text-left transition-colors ${isSelected ? "border-brand ring-2 ring-brand/15" : "border-line hover:bg-brand-soft/40"
+                className={`flex min-h-14 min-w-0 flex-col sm:min-h-23 items-start justify-start rounded-xl border p-2 text-left transition-colors ${isSelected ? "border-brand ring-2 ring-brand/15" : "border-line hover:bg-brand-soft/40"
                   } ${isCurrentMonth ? "bg-surface" : "bg-canvas/60"}`}
               >
                 <span
@@ -162,21 +162,7 @@ export function Calendar({ events, onDateClick }: CalendarWeeklyPlanProps) {
                   {date.getDate()}
                 </span>
 
-                <div className="mt-1 w-full space-y-0.5">
-                  {dayEvents.slice(0, 2).map((event, index) => (
-                    <div
-                      key={event.id ?? index}
-                      title={event.title}
-                      className="truncate rounded-md px-1.5 py-0.5 text-[11px] text-white"
-                      style={{ backgroundColor: "#23a385" }}
-                    >
-                      {event.title}
-                    </div>
-                  ))}
-                  {dayEvents.length > 2 && (
-                    <div className="text-[11px] text-ink-subtle">+{dayEvents.length - 2} más</div>
-                  )}
-                </div>
+                <CalendarDayEvents events={dayEvents} />
               </ButtonBase>
             );
           })}

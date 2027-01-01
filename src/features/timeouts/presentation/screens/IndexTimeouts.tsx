@@ -27,9 +27,9 @@ export function IndexTimeouts() {
     if (isLoading) return <Loading />
     if (data) return (
         <div className="space-y-5">
-            <div className="flex justify-between items-center">
+            <div className="screen-header">
                 <Title title="Tiempos Muertos" subtitle="Listado de tiempos muertos registrados" />
-                <div className="flex gap-3">
+                <div className="screen-actions">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
                     <Can permission="timeouts.manage">
                         <CustomFilledButton

@@ -31,7 +31,7 @@ export function Login() {
     const onSubmit = (data: LoginForm) => mutate(data);
 
     return (
-        <main className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-brand-ink px-4 py-18 sm:px-6">
+        <main className="relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-brand-ink px-4 py-18 sm:px-6">
             <LoginBackdrop />
 
             <div className="w-full max-w-md">

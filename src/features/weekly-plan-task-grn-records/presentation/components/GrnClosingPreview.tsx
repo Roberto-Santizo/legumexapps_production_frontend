@@ -19,7 +19,7 @@ export function GrnClosingPreview({ control, usedLbs }: Props) {
                 ? <GrnAppliedRangeMeter range={estimate.range} description={hint} />
                 : <p className="text-xs text-ink-muted">{hint}</p>}
 
-            <dl aria-live="polite" className="grid grid-cols-3 gap-3 border-t border-line pt-3 text-xs">
+            <dl aria-live="polite" className="grid grid-cols-2 gap-3 sm:grid-cols-3 border-t border-line pt-3 text-xs">
                 <div>
                     <dt className="text-ink-subtle">Saldo</dt>
                     <dd className={`font-mono text-sm tabular-nums ${estimate.balance !== null && estimate.balance < 0 ? 'text-[#a3402f]' : 'text-ink'}`}>

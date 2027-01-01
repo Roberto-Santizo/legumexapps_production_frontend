@@ -19,7 +19,7 @@ function ProgressMetric({ label, produced, planned }: ProgressMetricProps) {
 
     return (
         <div className="flex flex-col gap-2">
-            <div className="flex items-baseline justify-between gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                 <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-subtle">
                     {label}
                 </span>
@@ -51,7 +51,7 @@ export function WeeklyPlanTaskDrawerComponent({ task, toggleTaskSelection, selec
     return (
         <label
             key={task.id}
-            className={`group relative flex cursor-pointer gap-4 overflow-hidden rounded-xl border p-4 transition-colors duration-150 ${selected ? "border-brand bg-brand-soft/40" : "border-line bg-surface hover:border-line-strong"}`}
+            className={`group relative flex cursor-pointer gap-3 overflow-hidden sm:gap-4 rounded-xl border p-4 transition-colors duration-150 ${selected ? "border-brand bg-brand-soft/40" : "border-line bg-surface hover:border-line-strong"}`}
         >
             <span
                 aria-hidden
@@ -113,7 +113,7 @@ export function WeeklyPlanTaskDrawerComponent({ task, toggleTaskSelection, selec
                     </div>
                 </dl>
 
-                <div className="grid grid-cols-[1fr_1fr_auto] gap-5 border-t border-dashed border-line pt-4">
+                <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-3 sm:gap-5 border-t border-dashed border-line pt-4">
                     <ProgressMetric
                         label="Cajas"
                         produced={task.produced_boxes ?? 0}
@@ -126,7 +126,7 @@ export function WeeklyPlanTaskDrawerComponent({ task, toggleTaskSelection, selec
                         planned={task.pallets}
                     />
 
-                    <div className="flex flex-col gap-2 border-l border-line pl-5">
+                    <div className="flex flex-col gap-2 border-l border-line pl-3 sm:pl-5">
                         <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-subtle">
                             Horas
                         </span>

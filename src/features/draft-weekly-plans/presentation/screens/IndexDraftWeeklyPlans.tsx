@@ -34,9 +34,9 @@ export function IndexDraftWeeklyPlans() {
     if (isLoading) return <Loading />
     if (data) return (
         <div className="space-y-5">
-            <div className="flex justify-between items-center">
+            <div className="screen-header">
                 <Title title="Planes Semanales Borrador" subtitle="Listado de planes semanales borrador registrados" />
-                <div className="flex gap-3">
+                <div className="screen-actions">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
                     <Can permission="draft-weekly-plans.manage">
                         <CustomFilledButton

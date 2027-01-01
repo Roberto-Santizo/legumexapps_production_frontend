@@ -31,7 +31,7 @@ export function IndexSkuPackingMaterials() {
     if (isLoading) return <Loading />
     if (data) return (
         <div className="space-y-5">
-            <div className="flex justify-between items-center">
+            <div className="screen-header">
                 <Title title="Materiales de Empaque por SKU" subtitle="Listado de materiales de empaque por SKU registrados" />
                 <CustomFilledButton
                     label="Crear Item"

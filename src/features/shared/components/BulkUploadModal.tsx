@@ -74,7 +74,7 @@ export function BulkUploadModal({ modal, closeModal, title, templateName, column
         <Modal modal={modal} closeModal={handleClose} title={title}>
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-6">
                 <section className="space-y-3">
-                    <div className="flex items-end justify-between gap-4">
+                    <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
                         <div>
                             <h3 className="text-sm font-semibold text-ink">Columnas del archivo</h3>
                             <p className="mt-0.5 text-xs text-ink-muted">

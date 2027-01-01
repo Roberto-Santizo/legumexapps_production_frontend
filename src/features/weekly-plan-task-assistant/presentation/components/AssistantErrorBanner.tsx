@@ -9,8 +9,8 @@ type Props = {
 
 export function AssistantErrorBanner({ error, onRetry, onDismiss }: Props) {
     return (
-        <div role="alert" className="mx-auto mb-3 flex w-full max-w-3xl items-center gap-3 px-6">
-            <p className="flex-1 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">
+        <div role="alert" className="mx-auto mb-3 flex w-full max-w-3xl flex-wrap items-center gap-3 px-4 sm:flex-nowrap sm:px-6">
+            <p className="flex-1 basis-60 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">
                 {getAssistantErrorMessage(error)}
             </p>
             <button

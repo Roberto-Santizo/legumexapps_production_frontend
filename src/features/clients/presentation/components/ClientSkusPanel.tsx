@@ -22,7 +22,7 @@ export function ClientSkusPanel({ client }: Props) {
     });
 
     return (
-        <section className="min-w-0 space-y-4 rounded-xl border border-line bg-surface p-6">
+        <section className="min-w-0 space-y-4 rounded-xl border border-line bg-surface p-4 sm:p-6">
             <header className="flex items-baseline justify-between gap-3">
                 <h2 className="text-[13px] font-semibold text-ink">SKUs del cliente</h2>
                 {data && <span className="text-[12px] text-ink-subtle">{data.total ?? data.data.length} registrados</span>}

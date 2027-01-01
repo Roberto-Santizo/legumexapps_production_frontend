@@ -25,7 +25,7 @@ export function ShowCaptureField() {
                     <CaptureFieldTags field={data} showScope />
                 </div>
 
-                <div className="flex gap-3">
+                <div className="screen-actions">
                     {canEditCaptureField(data) && (
                         <Can permission="capture-fields.manage">
                             <CustomFilledButton

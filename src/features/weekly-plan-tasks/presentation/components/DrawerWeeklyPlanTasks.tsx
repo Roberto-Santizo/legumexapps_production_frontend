@@ -40,7 +40,7 @@ export function DrawerWeeklyPlanTasks({ open, closeDrawer }: Props) {
                 drawer={open}
                 closeDrawer={closeDrawer}
                 title="Tareas sin programar"
-                width="w-xl"
+                width="sm:w-xl"
             >
                 <div className="flex min-h-full flex-col">
                     <TasksSearchableFilters

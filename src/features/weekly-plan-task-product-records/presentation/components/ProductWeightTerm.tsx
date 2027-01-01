@@ -14,7 +14,7 @@ export function ProductWeightTerm({ label, value, detail, emphasis = false }: Pr
         <div className="min-w-0">
             <p className="h-4 truncate font-mono text-[10px] uppercase leading-4 tracking-[0.18em] text-ink-subtle">{label}</p>
             <p
-                className={`truncate font-mono text-base leading-7 tabular-nums sm:text-lg ${emphasis ? 'font-semibold' : ''} ${negative ? 'text-[#a3402f]' : emphasis ? 'text-ink' : 'text-ink-muted'}`}
+                className={`truncate font-mono text-[13px] leading-7 tabular-nums sm:text-lg ${emphasis ? 'font-semibold' : ''} ${negative ? 'text-[#a3402f]' : emphasis ? 'text-ink' : 'text-ink-muted'}`}
             >
                 {formatPounds(value)}
             </p>

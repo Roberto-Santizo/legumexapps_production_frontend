@@ -33,9 +33,9 @@ export function IndexPerformances() {
     if (isLoading) return <Loading />
     if (data) return (
         <div className="space-y-5">
-            <div className="flex justify-between items-center">
+            <div className="screen-header">
                 <Title title="Rendimientos" subtitle="Listado de rendimientos registrados" />
-                <div className="flex gap-3">
+                <div className="screen-actions">
                     <FiltersButton filters={filters} onClick={() => setShowFilters(true)} />
                     <Can permission="performances.manage">
                         <CustomFilledButton
