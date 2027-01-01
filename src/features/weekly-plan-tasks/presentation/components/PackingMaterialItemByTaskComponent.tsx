@@ -39,7 +39,6 @@ export function PackingMaterialItemByTaskComponent({ item, index, register, erro
                         valueAsNumber: true
                     }}
                     errorMessage={itemErrors?.quantity?.message}
-                    disabled={true}
                 />
 
                 <TextFormField<PackingMaterialItemsByTaskDeliveryForm>
